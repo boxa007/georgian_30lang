@@ -1,0 +1,7 @@
+J: «aztán elsápadt» в заголовке не происходит в тексте. Правка: заменить заголовок на «Amikor hazatértem, a hároméves lányom kopaszon állt a hideg erkélyen, anyósom pedig a lopással vádolta».
+B: «A felvétel hajnalig futott» и позже «Hajnali fél kettőkor» нарушают порядок времени. Правка: заменить на «A felvételt egy ideig tovább néztem», затем «Éjjel fél kettőkor».
+B: «Daisy a szőnyegen ült» противоречит последующему «Daisy ekkor még a szobájában aludt». Правка: убрать присутствие Дейзи в гостиной в начале записи и оставить её спящей в спальне.
+B: «Másnap reggel hat óra után» не совпадает с установленным временем 07:06. Правка: «Másnap reggel hét óra hat perckor».
+H: «A bácsi megint megüt?» — трёхлетний ребёнок не может знать о повторном ударе. Правка: «A bácsi megütött?».
+C: Полиция в части 3 появляется в квартире без уточнения пути. Правка: добавить, что полицейские приехали отдельно после телефонного сообщения Валери.
+D: «átvették a felvétel eredeti másolatát» звучит как противоречивое сочетание оригинала и копии. Правка: «átvették a felvétel egy teljes másolatát».

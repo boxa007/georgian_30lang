@@ -1,0 +1,6 @@
+__pycache__/
+*.key
+*auth*
+*_raw*
+backups/
+last_*

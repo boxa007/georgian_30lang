@@ -1,0 +1,1022 @@
+{
+ "pipelines": [
+  {
+   "id": 1,
+   "name": "article",
+   "client": "sergey",
+   "table_id": 650,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-br",
+   "parallel": 8,
+   "max_rows": 50,
+   "note": "seed from Sergey 3.1 — Dispatcher СТАТЬЯ imgjs"
+  },
+  {
+   "id": 2,
+   "name": "fb",
+   "client": "sergey",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-fb-sync-br",
+   "parallel": 4,
+   "max_rows": 50,
+   "note": "seed from Sergey 3.1 — Dispatcher FB article"
+  },
+  {
+   "id": 3,
+   "name": "4parts",
+   "client": "sergey",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-br",
+   "parallel": 8,
+   "max_rows": 50,
+   "note": "seed from Sergey 3.1 — Dispatcher BaseRow"
+  },
+  {
+   "id": 4,
+   "name": "pruna",
+   "client": "sergey",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-pruna-br",
+   "parallel": 4,
+   "max_rows": 50,
+   "note": "seed from Sergey 3.1 — Dispatcher 4parts PRUNA"
+  },
+  {
+   "id": 5,
+   "name": "4parts-remake",
+   "client": "sergey",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-remake-disc-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "4parts, но картинка через Image Remake (bQbyxWxM7H6BSYww)"
+  },
+  {
+   "id": 6,
+   "name": "4parts-textimg",
+   "client": "sergey",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-textimg-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "4parts, картинка по тексту и промпту (Image From Text rpZ96MZIhca6Q96a)"
+  },
+  {
+   "id": 7,
+   "name": "article-remake",
+   "client": "sergey",
+   "table_id": 650,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-remake-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": null
+  },
+  {
+   "id": 8,
+   "name": "article-textimg",
+   "client": "sergey",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-textimg-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": null
+  },
+  {
+   "id": 9,
+   "name": "fb-remake",
+   "client": "sergey",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-fb-sync-remake-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "seed from Sergey 3.1 — Dispatcher FB article"
+  },
+  {
+   "id": 10,
+   "name": "fb-textimg",
+   "client": "sergey",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-fb-sync-textimg-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "seed from Sergey 3.1 — Dispatcher FB article"
+  },
+  {
+   "id": 11,
+   "name": "4parts-remake-disc",
+   "client": "sergey",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-remake-disc-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "4parts REMAKE + блок «Одни скажут / Другие возразят» вместо призыва «лайк/Да» (копия 4parts-remake, workflow b9crSDPva1ILFdk2)"
+  },
+  {
+   "id": 12,
+   "name": "article-remake-4x5",
+   "client": "sergey",
+   "table_id": 650,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-remake-4x5-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "Копия 'article-remake': картинки 1080x1350 (4:5), без телефонов и текста (30.11)"
+  },
+  {
+   "id": 13,
+   "name": "4parts-remake-4x5",
+   "client": "sergey",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-remake-disc-4x5-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "Копия '4parts-remake': картинки 1080x1350 (4:5), без телефонов и текста (30.11)"
+  },
+  {
+   "id": 14,
+   "name": "fb-remake-4x5",
+   "client": "sergey",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-fb-sync-remake-4x5-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "Копия 'fb-remake': картинки 1080x1350 (4:5), без телефонов и текста (30.11)"
+  },
+  {
+   "id": 15,
+   "name": "article-textimg-4x5",
+   "client": "sergey",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-textimg-4x5-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "Копия 'article-textimg': картинки 1080x1350 (4:5), без телефонов и текста (30.11)"
+  },
+  {
+   "id": 16,
+   "name": "fb-textimg-4x5",
+   "client": "sergey",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-fb-sync-textimg-4x5-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "Копия 'fb-textimg': картинки 1080x1350 (4:5), без телефонов и текста (30.11)"
+  },
+  {
+   "id": 17,
+   "name": "4parts-textimg-4x5",
+   "client": "sergey",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-textimg-4x5-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "Копия '4parts-textimg': картинки 1080x1350 (4:5), без телефонов и текста (30.11)"
+  },
+  {
+   "id": 18,
+   "name": "4parts-remake-luna6",
+   "client": "sergey",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-remake-disc-luna6-br",
+   "parallel": 3,
+   "max_rows": 50,
+   "note": "Копия 4parts-remake-disc: писатель gpt-6-luna с планом + редактор логики, проверка алфавита с откатом на 5.6 (workflow oWsrehUhpezu7SMu, 30.11)"
+  }
+ ],
+ "generators": [
+  {
+   "id": "2fhPgOdL6EZ1YLZU",
+   "name": "КАРТИНКИ 4:5 · Sergey 3.1 FB article BaseRow TEXTIMG (картинка по тексту и промпту)",
+   "nodes": 55,
+   "hooks": [
+    "get-post-fb-sync-textimg-4x5-br"
+   ],
+   "types": [
+    "fb-textimg-4x5"
+   ],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [
+    [
+     "qfjzVnMLdWchKp2Q",
+     "Image From Text (sub-workflow: картинка по тексту статьи и промпту) — "
+    ]
+   ],
+   "is_4x5": true,
+   "format": "fb",
+   "updatedAt": "2026-11-30T09:53:01.389Z"
+  },
+  {
+   "id": "5S1bMWnFElqDrPii",
+   "name": "КАРТИНКИ 4:5 · Regen Go (перегенерация картинок в N потоков)",
+   "nodes": 7,
+   "hooks": [
+    "regen-4x5-go"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": true,
+   "format": "other",
+   "updatedAt": "2026-11-30T10:07:45.232Z"
+  },
+  {
+   "id": "6BCyUdOypyUznHKu",
+   "name": "Sergey 3.1 FB article BaseRow REMAKE (картинка через Image Remake)",
+   "nodes": 56,
+   "hooks": [
+    "get-post-fb-sync-remake-br"
+   ],
+   "types": [
+    "fb-remake"
+   ],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [
+    [
+     "bQbyxWxM7H6BSYww",
+     "Image Remake (sub-workflow)"
+    ]
+   ],
+   "is_4x5": false,
+   "format": "fb",
+   "updatedAt": "2026-11-18T12:31:47.197Z"
+  },
+  {
+   "id": "6VzuPBPe1HrCa22k",
+   "name": "Model Lab - START (кнопка в таблице экспериментов)",
+   "nodes": 24,
+   "hooks": [
+    "lab-start-exec"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-12T08:12:38.693Z"
+  },
+  {
+   "id": "6qFITNr3uAcKIMcM",
+   "name": "Sergey 3.1 FB article BaseRow TEXTIMG (картинка по тексту и промпту)",
+   "nodes": 55,
+   "hooks": [
+    "get-post-fb-sync-textimg-br"
+   ],
+   "types": [
+    "fb-textimg"
+   ],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [
+    [
+     "rpZ96MZIhca6Q96a",
+     "Image From Text (sub-workflow: картинка по тексту статьи и промпту)"
+    ]
+   ],
+   "is_4x5": false,
+   "format": "fb",
+   "updatedAt": "2026-11-18T12:31:51.769Z"
+  },
+  {
+   "id": "7agDMtiZL1FQqGP6",
+   "name": "Sergey 3.1 website 4 parts",
+   "nodes": 83,
+   "hooks": [
+    "get-post-4parts",
+    "get-post-4parts-sync"
+   ],
+   "types": [],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "4parts",
+   "updatedAt": "2026-11-25T20:23:49.824Z"
+  },
+  {
+   "id": "8fhygJkbYNWkb1Nq",
+   "name": "Sergey 3.1 — Dispatcher 4parts PRUNA",
+   "nodes": 17,
+   "hooks": [
+    "dispatch-4parts-pruna-legacy"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-12T08:12:48.352Z"
+  },
+  {
+   "id": "8iu22MffjUT8NiaY",
+   "name": "Sergey 3.1 — Dispatcher СТАТЬЯ imgjs",
+   "nodes": 18,
+   "hooks": [
+    "dispatch-article-legacy"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "article",
+   "updatedAt": "2026-11-12T08:12:50.545Z"
+  },
+  {
+   "id": "CQVnlTWiKkbvfNEO",
+   "name": "Image TextGen - запуск из таблицы (картинка по тексту)",
+   "nodes": 14,
+   "hooks": [
+    "textimg-exec"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [
+    [
+     "rpZ96MZIhca6Q96a",
+     "Image From Text (sub-workflow: картинка по тексту статьи и промпту)"
+    ]
+   ],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-17T07:12:59.804Z"
+  },
+  {
+   "id": "CpCcRbOCmEGLbCRq",
+   "name": "Dispatcher v2 — GET link (opens in browser)",
+   "nodes": 2,
+   "hooks": [
+    "dispatch-v2-direct"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-12T04:54:49.845Z"
+  },
+  {
+   "id": "D7jLLDYPUuHNO1NC",
+   "name": "КАРТИНКИ 4:5 · Sergey 3.1 website СТАТЬЯ GEORGIA REMAKE (картинка с референса)",
+   "nodes": 104,
+   "hooks": [
+    "get-post-article-remake-4x5-br",
+    "get-post-article-sync-remake-4x5-br"
+   ],
+   "types": [
+    "article-remake-4x5"
+   ],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": false,
+   "discussion": true,
+   "img_subs": [
+    [
+     "JtLfek4mfcg5Mzti",
+     "Image Remake (sub-workflow) — 4:5, без телефонов и текста"
+    ]
+   ],
+   "is_4x5": true,
+   "format": "article",
+   "updatedAt": "2026-11-30T09:52:55.624Z"
+  },
+  {
+   "id": "De8pX3nAPq20Sx9I",
+   "name": "Image Remake - запуск из таблицы",
+   "nodes": 14,
+   "hooks": [
+    "image-remake-exec"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [
+    [
+     "bQbyxWxM7H6BSYww",
+     "Image Remake (sub-workflow)"
+    ]
+   ],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-17T07:12:56.050Z"
+  },
+  {
+   "id": "DispV2Registry001",
+   "name": "Dispatcher v2 (registry)",
+   "nodes": 44,
+   "hooks": [
+    "dispatch-v2"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-21T17:35:07.850Z"
+  },
+  {
+   "id": "FhGIKtSZplba14gZ",
+   "name": "Karim excuse me",
+   "nodes": 37,
+   "hooks": [
+    "get-person-data",
+    "get-company-data",
+    "get-person-post",
+    "get-person-comments",
+    "get-post-search",
+    "get-all-comm-from-post",
+    "get-employee-by-company"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2025-12-15T10:52:07.425Z"
+  },
+  {
+   "id": "IdnqmZZ0FRiwnzWj",
+   "name": "Sergey 3.1 — Dispatcher BaseRow (copy, test)",
+   "nodes": 18,
+   "hooks": [
+    "dispatch-4parts-copy-test"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-10-20T04:46:53.117Z"
+  },
+  {
+   "id": "MjMH0iRoOzuJbLej",
+   "name": "Sergey 3.1 website 4 parts BaseRow",
+   "nodes": 109,
+   "hooks": [
+    "get-post-4parts-br",
+    "get-post-4parts-sync-br"
+   ],
+   "types": [
+    "4parts"
+   ],
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-6-sol"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "4parts",
+   "updatedAt": "2026-11-25T20:23:51.821Z"
+  },
+  {
+   "id": "N15uCiA6vtuw9ksv",
+   "name": "Sergey 3.1 FB article BaseRow",
+   "nodes": 59,
+   "hooks": [
+    "get-post-fb-sync-br"
+   ],
+   "types": [
+    "fb"
+   ],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "fb",
+   "updatedAt": "2026-11-18T12:31:42.975Z"
+  },
+  {
+   "id": "PMtkf1sN3kWDg35F",
+   "name": "Sergey 3.1 website СТАТЬЯ GEORGIA REMAKE (картинка с референса)",
+   "nodes": 104,
+   "hooks": [
+    "get-post-article-remake-br",
+    "get-post-article-sync-remake-br"
+   ],
+   "types": [
+    "article-remake"
+   ],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": false,
+   "discussion": true,
+   "img_subs": [
+    [
+     "bQbyxWxM7H6BSYww",
+     "Image Remake (sub-workflow)"
+    ]
+   ],
+   "is_4x5": false,
+   "format": "article",
+   "updatedAt": "2026-11-27T18:39:48.161Z"
+  },
+  {
+   "id": "QFqmdbJkP6TuM9IA",
+   "name": "Regen Go (перегенерация картинок в N потоков)",
+   "nodes": 7,
+   "hooks": [
+    "regen-run"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-17T07:13:03.925Z"
+  },
+  {
+   "id": "RCQSlmLYonGJCoAh",
+   "name": "КАРТИНКИ 4:5 · Image Remake - запуск из таблицы",
+   "nodes": 14,
+   "hooks": [
+    "image-remake-exec-4x5"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [
+    [
+     "JtLfek4mfcg5Mzti",
+     "Image Remake (sub-workflow) — 4:5, без телефонов и текста"
+    ]
+   ],
+   "is_4x5": true,
+   "format": "other",
+   "updatedAt": "2026-11-30T09:53:03.216Z"
+  },
+  {
+   "id": "RVlvOaAwXpwhSfdO",
+   "name": "Sergey 3.1 website 4 parts BaseRow REMAKE (картинка через Image Remake)",
+   "nodes": 105,
+   "hooks": [
+    "get-post-4parts-remake-br",
+    "get-post-4parts-sync-remake-br"
+   ],
+   "types": [],
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-6-sol"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [
+    [
+     "bQbyxWxM7H6BSYww",
+     "Image Remake (sub-workflow)"
+    ]
+   ],
+   "is_4x5": false,
+   "format": "4parts",
+   "updatedAt": "2026-11-25T20:23:54.476Z"
+  },
+  {
+   "id": "SCmk4Z2avk9fxc2B",
+   "name": "Sergey 3.1 website СТАТЬЯ GEORGIA TEXTIMG (картинка по тексту)",
+   "nodes": 103,
+   "hooks": [
+    "get-post-article-textimg-br",
+    "get-post-article-sync-textimg-br"
+   ],
+   "types": [
+    "article-textimg"
+   ],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": false,
+   "discussion": true,
+   "img_subs": [
+    [
+     "rpZ96MZIhca6Q96a",
+     "Image From Text (sub-workflow: картинка по тексту статьи и промпту)"
+    ]
+   ],
+   "is_4x5": false,
+   "format": "article",
+   "updatedAt": "2026-11-27T18:39:49.429Z"
+  },
+  {
+   "id": "SJRXQ8StMsm7xHuQ",
+   "name": "Sergey 3.1 website 4 parts BaseRow TEXTIMG (картинка по тексту и промпту)",
+   "nodes": 110,
+   "hooks": [
+    "get-post-4parts-textimg-br",
+    "get-post-4parts-sync-textimg-br"
+   ],
+   "types": [
+    "4parts-textimg"
+   ],
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-6-sol"
+   ],
+   "cta_da": false,
+   "discussion": true,
+   "img_subs": [
+    [
+     "rpZ96MZIhca6Q96a",
+     "Image From Text (sub-workflow: картинка по тексту статьи и промпту)"
+    ]
+   ],
+   "is_4x5": false,
+   "format": "4parts",
+   "updatedAt": "2026-11-27T18:39:46.819Z"
+  },
+  {
+   "id": "UBUUNhrGiy4G40JX",
+   "name": "Queue: постановка в очередь (ссылка запуска)",
+   "nodes": 22,
+   "hooks": [
+    "dispatch-v2-go",
+    "regen-go",
+    "image-remake-run",
+    "textimg-run",
+    "lab-start",
+    "text-lab-start",
+    "regen-image-pruna",
+    "dispatch-4parts",
+    "dispatch-4parts-pruna",
+    "dispatch-article",
+    "dispatch-fb"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-17T14:10:35.669Z"
+  },
+  {
+   "id": "a1B10HdItklHgQc2",
+   "name": "Sergey 3.1 — Regenerate image PRUNA (scene card)",
+   "nodes": 36,
+   "hooks": [
+    "regen-image-pruna-exec"
+   ],
+   "types": [],
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-6.1-sol"
+   ],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-12T08:12:43.883Z"
+  },
+  {
+   "id": "b9crSDPva1ILFdk2",
+   "name": "Sergey 3.1 website 4 parts BaseRow REMAKE + DISCUSSION (картинка через Image Remake) (копия, без призыва «лайк/Да»)",
+   "nodes": 111,
+   "hooks": [
+    "get-post-4parts-remake-disc-br",
+    "get-post-4parts-sync-remake-disc-br"
+   ],
+   "types": [
+    "4parts-remake",
+    "4parts-remake-disc"
+   ],
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-6-sol"
+   ],
+   "cta_da": false,
+   "discussion": true,
+   "img_subs": [
+    [
+     "bQbyxWxM7H6BSYww",
+     "Image Remake (sub-workflow)"
+    ]
+   ],
+   "is_4x5": false,
+   "format": "4parts",
+   "updatedAt": "2026-11-27T18:39:44.991Z"
+  },
+  {
+   "id": "c6rA9wIeQteAEkKY",
+   "name": "Sergey 3.1 — Dispatcher BaseRow",
+   "nodes": 18,
+   "hooks": [
+    "dispatch-4parts-legacy"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-12T08:12:46.240Z"
+  },
+  {
+   "id": "g3XsxMcRq71wb9LF",
+   "name": "КАРТИНКИ 4:5 · Sergey 3.1 FB article BaseRow REMAKE (картинка через Image Remake)",
+   "nodes": 56,
+   "hooks": [
+    "get-post-fb-sync-remake-4x5-br"
+   ],
+   "types": [
+    "fb-remake-4x5"
+   ],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [
+    [
+     "JtLfek4mfcg5Mzti",
+     "Image Remake (sub-workflow) — 4:5, без телефонов и текста"
+    ]
+   ],
+   "is_4x5": true,
+   "format": "fb",
+   "updatedAt": "2026-11-30T09:52:59.427Z"
+  },
+  {
+   "id": "hXJAK9JPjaxiuLVs",
+   "name": "КАРТИНКИ 4:5 · Image TextGen - запуск из таблицы (картинка по тексту)",
+   "nodes": 14,
+   "hooks": [
+    "textimg-exec-4x5"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [
+    [
+     "qfjzVnMLdWchKp2Q",
+     "Image From Text (sub-workflow: картинка по тексту статьи и промпту) — "
+    ]
+   ],
+   "is_4x5": true,
+   "format": "other",
+   "updatedAt": "2026-11-30T09:53:04.941Z"
+  },
+  {
+   "id": "iiKaa0xBC8gTvmuP",
+   "name": "Image Text Lab - генерация по промпту (выбор моделей)",
+   "nodes": 25,
+   "hooks": [
+    "text-lab-start-exec"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-11-12T08:12:41.191Z"
+  },
+  {
+   "id": "k1fUNLvZYlOrHq5R",
+   "name": "КАРТИНКИ 4:5 · Sergey 3.1 website СТАТЬЯ GEORGIA TEXTIMG (картинка по тексту)",
+   "nodes": 103,
+   "hooks": [
+    "get-post-article-textimg-4x5-br",
+    "get-post-article-sync-textimg-4x5-br"
+   ],
+   "types": [
+    "article-textimg-4x5"
+   ],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": false,
+   "discussion": true,
+   "img_subs": [
+    [
+     "qfjzVnMLdWchKp2Q",
+     "Image From Text (sub-workflow: картинка по тексту статьи и промпту) — "
+    ]
+   ],
+   "is_4x5": true,
+   "format": "article",
+   "updatedAt": "2026-11-30T09:52:57.627Z"
+  },
+  {
+   "id": "msoWI9zZkB9gude7",
+   "name": "КАРТИНКИ 4:5 · Sergey 3.1 website 4 parts BaseRow TEXTIMG (картинка по тексту и промпту)",
+   "nodes": 110,
+   "hooks": [
+    "get-post-4parts-textimg-4x5-br",
+    "get-post-4parts-sync-textimg-4x5-br"
+   ],
+   "types": [
+    "4parts-textimg-4x5"
+   ],
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-6-sol"
+   ],
+   "cta_da": false,
+   "discussion": true,
+   "img_subs": [
+    [
+     "qfjzVnMLdWchKp2Q",
+     "Image From Text (sub-workflow: картинка по тексту статьи и промпту) — "
+    ]
+   ],
+   "is_4x5": true,
+   "format": "4parts",
+   "updatedAt": "2026-11-30T09:52:53.493Z"
+  },
+  {
+   "id": "nUdjRofK6QwQVPoN",
+   "name": "КАРТИНКИ 4:5 · Sergey 3.1 website 4 parts BaseRow REMAKE + DISCUSSION (картинка через Image Remake) (копия, без призыва ",
+   "nodes": 111,
+   "hooks": [
+    "get-post-4parts-remake-disc-4x5-br",
+    "get-post-4parts-sync-remake-disc-4x5-br"
+   ],
+   "types": [
+    "4parts-remake-4x5"
+   ],
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-6-sol"
+   ],
+   "cta_da": false,
+   "discussion": true,
+   "img_subs": [
+    [
+     "JtLfek4mfcg5Mzti",
+     "Image Remake (sub-workflow) — 4:5, без телефонов и текста"
+    ]
+   ],
+   "is_4x5": true,
+   "format": "4parts",
+   "updatedAt": "2026-11-30T09:52:51.663Z"
+  },
+  {
+   "id": "oWsrehUhpezu7SMu",
+   "name": "ИСТОРИИ 6-luna + план + редактор логики · Sergey 3.1 website 4 parts BaseRow REMAKE + DISCUSSION (картинка через Image Remake) (",
+   "nodes": 129,
+   "hooks": [
+    "get-post-4parts-remake-disc-luna6-br",
+    "get-post-4parts-sync-remake-disc-luna6-br"
+   ],
+   "types": [
+    "4parts-remake-luna6"
+   ],
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-6-luna",
+    "gpt-6-sol"
+   ],
+   "cta_da": false,
+   "discussion": true,
+   "img_subs": [
+    [
+     "bQbyxWxM7H6BSYww",
+     "Image Remake (sub-workflow)"
+    ]
+   ],
+   "is_4x5": false,
+   "format": "4parts",
+   "updatedAt": "2026-12-01T08:53:53.968Z"
+  },
+  {
+   "id": "phMXH63sXGpDvQYK",
+   "name": "Regen from URL - Klein, cool tint, clean metadata",
+   "nodes": 25,
+   "hooks": [
+    "regen-url-klein"
+   ],
+   "types": [],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "other",
+   "updatedAt": "2026-10-21T15:28:17.882Z"
+  },
+  {
+   "id": "q8KMMev2zMuKoJG2",
+   "name": "Sergey 3.1 website 4 parts BaseRow PRUNA (copy)",
+   "nodes": 125,
+   "hooks": [
+    "get-post-4parts-pruna-br",
+    "get-post-4parts-sync-pruna-br"
+   ],
+   "types": [
+    "pruna"
+   ],
+   "models": [
+    "gpt-5.6-luna",
+    "gpt-6-sol",
+    "gpt-6.1-sol"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "4parts",
+   "updatedAt": "2026-11-25T20:24:00.104Z"
+  },
+  {
+   "id": "ujGdoLRYiZzIwRcq",
+   "name": "Sergey 3.1 — Dispatcher FB article",
+   "nodes": 14,
+   "hooks": [
+    "dispatch-fb-legacy"
+   ],
+   "types": [],
+   "models": [],
+   "cta_da": false,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "fb",
+   "updatedAt": "2026-11-12T08:12:52.713Z"
+  },
+  {
+   "id": "xtL47Syy0Ocz9TKV",
+   "name": "Sergey 3.1 website 4 parts BaseRow (copy)",
+   "nodes": 107,
+   "hooks": [
+    "get-post-4parts-br-copy-1019",
+    "get-post-4parts-sync-br-copy-1019"
+   ],
+   "types": [],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "4parts",
+   "updatedAt": "2026-11-25T20:24:03.410Z"
+  },
+  {
+   "id": "ye78sZ2foRTQTRxd",
+   "name": "Sergey 3.1 website СТАТЬЯ imgjs BaseRow GEORGIA",
+   "nodes": 103,
+   "hooks": [
+    "get-post-article-br",
+    "get-post-article-sync-br",
+    "get-post-article-sync-br"
+   ],
+   "types": [
+    "article"
+   ],
+   "models": [
+    "gpt-5.6-luna"
+   ],
+   "cta_da": true,
+   "discussion": false,
+   "img_subs": [],
+   "is_4x5": false,
+   "format": "article",
+   "updatedAt": "2026-11-25T20:24:06.195Z"
+  }
+ ]
+}
