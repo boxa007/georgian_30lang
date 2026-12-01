@@ -13,5 +13,10 @@
  "image": "PvoCzJjWUY2e4ccv",
  "harness_image": "8NqTQXXSMIwiuTR4",
  "publish": "DTk6Kl20d4gqW0do",
- "harness_publish": "tQHiBYsYYaduBN17"
+ "harness_publish": "tQHiBYsYYaduBN17",
+ "worker": "EXQzjSCVctAmS8ZU",
+ "dispatcher_pass": "jd0d2ZpPM4DmLMv7",
+ "dispatcher_tick": "ahy0jrgeTwPgrbb9",
+ "dispatcher_api": "rDI2t9xi3rPJbBC6",
+ "harness_worker": "4aX8niju7Z3XO0go"
 }
