@@ -97,10 +97,16 @@ def deploy(w,ids_file='/home/user/ops/lego/std_ids.json',key=None):
     assert body['name'].startswith('LEGO'), 'только LEGO-workflow'
     if key in ids:
         cur=req('GET','/api/v1/workflows/'+ids[key])
+        try:
+            import vc; vc.snap_key(key,'авто: перед deploy')
+        except Exception as e: print('снимок перед deploy не сделан:',str(e)[:80])
         json.dump(cur,open(f'/home/user/ops/backups/{ids[key]}_{__import__("time").strftime("%H%M%S")}_std_pre.json','w'),ensure_ascii=False)
         r=req('PUT','/api/v1/workflows/'+ids[key],body)
     else:
         r=req('POST','/api/v1/workflows',body); ids[key]=r['id']
     json.dump(ids,open(ids_file,'w'),indent=1,ensure_ascii=False)
+    try:
+        import vc; vc.snap_key(key,'deploy '+w.name)
+    except Exception as e: print('снимок версии не сделан:',str(e)[:80])
     json.dump(body,open(f'/home/user/ops/lego/{key.replace(" ","_").replace("·","").replace("/","_").strip("_")}.json','w'),ensure_ascii=False,indent=1)
     return ids[key]

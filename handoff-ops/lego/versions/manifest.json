@@ -1,0 +1,181 @@
+{
+ "versions": {
+  "cta.da": [
+   {
+    "n": 1,
+    "sha": "ae3a281b8d2a",
+    "ts": "2026-12-01 16:44:22",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T13:19:24.515Z",
+    "active": true,
+    "nodes": 21
+   }
+  ],
+  "text.v56": [
+   {
+    "n": 1,
+    "sha": "59818ee8a47e",
+    "ts": "2026-12-01 16:44:22",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T13:26:43.729Z",
+    "active": true,
+    "nodes": 24
+   }
+  ],
+  "cta.discussion": [
+   {
+    "n": 1,
+    "sha": "8b65218e1247",
+    "ts": "2026-12-01 16:44:22",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T13:36:07.207Z",
+    "active": true,
+    "nodes": 23
+   }
+  ],
+  "text.luna6": [
+   {
+    "n": 1,
+    "sha": "46e6ed25594f",
+    "ts": "2026-12-01 16:44:23",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T13:36:04.777Z",
+    "active": true,
+    "nodes": 40
+   }
+  ],
+  "orchestrator": [
+   {
+    "n": 1,
+    "sha": "36ab70c68738",
+    "ts": "2026-12-01 16:44:23",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T13:46:39.807Z",
+    "active": true,
+    "nodes": 22
+   }
+  ],
+  "layout": [
+   {
+    "n": 1,
+    "sha": "584324de6a75",
+    "ts": "2026-12-01 16:44:23",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T13:41:31.597Z",
+    "active": true,
+    "nodes": 19
+   }
+  ],
+  "image": [
+   {
+    "n": 1,
+    "sha": "16d24e5ac72f",
+    "ts": "2026-12-01 16:44:23",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T13:42:25.426Z",
+    "active": true,
+    "nodes": 20
+   },
+   {
+    "n": 2,
+    "sha": "ac3d1be55c01",
+    "ts": "2026-12-01 16:44:39",
+    "msg": "тест: изменение заметки",
+    "updatedAt": "2026-12-01T16:44:38.515Z",
+    "active": true,
+    "nodes": 20
+   },
+   {
+    "n": 3,
+    "sha": "16d24e5ac72f",
+    "ts": "2026-12-01 16:44:41",
+    "msg": "откат на v1",
+    "updatedAt": "2026-12-01T16:44:40.502Z",
+    "active": true,
+    "nodes": 20
+   }
+  ],
+  "publish": [
+   {
+    "n": 1,
+    "sha": "b42b01a174ed",
+    "ts": "2026-12-01 16:44:23",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T14:14:26.727Z",
+    "active": true,
+    "nodes": 40
+   }
+  ],
+  "worker": [
+   {
+    "n": 1,
+    "sha": "292ea5f2957f",
+    "ts": "2026-12-01 16:44:24",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T15:28:20.677Z",
+    "active": true,
+    "nodes": 33
+   }
+  ],
+  "dispatcher_pass": [
+   {
+    "n": 1,
+    "sha": "bed703e6e60d",
+    "ts": "2026-12-01 16:44:24",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T15:30:59.584Z",
+    "active": true,
+    "nodes": 40
+   }
+  ],
+  "dispatcher_tick": [
+   {
+    "n": 1,
+    "sha": "a2969d3643af",
+    "ts": "2026-12-01 16:44:24",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T15:31:00.222Z",
+    "active": false,
+    "nodes": 6
+   }
+  ],
+  "dispatcher_api": [
+   {
+    "n": 1,
+    "sha": "ae126182bbac",
+    "ts": "2026-12-01 16:44:25",
+    "msg": "первый снимок: все LEGO-части",
+    "updatedAt": "2026-12-01T15:31:19.467Z",
+    "active": true,
+    "nodes": 23
+   }
+  ],
+  "registry": [
+   {
+    "n": 1,
+    "sha": "aad16c406a29",
+    "ts": "2026-12-01 16:44:29",
+    "msg": "первый снимок: все LEGO-части",
+    "rows": 8
+   }
+  ]
+ },
+ "tags": {
+  "baseline-1": {
+   "cta.da": 1,
+   "text.v56": 1,
+   "cta.discussion": 1,
+   "text.luna6": 1,
+   "orchestrator": 1,
+   "layout": 1,
+   "image": 3,
+   "publish": 1,
+   "worker": 1,
+   "dispatcher_pass": 1,
+   "dispatcher_tick": 1,
+   "dispatcher_api": 1,
+   "registry": 1,
+   "_ts": "2026-12-01 16:45:04"
+  }
+ }
+}
