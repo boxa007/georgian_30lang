@@ -1,0 +1,10 @@
+{
+ "text.v56":   [{"wf":"b9crSDPva1ILFdk2","nodes":["Render Story Prompt","Story Writer 3 Parts2","Check Story","Build Fix","Story Fixer","Apply Fix","Quality Fail"]}],
+ "text.luna6": [{"wf":"oWsrehUhpezu7SMu","nodes":["Render Story Prompt","Story Writer 3 Parts2","Two Drafts","Any draft?","Facts Pre","Choose Draft","Language OK?","Need 2nd?","Writer B2","Draft B","Valid B?","Facts B","Choose Final","Seam Lint","Story Writer Fallback 5.6","Shape Fallback","Plan Split Fallback","Check Story"]}],
+ "cta.da":     [{"wf":"MjMH0iRoOzuJbLej","nodes":["Code in JavaScript2","Select CTA Variant1"]}],
+ "cta.discussion": [{"wf":"b9crSDPva1ILFdk2","nodes":["Discussion Input","Discussion Check","Discussion AI","Assemble Outputs2"]}],
+ "layout":     [{"wf":"b9crSDPva1ILFdk2","nodes":["Assemble Base","Build Interlink HTML","Build Part4 Backlink"]}],
+ "publish":    [{"wf":"b9crSDPva1ILFdk2","nodes":["WP Post Part 4","Download Article to WP 4","WP Update Part 4","BR Save Texts","BR Row DONE","BR Row PAGE13_MISSING","BR Row PARTS_MISSING","Decide Fail Status","Restore Story"]}],
+ "image":      [{"wf":"bQbyxWxM7H6BSYww","nodes":"*"},{"wf":"JtLfek4mfcg5Mzti","nodes":"*"},{"wf":"rpZ96MZIhca6Q96a","nodes":"*"},{"wf":"qfjzVnMLdWchKp2Q","nodes":"*"}],
+ "dispatcher_pass": [{"wf":"IpsJ2LFHrPSkHwXD","nodes":["Config","Plan","Claimed ids","Claimed status","Attach row","Claim SQL","Worker failed","Mark done","Lock job"]}]
+}

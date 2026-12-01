@@ -8,7 +8,7 @@
    "parameters": {
     "inputSource": "passthrough"
    },
-   "id": "f09a5617-ebd9-4e3c-8f44-0f24e1a7c6a3",
+   "id": "f05c47a6-1dea-4117-ab46-47cd003ed952",
    "position": [
     0,
     0
@@ -22,25 +22,25 @@
     "assignments": {
      "assignments": [
       {
-       "id": "976f6d9d-7d2d-4c35-ab2d-f7b440904e7f",
+       "id": "04d99597-2e10-423f-b0db-67ae1324d818",
        "name": "row",
        "value": "={{ $json.row }}",
        "type": "object"
       },
       {
-       "id": "158596cf-1b3e-40e4-ad7e-5fa66755e955",
+       "id": "fa1ee6eb-9623-48d8-aa47-fcaa9eb0d46a",
        "name": "lang",
        "value": "={{ Array.isArray($json.row?.lang) ? ($json.row.lang[0]?.value ?? '') : ($json.row?.lang?.value ?? $json.row?.lang ?? '') }}",
        "type": "string"
       },
       {
-       "id": "ec7dfa08-a5ae-4678-91b1-ad93eedb3f4e",
+       "id": "66251fc5-71fb-4290-bc65-51db1716df7b",
        "name": "text_original",
        "value": "={{ $json.row?.['text-orig'] || $json.row?.text_original || '' }}",
        "type": "string"
       },
       {
-       "id": "f339305e-bf3e-4046-ac96-11fea8972089",
+       "id": "84287677-c616-454b-a9f7-3768d36dfbec",
        "name": "t0",
        "value": "={{ $now.toMillis() }}",
        "type": "number"
@@ -50,7 +50,7 @@
     "includeOtherFields": false,
     "options": {}
    },
-   "id": "b650bcd8-865b-4547-9eae-3e2c3c02af62",
+   "id": "da675501-43c1-4bc7-8fc5-e6c503424634",
    "position": [
     240,
     0
@@ -70,7 +70,7 @@
      },
      "conditions": [
       {
-       "id": "1178d359-c2d9-4650-901c-47230a9fb1e6",
+       "id": "ba509f71-cc21-4ff6-a3a2-75b0498d96cc",
        "leftValue": "={{ $json.text_original }}",
        "operator": {
         "type": "string",
@@ -79,7 +79,7 @@
        }
       },
       {
-       "id": "0a7e6bfc-e6ac-4743-876e-220e59ad27e8",
+       "id": "0e79fbce-8067-4789-9260-86942d215b5e",
        "leftValue": "={{ $json.lang }}",
        "operator": {
         "type": "string",
@@ -93,7 +93,7 @@
     "looseTypeValidation": true,
     "options": {}
    },
-   "id": "3551369a-43a1-425a-800d-fc6ed7b922fb",
+   "id": "12bcd73b-d62f-4360-8324-07ced63a8e60",
    "position": [
     480,
     0
@@ -107,7 +107,7 @@
     "assignments": {
      "assignments": [
       {
-       "id": "11f1232b-6c3f-44ee-a93c-51406ad7c27b",
+       "id": "51ebc0fa-b948-4cb8-92ed-a30c24b321db",
        "name": "fail_msg",
        "value": "text-orig/lang пусты или нет входа {row}",
        "type": "string"
@@ -117,7 +117,7 @@
     "includeOtherFields": true,
     "options": {}
    },
-   "id": "2d16dfdd-23d9-4b39-8d7b-5472630c9bac",
+   "id": "844b3d64-0e46-4690-a40c-5349c3e61d3d",
    "position": [
     720,
     0
@@ -131,115 +131,115 @@
     "assignments": {
      "assignments": [
       {
-       "id": "18da765d-7c39-450c-995e-bc9d448465c9",
+       "id": "45e90ba1-ff87-40a1-a83d-1cc2ff0212eb",
        "name": "headline",
        "value": "={{ String($json.s.headline ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "b5fa4442-f699-48f9-8acf-2c9128650b24",
+       "id": "b8ba4235-2004-4cce-949f-0f4a1c6f344c",
        "name": "hero_name",
        "value": "={{ String($json.s.hero_name ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "79dacbc5-e008-4479-b0bd-f738bb2d4994",
+       "id": "21ec74d5-efb7-46ad-ab81-7b568b9b1aa3",
        "name": "part1",
        "value": "={{ String($json.s.part1 ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "4580a64b-35c7-478d-af91-b41ab550d107",
+       "id": "424d939e-e7ee-413c-a691-bd1e849b5d73",
        "name": "part2",
        "value": "={{ String($json.s.part2 ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "5a467330-c327-442f-9137-775fb9139d6a",
+       "id": "730f60e2-73b2-488c-afbb-b48d4040820e",
        "name": "part3",
        "value": "={{ String($json.s.part3 ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "827721d3-a4bb-49ae-9870-a081dbd0ed0c",
+       "id": "271632fd-a2c7-4b3f-9037-a4a73953b473",
        "name": "part4",
        "value": "={{ String($json.s.part4 ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "92241174-2e06-4304-95d9-a52d33dfe695",
+       "id": "54e6f28f-09ae-49d6-b215-a0779427f775",
        "name": "cta_part1",
        "value": "={{ String($json.s.cta_part1 ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "841a6311-6a70-4161-af65-4d5b0135f29d",
+       "id": "6d587aac-84e5-4a87-9f7a-d748b0137087",
        "name": "cta_part2",
        "value": "={{ String($json.s.cta_part2 ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "4c0135f9-feb0-423b-ac3c-9dfaec1cf81d",
+       "id": "730aa5b0-58d6-4a0f-a334-95c5b4970af1",
        "name": "part2_label",
        "value": "={{ String($json.s.part2_label ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "869c5613-8aee-417c-b362-6eec58a398b1",
+       "id": "95b5a60f-fc06-4daf-994e-ccc176b49c09",
        "name": "part3_label",
        "value": "={{ String($json.s.part3_label ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "6a23dfe7-408a-4a70-890b-0a12be825be6",
+       "id": "6a37a24d-8734-4feb-bdd1-513f478a7684",
        "name": "part4_label",
        "value": "={{ String($json.s.part4_label ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "2446f686-765f-48ee-bb8c-e5cb20246b8a",
+       "id": "d0adf188-2963-47ff-a7ab-7b2950390946",
        "name": "final_badge",
        "value": "={{ String($json.s.final_badge ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "9f05bd4e-b940-411e-9421-32f4191bfb52",
+       "id": "4809518b-2432-422a-b95f-10d9df522d0e",
        "name": "final_title",
        "value": "={{ String($json.s.final_title ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "f90b47f1-7862-445a-8f85-4590c3097225",
+       "id": "d8ad127d-1a77-44dd-9152-56b42a317558",
        "name": "final_lead",
        "value": "={{ String($json.s.final_lead ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "c443aaef-477c-4ebe-9d85-f93a6e1e7994",
+       "id": "3dd20c92-2194-434d-a1d7-c371e76e98bd",
        "name": "final_quote",
        "value": "={{ String($json.s.final_quote ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "88aa16d4-19d7-4486-8525-df641f5e782b",
+       "id": "0c41de3c-a027-4f98-a8e4-941028821ae6",
        "name": "final_button",
        "value": "={{ String($json.s.final_button ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "5be1d2dd-850b-41bc-8032-1fa71901b868",
+       "id": "424080e3-ad27-407a-9730-6ec068975138",
        "name": "final_note",
        "value": "={{ String($json.s.final_note ?? '').trim() }}",
        "type": "string"
       },
       {
-       "id": "30085086-97ca-4a42-8d1f-d794c65113fc",
+       "id": "72a664aa-89a9-4df9-bf30-c22274079050",
        "name": "parse_mode",
        "value": "json_ok",
        "type": "string"
       },
       {
-       "id": "aa345c73-b9be-4b4b-a860-29b093044780",
+       "id": "e623c720-048d-418b-98f1-e52b2dac6b8b",
        "name": "writer_model",
        "value": "gpt-6-luna",
        "type": "string"
@@ -249,7 +249,7 @@
     "includeOtherFields": false,
     "options": {}
    },
-   "id": "8ced6b3c-e23d-4c62-8489-5168e1a5b298",
+   "id": "4158e673-9b74-41f9-9c74-bede1a836685",
    "position": [
     2640,
     0
@@ -269,7 +269,7 @@
      },
      "conditions": [
       {
-       "id": "15c87f8a-bb25-4711-971a-768e7275243a",
+       "id": "49aa74c2-b36a-449f-ad0b-515b4065848d",
        "leftValue": "={{ $json.headline.length }}",
        "operator": {
         "type": "number",
@@ -278,7 +278,7 @@
        "rightValue": 30
       },
       {
-       "id": "c6592002-973a-4d7a-aaba-230bf53a366c",
+       "id": "d8729087-45f2-4891-8eeb-d160e85b5b13",
        "leftValue": "={{ $json.part1.length }}",
        "operator": {
         "type": "number",
@@ -287,7 +287,7 @@
        "rightValue": 1500
       },
       {
-       "id": "871bbe88-9d61-4522-8ead-ee5a3dab9592",
+       "id": "eae9465e-e149-42ca-9d36-39630d06f40c",
        "leftValue": "={{ $json.part2.length }}",
        "operator": {
         "type": "number",
@@ -296,7 +296,7 @@
        "rightValue": 1500
       },
       {
-       "id": "15572a8f-bc97-4c4e-a9db-54ccb2c0dea9",
+       "id": "4205ff7c-a610-420c-8c2c-cc9c16321922",
        "leftValue": "={{ $json.part3.length }}",
        "operator": {
         "type": "number",
@@ -305,7 +305,7 @@
        "rightValue": 1500
       },
       {
-       "id": "8276721c-de57-45e0-963c-ac44d76b9a81",
+       "id": "8539532b-5b06-4a02-9b08-4a136220a111",
        "leftValue": "={{ $json.part4.length }}",
        "operator": {
         "type": "number",
@@ -319,7 +319,7 @@
     "looseTypeValidation": true,
     "options": {}
    },
-   "id": "be65eecb-b5c6-4b4c-9a91-d887fd3df473",
+   "id": "a4bafc48-d562-4115-8657-89c3bc6d8544",
    "position": [
     2880,
     0
@@ -333,7 +333,7 @@
     "assignments": {
      "assignments": [
       {
-       "id": "a9fd242a-9651-4cb6-a6ce-59769775f427",
+       "id": "512e6f55-f6ef-44ed-a137-671e6d06a072",
        "name": "fail_msg",
        "value": "={{ 'STORY_INCOMPLETE: ' + ['headline','part1','part2','part3','part4'].map(k=>k+'='+String($json[k]).length).join(', ') }}",
        "type": "string"
@@ -343,7 +343,7 @@
     "includeOtherFields": true,
     "options": {}
    },
-   "id": "6a458ca8-9a47-451f-a510-4309c06dc27d",
+   "id": "34ba49c1-e36a-4691-a57e-828d9f38a9fd",
    "position": [
     3120,
     0
@@ -357,7 +357,7 @@
     "jsCode": "// JS-ИСКЛЮЧЕНИЕ: проверка текста: регулярки по 7 полям (иероглифы/латиница/кириллица/markdown/служебные поля) и пересечение предложений между частями — в IF/Set это не выразить\n// Проверка истории перед сборкой. Код только ищет проблемы; переписывает текст модель (Story Fixer).\nconst s = { ...$json };\nconst MAX_FIX = 2;\nconst attempt = $runIndex;                 // 0 - первая проверка, дальше проверки после правок\nlet COMMENT_MAX_RU = 4000;                 // весь комментарий вместе с метками, призывом и ссылкой\ntry { const o = Number($('Edit Fields4').first().json.row.max_ru); if (o > 0) COMMENT_MAX_RU = o; } catch (e) {}   // только для тестов\nconst LINK_RESERVE = 100;                  // ссылка добавляется позже в BR Row DONE\n\nconst LANG_MAP = { ru:'ru', rus:'ru', russian:'ru', 'русский':'ru', en:'en', eng:'en', english:'en', uk:'uk', ua:'uk', ukr:'uk', ukrainian:'uk', 'українська':'uk',\n  pl:'pl', pol:'pl', polish:'pl', polski:'pl', es:'es', esp:'es', spanish:'es', espanol:'es', 'español':'es', pt:'pt', por:'pt', portuguese:'pt', 'português':'pt', portugues:'pt',\n  it:'it', italian:'it', de:'de', german:'de', deutsch:'de', germany:'de', fr:'fr', french:'fr', ro:'ro', romanian:'ro', romunian:'ro', tr:'tr', turkish:'tr', cs:'cs', czech:'cs', bg:'bg', bulgarian:'bg' };\nlet lang = 'en';\ntry { const raw = String($('Edit Fields4').first().json.lang || '').trim().toLowerCase(); lang = LANG_MAP[raw] || LANG_MAP[raw.slice(0, 2)] || 'en'; } catch (e) {}\n\nconst _NAMES = { rus:'ru', russian:'ru', 'русский':'ru', eng:'en', english:'en', 'английский':'en', ge:'ka', geo:'ka', kat:'ka', georgian:'ka', 'грузинский':'ka', 'ქართული':'ka', ua:'uk', ukr:'uk', ukrainian:'uk', 'украинский':'uk', 'українська':'uk',\n  pol:'pl', polish:'pl', polski:'pl', 'польский':'pl', esp:'es', spanish:'es', 'español':'es', espanol:'es', 'испанский':'es', ger:'de', german:'de', deutsch:'de', 'немецкий':'de', fre:'fr', french:'fr', francais:'fr', 'французский':'fr',\n  ita:'it', italian:'it', italiano:'it', por:'pt', portuguese:'pt', 'português':'pt', portugues:'pt', rom:'ro', romanian:'ro', 'română':'ro', tur:'tr', turkish:'tr', arm:'hy', armenian:'hy', 'армянский':'hy', 'հայերեն':'hy',\n  kaz:'kk', kazakh:'kk', 'казахский':'kk', bel:'be', belarusian:'be', bul:'bg', bulgarian:'bg', srp:'sr', serbian:'sr', aze:'az', azerbaijani:'az', uzb:'uz', uzbek:'uz', heb:'he', hebrew:'he', ara:'ar', arabic:'ar', gre:'el', greek:'el',\n  hun:'hu', hungarian:'hu', hungerian:'hu', magyar:'hu' };\nconst _PREFIX = [['russ','ru'],['русс','ru'],['rus','ru'],['engl','en'],['англ','en'],['georg','ka'],['груз','ka'],['ქართ','ka'],['ukr','uk'],['укр','uk'],['pol','pl'],['поль','pl'],['span','es'],['espa','es'],['испа','es'],\n  ['germ','de'],['deut','de'],['неме','de'],['fren','fr'],['fran','fr'],['фран','fr'],['ital','it'],['итал','it'],['port','pt'],['порт','pt'],['rom','ro'],['rum','ro'],['рум','ro'],['turk','tr'],['tür','tr'],['тур','tr'],\n  ['arm','hy'],['арм','hy'],['հայ','hy'],['kaz','kk'],['каз','kk'],['bulg','bg'],['болг','bg'],['serb','sr'],['серб','sr'],['azer','az'],['азер','az'],['uzb','uz'],['узб','uz'],['czech','cs'],['чеш','cs'],['dutch','nl'],\n  ['hung','hu'],['венг','hu'],['greek','el'],['греч','el'],['hebr','he'],['иврит','he'],['arab','ar'],['араб','ar'],['finn','fi'],['swed','sv'],['lith','lt'],['latv','lv'],['eston','et'],['croat','hr'],['slovak','sk'],['slovene','sl'],['alban','sq']];\nconst langKey = (raw) => { const s = String(raw || '').trim().toLowerCase(); if (!s) return ''; if (_NAMES[s]) return _NAMES[s]; if (/^[a-z]{2}$/.test(s)) return s; for (const [p, k] of _PREFIX) if (s.startsWith(p)) return k; return ''; };\ntry { const k = langKey($('Edit Fields4').first().json.lang); if (k) lang = k; } catch (e) {}\nconst CYR = ['ru', 'uk', 'bg', 'be', 'sr', 'mk', 'kk'].includes(lang);\nconst NONLATIN = ['ka', 'hy', 'el', 'he', 'ar'].includes(lang);\n\nconst LABELS = { ru:['ЧАСТЬ 2','ЧАСТЬ 3'], uk:['ЧАСТИНА 2','ЧАСТИНА 3'], bg:['ЧАСТ 2','ЧАСТ 3'], en:['PART 2','PART 3'], pl:['CZĘŚĆ 2','CZĘŚĆ 3'], es:['PARTE 2','PARTE 3'], pt:['PARTE 2','PARTE 3'],\n  it:['PARTE 2','PARTE 3'], de:['TEIL 2','TEIL 3'], fr:['PARTIE 2','PARTIE 3'], ro:['PARTEA 2','PARTEA 3'], tr:['BÖLÜM 2','BÖLÜM 3'], cs:['ČÁST 2','ČÁST 3'] };\nconst [L2, L3] = LABELS[lang] || LABELS.en;\n\nconst FIELDS = ['headline', 'part1', 'part2', 'part3', 'part4', 'cta_part1', 'cta_part2'];\nconst issues = {};\nconst add = (f, msg) => { (issues[f] = issues[f] || []).push(msg); };\n\nconst CJK = /[぀-ヿ㐀-䶿一-鿿가-힯]/g;\nconst ALLOW = /^(Facebook|WhatsApp|Instagram|Wi-?Fi|iPhone|SMS|OK|DNA|USB|TV|VIP|SUV|CEO|ATM|ID|PIN|GPS|YouTube|Google|Uber|Netflix|Zoom|Telegram|Viber|Instagram|TikTok|Apple|Android|iOS|PDF|DJ|MBA|PS|VR|LED|SOS|CCTV|ICU|HR|IT)$/i;\nconst KEYLEAK = /(?:cta_part[12]|part[1-4]_label|final_(?:badge|title|lead|quote|button|note)|hero_name|headline|part[1-4])[\"']?\\s*[:=]\\s*[\"'{]|[\"']\\s*,\\s*[\"'](?:cta_part|part\\d|final_)|\\\\n|\\{\\s*\"|\\}\\s*$/i;\nconst MD = /\\*\\*|__|^\\s*#{1,6}\\s|^\\s*[-*•]\\s+\\S/m;\nconst LABEL_RE = /^\\s*(?:ЧАСТЬ|ЧАСТИНА|ЧАСТ|PART|PARTE|PARTEA|PARTIE|TEIL|CZĘŚĆ|BÖLÜM|ČÁST)\\s*[1-4]\\b/im;\n\nconst sentences = (t) => String(t || '').split(/(?<=[.!?…»”\"])\\s+/).map(x => x.toLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim()).filter(x => x.split(' ').length >= 8);\nconst overlap = (a, b) => { const sb = new Set(sentences(b)); return sentences(a).filter(x => sb.has(x)).length; };\n\nfor (const f of FIELDS) {\n  const t = String(s[f] || '');\n  if (!t.trim()) { add(f, 'empty'); continue; }\n  const cjk = t.match(CJK);\n  if (cjk) add(f, 'иероглифы: ' + [...new Set(cjk)].slice(0, 6).join(''));\n  if (CYR || NONLATIN) {\n    const lat = (t.match(/[A-Za-z]{2,}(?:-[A-Za-z]+)*/g) || []).filter(w => !ALLOW.test(w));\n    if (lat.length) add(f, 'латиница в тексте на языке с нелатинской письменностью: ' + [...new Set(lat)].slice(0, 6).join(', '));\n  }\n  if (!CYR) {\n    const cy = t.match(/[Ѐ-ӿ]{2,}/g);\n    if (cy) add(f, 'кириллица в тексте на другом языке: ' + [...new Set(cy)].slice(0, 6).join(', '));\n  }\n  if (KEYLEAK.test(t)) add(f, 'служебные поля/JSON внутри текста');\n  if (MD.test(t)) add(f, 'markdown или маркированный список');\n  if (f.startsWith('part') && LABEL_RE.test(t)) add(f, 'в тексте есть заголовок части (ЧАСТЬ/PART/PARTE)');\n}\n\n// куски других частей и призыв внутри тела\nif (overlap(s.part2, s.part1) >= 2) add('part2', 'повторяет предложения из части 1');\nif (overlap(s.part3, s.part2) >= 2) add('part3', 'повторяет предложения из части 2');\nif (overlap(s.part4, s.part3) >= 2) add('part4', 'повторяет предложения из части 3');\nconst norm = (t) => String(t || '').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();\nconst ctaKey = norm(s.cta_part2).slice(0, 30);\nif (ctaKey.length >= 20) for (const f of ['part1', 'part2', 'part3']) if (norm(s[f]).includes(ctaKey)) add(f, 'внутри текста стоит призыв (лайк/комментарий): его место только после истории');\nif (/^\\s*(?:❤️|👇)/.test(String(s.part2 || ''))) add('part2', 'текст начинается с призыва или эмодзи');\n\n// длина русского комментария целиком\nconst body2 = String(s.part2 || '').replace(/\\r/g, '').replace(/\\n{2,}/g, '\\n').trim();\nconst len = (x) => Array.from(String(x)).length;\nconst overhead = len(L2) + 2 + 2 + len(String(s.cta_part2 || '').trim()) + 2 + len(L3) + 1 + LINK_RESERVE;\nconst total = overhead + len(body2);\nconst bodyMax = COMMENT_MAX_RU - overhead;\nif (lang === 'ru' && total > COMMENT_MAX_RU) add('part2', `слишком длинно: комментарий сейчас ${total} символов, максимум ${COMMENT_MAX_RU}; текст части 2 сейчас ${len(body2)}, нужно не больше ${Math.round(bodyMax * 0.96)} (цель ${Math.round(bodyMax * 0.88)}–${Math.round(bodyMax * 0.96)})`);\n\nconst bad = Object.keys(issues);\nconst ok = bad.length === 0;\nif (!ok && attempt >= MAX_FIX) {\n  return [{ json: { ...s, check_ok: false, check_issues: issues, check_attempt: attempt, check_fail: true, comment_total: total } }];\n}\nreturn [{ json: { ...s, check_ok: ok, check_issues: issues, check_attempt: attempt, check_fail: false, comment_total: total, comment_body_max: bodyMax, lang_key: lang } }];\n"
    },
    "onError": "continueErrorOutput",
-   "id": "0fe327e8-ce34-409b-999d-4acfb4579ff3",
+   "id": "e8a15b5c-ed22-4434-b767-939f18c3f1ce",
    "position": [
     3360,
     0
@@ -380,7 +380,7 @@
         },
         "conditions": [
          {
-          "id": "bfbba0e2-ab86-4715-83bf-21b9a2e8e2a8",
+          "id": "5cb9af35-1eff-42f2-b874-eefadccfc4b1",
           "leftValue": "={{ $json.check_ok }}",
           "operator": {
            "type": "boolean",
@@ -404,7 +404,7 @@
         },
         "conditions": [
          {
-          "id": "c2d66484-ac2c-4a30-b2d8-64925ffb94d0",
+          "id": "fadc9df8-f730-4fd8-a073-59f9f1402036",
           "leftValue": "={{ $json.check_fail }}",
           "operator": {
            "type": "boolean",
@@ -425,7 +425,7 @@
      "fallbackOutput": "extra"
     }
    },
-   "id": "e7976a2f-148e-489d-b1f7-2ee7746a97cc",
+   "id": "222af5f4-bc1f-40ee-b2dd-54836a0e1ca6",
    "position": [
     3600,
     0
@@ -439,7 +439,7 @@
     "assignments": {
      "assignments": [
       {
-       "id": "443ea928-7a4d-4882-b8a1-e799d7f886eb",
+       "id": "108d9a81-18b3-4fc2-babb-b153738ceaf8",
        "name": "fail_msg",
        "value": "={{ 'STORY_CHECK_FAIL после ' + $json.check_attempt + ' правок: ' + Object.entries($json.check_issues||{}).map(([f,m])=>f+': '+m.join('; ')).join(' | ').slice(0,400) }}",
        "type": "string"
@@ -449,7 +449,7 @@
     "includeOtherFields": true,
     "options": {}
    },
-   "id": "4fdfc7e8-9b17-483b-8bbc-20e7c4a61827",
+   "id": "72bf8420-e1fb-4dc6-b47f-3339890adbfd",
    "position": [
     3840,
     0
@@ -463,25 +463,25 @@
     "assignments": {
      "assignments": [
       {
-       "id": "71ac368c-3929-4e13-85bc-d79d0bd5438c",
+       "id": "8ae6a1bd-0622-469d-857f-dcef43a3f0b2",
        "name": "fix_fields",
        "value": "={{ Object.keys($json.check_issues||{}).filter(f=>[\"headline\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\"].includes(f)) }}",
        "type": "array"
       },
       {
-       "id": "bac75d70-b1a8-4116-9c98-72fd555e32aa",
+       "id": "836f7fee-15fd-46b2-852c-a2dfdf189fc3",
        "name": "fix_system",
        "value": "=Ты редактор виральных историй для Facebook. Тебе дают готовую историю из четырёх частей и список проблем в отдельных полях.\nПерепиши ТОЛЬКО поля из задания и верни только их. Остальное дано для контекста, его не трогай и не повторяй.\nПиши строго на языке вывода ({{ $('Edit Fields4').first().json.lang }}), без единого слова другим языком или иероглифами и без латиницы внутри кириллического текста. Грамматический род рассказчика тот же, что в исходных частях.\nСюжет, герои, имена и хронология остаются теми же. Новых сюжетных линий не добавляй, ключевые события, эмоции и интригу сохраняй.\nНикаких имён полей, JSON, кавычек-обрамления, markdown, заголовков частей (ЧАСТЬ/PART/PARTE), эмодзи-призывов внутри текста истории. Призыв поставить лайк и написать комментарий живёт отдельно и в тело частей не входит.\nЕсли поле повторяет предложения из соседней части, перепиши его так, чтобы оно продолжало историю, а не пересказывало прошлую часть.\nЕсли задан максимальный объём, обязательно уложись в него: сократи второстепенные описания и повторы, но сохрани события, эмоции, интригу и последнюю строку. Абзацы разделяй одним переносом строки, без пустых строк.\nКаждая часть обрывается или заканчивается так же, как в исходной (если часть заканчивалась многоточием на крючке, оставь крючок).",
        "type": "string"
       },
       {
-       "id": "8c274513-4c75-4193-b83d-d1dcad5bf5e7",
+       "id": "cf327fc5-2be1-4422-99b4-58d4d13e3cb8",
        "name": "fix_user",
        "value": "=ЗАДАНИЕ:\n{{ Object.keys($json.check_issues||{}).filter(f=>[\"headline\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\"].includes(f)).map(f=>'- '+f+': '+$json.check_issues[f].join('; ')).join('\\n') }}\n\nИСТОРИЯ (контекст):\n{{ JSON.stringify({headline:$json.headline,part1:$json.part1,part2:$json.part2,part3:$json.part3,part4:$json.part4,cta_part2:$json.cta_part2}) }}",
        "type": "string"
       },
       {
-       "id": "722393d8-6517-4da8-85f6-cb1be2a05b83",
+       "id": "0c5a1ac8-636e-4e26-bc64-107c0e40cb7b",
        "name": "fix_schema",
        "value": "={{ { type:'object', additionalProperties:false, required:Object.keys($json.check_issues||{}).filter(f=>[\"headline\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\"].includes(f)), properties:Object.fromEntries(Object.keys($json.check_issues||{}).filter(f=>[\"headline\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\"].includes(f)).map(f=>[f,{type:'string'}])) } }}",
        "type": "object"
@@ -491,7 +491,7 @@
     "includeOtherFields": true,
     "options": {}
    },
-   "id": "c671b4de-b9b8-4160-8887-bafb27660057",
+   "id": "1ee9abef-0478-407a-a56d-4d11db7df722",
    "position": [
     4080,
     0
@@ -542,7 +542,7 @@
      "name": "Sergey_api"
     }
    },
-   "id": "fbf372d1-0481-4e1c-ab97-5574ed466e54",
+   "id": "abec80f4-2f2b-4289-b71c-06745f8e9c31",
    "position": [
     4320,
     0
@@ -556,7 +556,7 @@
     "assignments": {
      "assignments": [
       {
-       "id": "0700adcf-0887-404e-96c7-c38757d0e48b",
+       "id": "0e6e4a27-dbf3-4d54-ae55-b3a45ea521d9",
        "name": "patch",
        "value": "={{ (()=>{const t=($json.output||[]).find(o=>o.type==='message').content.find(c=>c.type==='output_text').text;return typeof t==='string'?JSON.parse(t):t})() }}",
        "type": "object"
@@ -567,7 +567,7 @@
     "options": {}
    },
    "onError": "continueErrorOutput",
-   "id": "231922de-15d3-448b-9ff8-1d73e47991a2",
+   "id": "4754a355-3d9b-4ed1-a57e-57f101043f4a",
    "position": [
     4560,
     0
@@ -581,121 +581,121 @@
     "assignments": {
      "assignments": [
       {
-       "id": "44ec74fc-19db-4736-83c7-b312fd685605",
+       "id": "c94d813c-ff2b-407c-ac82-c76636ffe50a",
        "name": "headline",
        "value": "={{ String($json.patch.headline || '').trim() || $('Build Fix').first().json.headline }}",
        "type": "string"
       },
       {
-       "id": "2cfa44dd-13c5-43de-9d3a-993897720c5d",
+       "id": "c7ea3496-1a2d-43a7-b28b-978a2d8d68e2",
        "name": "hero_name",
        "value": "={{ $('Build Fix').first().json.hero_name }}",
        "type": "string"
       },
       {
-       "id": "dae68c7a-2d2e-41eb-8d6a-e016ccc43f38",
+       "id": "db4f0af5-7660-413b-a950-7f0e4395095a",
        "name": "part1",
        "value": "={{ String($json.patch.part1 || '').trim() || $('Build Fix').first().json.part1 }}",
        "type": "string"
       },
       {
-       "id": "7a53b9c6-7007-4572-8957-5d0c539f6b3c",
+       "id": "8ac2f55c-265b-478e-8d4d-fedfe8a3894c",
        "name": "part2",
        "value": "={{ String($json.patch.part2 || '').trim() || $('Build Fix').first().json.part2 }}",
        "type": "string"
       },
       {
-       "id": "06d90b03-c76d-4b41-9434-97b76487a45c",
+       "id": "e787afc2-9fd2-4b5b-8c3d-20d2cfd4c158",
        "name": "part3",
        "value": "={{ String($json.patch.part3 || '').trim() || $('Build Fix').first().json.part3 }}",
        "type": "string"
       },
       {
-       "id": "c3befa22-2f8d-4416-a314-c383c1c546d7",
+       "id": "d6e5d1d8-3461-4161-b62b-ac402bb3af10",
        "name": "part4",
        "value": "={{ String($json.patch.part4 || '').trim() || $('Build Fix').first().json.part4 }}",
        "type": "string"
       },
       {
-       "id": "8c4fed59-6ecb-4ae8-8c9e-b5f5ab243f98",
+       "id": "346ad142-9901-4e78-a778-cf5609bc249c",
        "name": "cta_part1",
        "value": "={{ String($json.patch.cta_part1 || '').trim() || $('Build Fix').first().json.cta_part1 }}",
        "type": "string"
       },
       {
-       "id": "0c3c04da-1b0a-4636-bc98-f2e09cac731a",
+       "id": "f7e06f73-d5b3-4ece-be97-34f42e865796",
        "name": "cta_part2",
        "value": "={{ String($json.patch.cta_part2 || '').trim() || $('Build Fix').first().json.cta_part2 }}",
        "type": "string"
       },
       {
-       "id": "76b5b7ff-0096-46be-9f41-4b155097b328",
+       "id": "25f2d20f-d0de-42eb-887e-a7f2591831de",
        "name": "part2_label",
        "value": "={{ $('Build Fix').first().json.part2_label }}",
        "type": "string"
       },
       {
-       "id": "7d75074d-2e67-4710-a1b0-cd4bd6ad8651",
+       "id": "4ce0fbe0-d0fc-446c-994e-9ee66523281d",
        "name": "part3_label",
        "value": "={{ $('Build Fix').first().json.part3_label }}",
        "type": "string"
       },
       {
-       "id": "0fe63d59-53c5-4b81-8015-6e385cda93b8",
+       "id": "b08ea596-df02-4950-b33d-ebf350b5f9ac",
        "name": "part4_label",
        "value": "={{ $('Build Fix').first().json.part4_label }}",
        "type": "string"
       },
       {
-       "id": "e4f6c1ae-9382-4490-af51-c77a49f4db29",
+       "id": "5ac9dfa0-dbfb-4db0-a09f-2026c025dc0e",
        "name": "final_badge",
        "value": "={{ $('Build Fix').first().json.final_badge }}",
        "type": "string"
       },
       {
-       "id": "7ecdcaa3-b123-4c83-966c-5316441b05b8",
+       "id": "dd495b87-8fa8-461a-81d7-01b1dcb1f146",
        "name": "final_title",
        "value": "={{ $('Build Fix').first().json.final_title }}",
        "type": "string"
       },
       {
-       "id": "694f6092-8c7a-4466-8daf-c66f0599dfc5",
+       "id": "c6158551-2e76-4df5-8544-d66d63966862",
        "name": "final_lead",
        "value": "={{ $('Build Fix').first().json.final_lead }}",
        "type": "string"
       },
       {
-       "id": "094eca4a-1729-4a00-b15c-fb7239be9670",
+       "id": "d7997966-016e-4982-a334-a7c1fe64109a",
        "name": "final_quote",
        "value": "={{ $('Build Fix').first().json.final_quote }}",
        "type": "string"
       },
       {
-       "id": "a880bb18-66a9-4804-a08b-9e2ea3bc9c09",
+       "id": "7c047dc2-415b-40cb-a83e-8bf6ab50e65b",
        "name": "final_button",
        "value": "={{ $('Build Fix').first().json.final_button }}",
        "type": "string"
       },
       {
-       "id": "8b491a70-b3ce-4c54-a6ff-c34b2e408f82",
+       "id": "47ee4070-aa17-4017-ac56-594bcb2bf93f",
        "name": "final_note",
        "value": "={{ $('Build Fix').first().json.final_note }}",
        "type": "string"
       },
       {
-       "id": "1d1aa627-f7e9-4b24-8ee9-f64feb262195",
+       "id": "5b258c48-f38a-4c86-80a1-165463c196aa",
        "name": "fix_rounds",
        "value": "={{ ($('Build Fix').first().json.fix_rounds || 0) + 1 }}",
        "type": "number"
       },
       {
-       "id": "6cb65974-00f3-4714-8dfd-65ccd219a61e",
+       "id": "ea44e0ab-e65a-419c-bc07-864ba49f26d6",
        "name": "parse_mode",
        "value": "json_ok",
        "type": "string"
       },
       {
-       "id": "9bfbff0b-950a-4e74-b2f5-2c1c41916e93",
+       "id": "8728b295-3c6d-41bc-89aa-e550d734579c",
        "name": "writer_model",
        "value": "gpt-6-luna",
        "type": "string"
@@ -705,7 +705,7 @@
     "includeOtherFields": false,
     "options": {}
    },
-   "id": "9d7ba5eb-f13e-41fd-8cd9-a8185c6c1e23",
+   "id": "4b8160bf-15aa-43f8-904e-61465d564549",
    "position": [
     4800,
     0
@@ -719,19 +719,19 @@
     "assignments": {
      "assignments": [
       {
-       "id": "96035604-29ce-42cb-88da-2e9276bc16aa",
+       "id": "c4ac9a61-b2ae-4329-8fb5-88aa903e48b1",
        "name": "ok",
        "value": "={{ !!$json.headline && !!$json.part1 && !!$json.part2 && !!$json.part3 && !!$json.part4 }}",
        "type": "boolean"
       },
       {
-       "id": "e5749e96-47b5-4f89-bc69-6b165a11dcc2",
+       "id": "9198ba9f-79e6-4606-b1fa-7bfc98538290",
        "name": "story",
        "value": "={{ { headline:$json.headline, hero_name:$json.hero_name, part1:$json.part1, part2:$json.part2, part3:$json.part3, part4:$json.part4, cta_part1:$json.cta_part1, cta_part2:$json.cta_part2, part2_label:$json.part2_label, part3_label:$json.part3_label, part4_label:$json.part4_label, final_badge:$json.final_badge, final_title:$json.final_title, final_lead:$json.final_lead, final_quote:$json.final_quote, final_button:$json.final_button, final_note:$json.final_note } }}",
        "type": "object"
       },
       {
-       "id": "75e5c595-2cf2-4867-90a3-3bf1884784c1",
+       "id": "8ee7330e-b1a2-4456-851a-84fbfb3291ba",
        "name": "meta",
        "value": "={{ { module:'text.luna6', model:$json.writer_model, duration_s:Math.round(($now.toMillis()-$('Edit Fields4').first().json.t0)/100)/10, error:null, lang_key:$json.lang_key||null, check_attempt:$json.check_attempt ?? null, parse_mode:$json.parse_mode, fix_rounds:$json.fix_rounds||0 } }}",
        "type": "object"
@@ -741,7 +741,7 @@
     "includeOtherFields": false,
     "options": {}
    },
-   "id": "df72e3b3-2d3e-471e-a19b-63e1bb926712",
+   "id": "28b3bf34-3c24-4805-91a9-254847f79c53",
    "position": [
     5040,
     0
@@ -755,19 +755,19 @@
     "assignments": {
      "assignments": [
       {
-       "id": "4d18548e-8e1e-45db-969e-411b2ee3ab56",
+       "id": "a53935c6-9341-4009-b61d-57d86b58cc56",
        "name": "ok",
        "value": "={{ false }}",
        "type": "boolean"
       },
       {
-       "id": "5ce0b9f1-52e3-4a09-85c8-b253e6d7693d",
+       "id": "7735c240-5610-443d-96a3-44d4a1eb17c0",
        "name": "story",
        "value": "={{ null }}",
        "type": "object"
       },
       {
-       "id": "0a4391a3-62a8-466c-a1ac-ee48962ffc89",
+       "id": "0d8e1e5d-53c0-4e34-bb7c-7bf2b2bf6007",
        "name": "meta",
        "value": "={{ { module:'text.luna6', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('Edit Fields4').first().json.t0)/100)/10, error:String($json.fail_msg || $json.error?.message || $json.error || $json.message || 'неизвестная ошибка').slice(0,800), failed_at:$prevNode.name } }}",
        "type": "object"
@@ -777,7 +777,7 @@
     "includeOtherFields": false,
     "options": {}
    },
-   "id": "f19b9bac-4a48-4a56-82d5-465084938293",
+   "id": "fa92a2c7-ca6c-4b11-acf8-9e5d03f358a3",
    "position": [
     5280,
     0
@@ -792,7 +792,7 @@
     "width": 480,
     "height": 200
    },
-   "id": "4961a56c-c44f-423f-b217-1db269ea5a4b",
+   "id": "13df054d-e69e-43f7-b128-32d373d75945",
    "position": [
     5520,
     0
@@ -821,7 +821,7 @@
     },
     "options": {}
    },
-   "id": "47a1a6ca-950d-4d49-a22b-5c6425a48ce2",
+   "id": "1ce56a9d-981d-48ba-8638-a5d8add78617",
    "position": [
     5760,
     0
@@ -873,7 +873,7 @@
      "name": "Sergey_api"
     }
    },
-   "id": "ce409228-1e20-451a-8011-5a71fd02e62c",
+   "id": "20526700-599c-4b8d-b2cf-a3560da34fa2",
    "position": [
     6000,
     0
@@ -887,7 +887,7 @@
     "assignments": {
      "assignments": [
       {
-       "id": "14540456-dc63-4537-b517-4835fd252239",
+       "id": "1462edd0-a4ee-4833-adad-d681dd9e225d",
        "name": "output",
        "value": "={{ ($json.output||[]).map(o => (o && o.type==='message') ? ({...o, content:(o.content||[]).map(c => (c && c.text!==null && typeof c.text==='object') ? ({...c, text:JSON.stringify(c.text)}) : c)}) : o) }}",
        "type": "array"
@@ -897,7 +897,7 @@
     "includeOtherFields": true,
     "options": {}
    },
-   "id": "1dacfee0-9aa5-44d5-9778-00c5886adb66",
+   "id": "c9e558f0-d558-4c34-962a-67b335bc2112",
    "position": [
     6240,
     0
@@ -910,7 +910,7 @@
    "parameters": {
     "jsCode": "// JS-ИСКЛЮЧЕНИЕ: разбор двух черновиков, отбраковка (обрыв, короткие части, чужие буквы), сборка запросов проверки фактов и выбора начала\n\nconst CYR_L = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst scriptOf = (raw) => { raw = String(raw||'').toLowerCase(); if (CYR_L.includes(raw)) return 'cyr'; if (['georgian','ka','ge'].includes(raw)) return 'geo'; if (['armenian','hy','am'].includes(raw)) return 'arm'; if (['greek','el','gr'].includes(raw)) return 'grk'; return 'lat'; };\nconst RX = { cyr: /[Ѐ-ӿ]/g, geo: /[Ⴀ-ჿ]/g, arm: /[԰-֏]/g, grk: /[Ͱ-Ͽ]/g, lat: /[A-Za-zÀ-ɏ]/g };\nconst mixPct = (raw, t) => { t = String(t||''); const want = scriptOf(raw); let total = 0, good = 0;\n  for (const k of Object.keys(RX)) { const n = (t.match(RX[k]) || []).length; total += n; if (k === want) good = n; }\n  return total ? 100 * (total - good) / total : 0; };\nconst PARTS = ['part1','part2','part3','part4'];\nconst storyText = (d) => ['headline', ...PARTS].map(k => String(d[k] || '')).join(' ');\nconst HOOK_SYS = \"Ты редактор вирусного паблика историй в Facebook. Даны два варианта начала одной истории: заголовок и пост (часть 1). Какой сильнее заставит читателя дочитать пост и открыть продолжение в комментариях? Важнее всего: конкретная шокирующая сцена с первой строки, живой голос, интрига без разгадки, сильный обрыв в конце поста. Логические ошибки начала тоже учитывай. Коротко объясни и выбери.\";\nconst FACT_EDITOR = \"Ты корректор фактов. Тебе дают ИСХОДНИК, ПЛАН (канон: имена, роли, возрасты, суммы, сроки, кто что знает) и историю из 4 частей. В ПЛАНЕ есть СЕТКА СЦЕН (grid): для каждой сцены день и время, место, кто присутствует, что кто знает. Сверяй текст прежде всего с ней. Найди ТОЛЬКО фактические ошибки и сломанные фразы — стиль не трогай:\\n- расхождение с сеткой: не тот день/время, не то место, в сцене говорит или действует тот, кого там нет, человек «приехал» без сцены приезда, время пошло назад;\\n- противоречие плану или прошлым частям (имя, возраст, сумма, срок, кто что сделал);\\n- человек говорит или действует не там, где находится; реплика отдана не тому; разговор по телефону и одновременно присутствие;\\n- рассказчик знает или удивляется тому, чего не мог знать / что уже знал;\\n- ПРЕДМЕТ: предмет в двух состояниях или местах (кольцо на пальце до предложения; «положила рядом с коробкой», а коробки не было; шрам, которого не было);\\n- ЗНАНИЕ: персонаж говорит или реагирует так, будто знает то, чего по сетке сцен ещё не знает (или наоборот удивляется тому, что уже знал/сам сказал);\\n- крючок в конце части 1–3 без ответа в следующей части;\\n- грамматически сломанная фраза, неверный род/падеж, смешение «вы/ты», латинская буква в русском слове;\\n- неправдоподобная сумма или срок для России;\\n- ВРЕМЯ: день/срок названы по-разному в разных местах (послезавтра/в субботу/в воскресенье), время пошло назад;\\n- ИМЯ: имя или фамилия героя/персонажа расходится с планом или между частями; у двух персонажей одно имя;\\n- ТЕЛЕФОН: в части больше одного звонка/сообщения или кульминация и развязка идут по телефону, а не очно;\\n- ДЕНЬГИ: в части 4 больше двух фраз о суммах, долях, счетах, расчётах (ОДНА запись на всю часть, не на каждую фразу);\\n- МОТИВ (образец ошибки: «Я просила скрыть от мужа» / «Я сама решу, когда ему рассказать» — без слов «потому что» и причины; образец исправления: «Я просила скрыть от мужа: он считает, что я зря трачу деньги на себя»): второстепенный герой с заметным поведением (прячет лицо, нервничает, уходит, просит молчать) без названной причины к концу части 2, либо его реплики противоречат его роли или друг другу. REWRITE: вставь одну прямую фразу героя с причиной (простая, без диагнозов и подробностей) или убери противоречащую реплику;\\n- ПОВТОР: одно и то же событие/сцена сыграны дважды в разных частях;\\n- УШЁЛ: персонаж говорит или действует после того, как уехал/ушёл/повесил трубку, без сцены возвращения;\\n- КОНЕЦ: часть 1–3 заканчивается без нового факта или поворота (вопросом, вежливой фразой, итогом сцены).\\nДля каждой — точная цитата (10–40 слов, встречается один раз) и исправление (REWRITE) тем же голосом; если цитату надо убрать — CUT. Исправляй ТОЛЬКО заменой внутри предложения или реплики (REWRITE того же объёма). CUT ставь только если замена невозможна (такая ошибка всё равно считается, но текст не режется); не вставляй поясняющие фразы, пересказ и служебные пометки. Не трогай последнюю строку частей 1–3 и последнюю строку истории. Если ошибок нет — пустой список.\\nВерни JSON: {\\\"cuts\\\":[{\\\"quote\\\":\\\"...\\\",\\\"type\\\":\\\"ФАКТ|ГДЕ|РЕПЛИКА|ЗНАНИЕ|ПРЕДМЕТ|КРЮЧОК|ФРАЗА|СУММА|ПОВТОР|УШЁЛ|КОНЕЦ|ВРЕМЯ|ИМЯ|ТЕЛЕФОН|ДЕНЬГИ|МОТИВ\\\",\\\"action\\\":\\\"CUT|REWRITE\\\",\\\"rewrite\\\":\\\"...\\\"}],\\\"loosest\\\":\\\"\\\",\\\"verdict\\\":\\\"\\\"}\";\nconst CSCH = {\"type\": \"object\", \"properties\": {\"cuts\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"quote\": {\"type\": \"string\"}, \"type\": {\"type\": \"string\"}, \"action\": {\"type\": \"string\", \"enum\": [\"CUT\", \"REWRITE\"]}, \"rewrite\": {\"type\": \"string\"}}, \"required\": [\"quote\", \"type\", \"action\", \"rewrite\"], \"additionalProperties\": false}}, \"loosest\": {\"type\": \"string\"}, \"verdict\": {\"type\": \"string\"}}, \"required\": [\"cuts\", \"loosest\", \"verdict\"], \"additionalProperties\": false};\n\n// parse both drafts (plan aside), drop broken ones (cut off, short parts, foreign letters); build a facts-check request per draft\nconst raw = $('Edit Fields4').first().json.lang; const rp = $('Render Story Prompt').first().json; const out = [];\nfor (const it of $input.all()) { const r = it.json;\n  try { const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text');\n    if (r.status !== 'completed' || !part) continue; const d = JSON.parse(part.text); const plan = String(d.plan || ''); delete d.plan;\n    if (!PARTS.every(p => String(d[p] || '').length > 1200)) continue; const mix = mixPct(raw, storyText(d)); if (mix > 1) continue;\n    const fbody = { model: 'gpt-6-luna', max_output_tokens: 12000, reasoning: { effort: 'low' }, store: false, input: [ { role: 'system', content: FACT_EDITOR }, { role: 'user', content: 'ИСХОДНИК:\\n' + rp.user_prompt + '\\n\\nПЛАН:\\n' + plan + '\\n\\nИСТОРИЯ (JSON):\\n' + JSON.stringify(d) } ], text: { format: { type: 'json_schema', name: 'story_facts', strict: true, schema: CSCH } } };\n    out.push({ json: { valid: true, draft: d, plan, mix: Math.round(mix * 100) / 100, fbody } }); } catch (e) {} }\nif (out.length === 2) {\n  const hook = (d) => '=== headline ===\\n' + d.headline + '\\n\\n=== part1 ===\\n' + d.part1;\n  const hbody = { model: 'gpt-6-luna', max_output_tokens: 3000, store: false, input: [ { role: 'system', content: HOOK_SYS }, { role: 'user', content: '=== НАЧАЛО A ===\\n' + hook(out[0].json.draft) + '\\n\\n=== НАЧАЛО B ===\\n' + hook(out[1].json.draft) } ], text: { format: { type: 'json_schema', name: 'hook', strict: true, schema: { type: 'object', properties: { why: { type: 'string' }, winner: { type: 'string', enum: ['A', 'B'] } }, required: ['why', 'winner'], additionalProperties: false } } } };\n  out.push({ json: { valid: true, kind: 'hook', fbody: hbody } }); }\nreturn out.length ? out : [{ json: { valid: false } }];\n"
    },
-   "id": "9dca7bd2-e11c-479e-b5d6-39c4a4cff820",
+   "id": "52eaf8d1-c43b-45a0-9c5c-d9bd90e44ead",
    "position": [
     6480,
     0
@@ -929,7 +929,7 @@
      },
      "conditions": [
       {
-       "id": "7e2591c0-f071-40e8-9cde-317ff72c21c8",
+       "id": "07b32e36-baff-4e87-9a39-f11194309131",
        "leftValue": "={{ $json.valid }}",
        "rightValue": true,
        "operator": {
@@ -943,7 +943,7 @@
     },
     "options": {}
    },
-   "id": "23d8f493-c0af-42ab-b4d9-a891b67bc32e",
+   "id": "09487432-f8ce-42ca-a1da-6e57254400c0",
    "position": [
     6720,
     0
@@ -957,7 +957,7 @@
    "parameters": {
     "jsCode": "// JS-ИСКЛЮЧЕНИЕ: сведение ответов проверки фактов в выбор черновика/правок (подсчёт грубых ошибок, цитаты-правки)\n\nconst CYR_L = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst scriptOf = (raw) => { raw = String(raw||'').toLowerCase(); if (CYR_L.includes(raw)) return 'cyr'; if (['georgian','ka','ge'].includes(raw)) return 'geo'; if (['armenian','hy','am'].includes(raw)) return 'arm'; if (['greek','el','gr'].includes(raw)) return 'grk'; return 'lat'; };\nconst RX = { cyr: /[Ѐ-ӿ]/g, geo: /[Ⴀ-ჿ]/g, arm: /[԰-֏]/g, grk: /[Ͱ-Ͽ]/g, lat: /[A-Za-zÀ-ɏ]/g };\nconst mixPct = (raw, t) => { t = String(t||''); const want = scriptOf(raw); let total = 0, good = 0;\n  for (const k of Object.keys(RX)) { const n = (t.match(RX[k]) || []).length; total += n; if (k === want) good = n; }\n  return total ? 100 * (total - good) / total : 0; };\nconst PARTS = ['part1','part2','part3','part4'];\nconst storyText = (d) => ['headline', ...PARTS].map(k => String(d[k] || '')).join(' ');\n\n// pick the draft with fewer serious factual errors (who-is-where, unpaid hook, wrong speaker weigh more), then apply its fact fixes by quotes\nconst all = $('Two Drafts').all().map(i => i.json); const resAll = $input.all().map(i => i.json); const raw = $('Edit Fields4').first().json.lang;\nconst drafts = all.filter(d => d.kind !== 'hook'); const res = resAll.filter((r, i) => all[i] && all[i].kind !== 'hook');\nlet hookWin = null; const hi = all.findIndex(d => d.kind === 'hook');\nif (hi >= 0) { try { const r = resAll[hi]; const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text'); hookWin = JSON.parse(part.text).winner === 'B' ? 1 : 0; } catch (e) { hookWin = null; } }\nconst W = { 'ГДЕ': 3, 'КРЮЧОК': 3, 'РЕПЛИКА': 2, 'ЗНАНИЕ': 2, 'ФАКТ': 2, 'ПРЕДМЕТ': 1, 'СУММА': 1, 'ФРАЗА': 1, 'ПОВТОР': 3, 'УШЁЛ': 3, 'КОНЕЦ': 2, 'ВРЕМЯ': 3, 'ИМЯ': 3, 'ТЕЛЕФОН': 3, 'ДЕНЬГИ': 2, 'МОТИВ': 3 };\nconst GROSS = ['ГДЕ', 'УШЁЛ', 'ПОВТОР', 'ВРЕМЯ', 'ИМЯ', 'ПРЕДМЕТ', 'ЗНАНИЕ', 'МОТИВ'];\nconst grossN = (cs) => cs.filter(c => GROSS.includes(String(c.type || '').toUpperCase())).length;\nlet best = null; const scores = [];\ndrafts.forEach((d, i) => { let cuts = []; try { const r = res[i]; const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text'); cuts = JSON.parse(part.text).cuts || []; } catch (e) { cuts = []; }\n  const sc = cuts.reduce((a, c) => a + (W[String(c.type || '').toUpperCase()] || 1), 0); scores.push(sc); if (!best || sc < best.sc) best = { d, cuts, sc, i }; });\nif (drafts.length === 2 && hookWin !== null && Math.abs(scores[0] - scores[1]) <= 1) { const i = hookWin; best = { d: drafts[i], cuts: (() => { try { const r = res[i]; const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text'); return JSON.parse(part.text).cuts || []; } catch (e) { return []; } })(), sc: scores[i], i, byHook: true }; }\nconst ed = JSON.parse(JSON.stringify(best.d.draft)); let fixed = 0;\nconst lastLine = (t) => { const ps = String(t).split(/\\n+/).filter(x => x.trim()); return ps.length ? ps[ps.length - 1] : ''; };\nconst prot = PARTS.map(p => lastLine(ed[p]));\nfor (const c of best.cuts) { const q = String(c.quote || '').trim(); if (q.length < 15) continue; if (c.action !== 'REWRITE') continue; const rep = String(c.rewrite || '').trim();\n  if (!rep) continue; if (rep && mixPct(raw, rep) > 1) continue; if (prot.some(l => l && l.includes(q))) continue;\n  const p = PARTS.find(k => String(ed[k]).split(q).length === 2); if (!p) continue;\n  ed[p] = String(ed[p]).replace(q, rep).replace(/ {2,}/g, ' ').replace(/\\n{3,}/g, '\\n\\n').replace(/\\n +/g, '\\n'); fixed++; }\nfor (const p of PARTS) if (String(ed[p]).length < 0.85 * String(best.d.draft[p]).length) ed[p] = best.d.draft[p];\nreturn [{ json: { message: { role: 'assistant', content: JSON.stringify(ed) }, _plan: best.d.plan, _mix: best.d.mix, _model: 'gpt-6-luna', _pick: best.i + (best.byHook ? ' (по началу)' : ''), _hook: hookWin, _fact_scores: scores, _gross: grossN(best.cuts), _facts_fixed: fixed } }];\n"
    },
-   "id": "48207fc7-6a87-4ff7-a685-22c78db17a8e",
+   "id": "8dc45be5-e650-4a3c-9d9d-479e35ea841a",
    "position": [
     6960,
     0
@@ -976,7 +976,7 @@
      },
      "conditions": [
       {
-       "id": "49aa9238-d307-4e8e-9e14-4a82c07ec394",
+       "id": "21b87c2e-219d-4e1d-9c89-1bef3d3ead7a",
        "leftValue": "={{ Number($json._mix) }}",
        "rightValue": 1,
        "operator": {
@@ -989,7 +989,7 @@
     },
     "options": {}
    },
-   "id": "71160d64-6217-4dab-8ae8-b43f982d7878",
+   "id": "f8e95b54-cd41-4324-a78d-efa95734163a",
    "position": [
     7200,
     0
@@ -1008,9 +1008,9 @@
      },
      "conditions": [
       {
-       "id": "e7aef242-ea04-4570-9d4e-8b1e1d395613",
+       "id": "7dc5f2b3-1bd6-4cfb-beb2-5e00dc035610",
        "leftValue": "={{ Number($json._gross) }}",
-       "rightValue": 3,
+       "rightValue": 5,
        "operator": {
         "type": "number",
         "operation": "gte"
@@ -1021,7 +1021,7 @@
     },
     "options": {}
    },
-   "id": "2ec9514e-13e9-4465-9e91-95f8c6d78847",
+   "id": "d1b13aa6-ca52-41ae-9290-91005090c909",
    "position": [
     7440,
     0
@@ -1034,7 +1034,7 @@
    "parameters": {
     "jsCode": "// JS-ИСКЛЮЧЕНИЕ: разбор второго черновика и сборка запроса фактов\n\nconst CYR_L = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst scriptOf = (raw) => { raw = String(raw||'').toLowerCase(); if (CYR_L.includes(raw)) return 'cyr'; if (['georgian','ka','ge'].includes(raw)) return 'geo'; if (['armenian','hy','am'].includes(raw)) return 'arm'; if (['greek','el','gr'].includes(raw)) return 'grk'; return 'lat'; };\nconst RX = { cyr: /[Ѐ-ӿ]/g, geo: /[Ⴀ-ჿ]/g, arm: /[԰-֏]/g, grk: /[Ͱ-Ͽ]/g, lat: /[A-Za-zÀ-ɏ]/g };\nconst mixPct = (raw, t) => { t = String(t||''); const want = scriptOf(raw); let total = 0, good = 0;\n  for (const k of Object.keys(RX)) { const n = (t.match(RX[k]) || []).length; total += n; if (k === want) good = n; }\n  return total ? 100 * (total - good) / total : 0; };\nconst PARTS = ['part1','part2','part3','part4'];\nconst storyText = (d) => ['headline', ...PARTS].map(k => String(d[k] || '')).join(' ');\nconst HOOK_SYS = \"Ты редактор вирусного паблика историй в Facebook. Даны два варианта начала одной истории: заголовок и пост (часть 1). Какой сильнее заставит читателя дочитать пост и открыть продолжение в комментариях? Важнее всего: конкретная шокирующая сцена с первой строки, живой голос, интрига без разгадки, сильный обрыв в конце поста. Логические ошибки начала тоже учитывай. Коротко объясни и выбери.\";\nconst FACT_EDITOR = \"Ты корректор фактов. Тебе дают ИСХОДНИК, ПЛАН (канон: имена, роли, возрасты, суммы, сроки, кто что знает) и историю из 4 частей. В ПЛАНЕ есть СЕТКА СЦЕН (grid): для каждой сцены день и время, место, кто присутствует, что кто знает. Сверяй текст прежде всего с ней. Найди ТОЛЬКО фактические ошибки и сломанные фразы — стиль не трогай:\\n- расхождение с сеткой: не тот день/время, не то место, в сцене говорит или действует тот, кого там нет, человек «приехал» без сцены приезда, время пошло назад;\\n- противоречие плану или прошлым частям (имя, возраст, сумма, срок, кто что сделал);\\n- человек говорит или действует не там, где находится; реплика отдана не тому; разговор по телефону и одновременно присутствие;\\n- рассказчик знает или удивляется тому, чего не мог знать / что уже знал;\\n- ПРЕДМЕТ: предмет в двух состояниях или местах (кольцо на пальце до предложения; «положила рядом с коробкой», а коробки не было; шрам, которого не было);\\n- ЗНАНИЕ: персонаж говорит или реагирует так, будто знает то, чего по сетке сцен ещё не знает (или наоборот удивляется тому, что уже знал/сам сказал);\\n- крючок в конце части 1–3 без ответа в следующей части;\\n- грамматически сломанная фраза, неверный род/падеж, смешение «вы/ты», латинская буква в русском слове;\\n- неправдоподобная сумма или срок для России;\\n- ВРЕМЯ: день/срок названы по-разному в разных местах (послезавтра/в субботу/в воскресенье), время пошло назад;\\n- ИМЯ: имя или фамилия героя/персонажа расходится с планом или между частями; у двух персонажей одно имя;\\n- ТЕЛЕФОН: в части больше одного звонка/сообщения или кульминация и развязка идут по телефону, а не очно;\\n- ДЕНЬГИ: в части 4 больше двух фраз о суммах, долях, счетах, расчётах (ОДНА запись на всю часть, не на каждую фразу);\\n- МОТИВ (образец ошибки: «Я просила скрыть от мужа» / «Я сама решу, когда ему рассказать» — без слов «потому что» и причины; образец исправления: «Я просила скрыть от мужа: он считает, что я зря трачу деньги на себя»): второстепенный герой с заметным поведением (прячет лицо, нервничает, уходит, просит молчать) без названной причины к концу части 2, либо его реплики противоречат его роли или друг другу. REWRITE: вставь одну прямую фразу героя с причиной (простая, без диагнозов и подробностей) или убери противоречащую реплику;\\n- ПОВТОР: одно и то же событие/сцена сыграны дважды в разных частях;\\n- УШЁЛ: персонаж говорит или действует после того, как уехал/ушёл/повесил трубку, без сцены возвращения;\\n- КОНЕЦ: часть 1–3 заканчивается без нового факта или поворота (вопросом, вежливой фразой, итогом сцены).\\nДля каждой — точная цитата (10–40 слов, встречается один раз) и исправление (REWRITE) тем же голосом; если цитату надо убрать — CUT. Исправляй ТОЛЬКО заменой внутри предложения или реплики (REWRITE того же объёма). CUT ставь только если замена невозможна (такая ошибка всё равно считается, но текст не режется); не вставляй поясняющие фразы, пересказ и служебные пометки. Не трогай последнюю строку частей 1–3 и последнюю строку истории. Если ошибок нет — пустой список.\\nВерни JSON: {\\\"cuts\\\":[{\\\"quote\\\":\\\"...\\\",\\\"type\\\":\\\"ФАКТ|ГДЕ|РЕПЛИКА|ЗНАНИЕ|ПРЕДМЕТ|КРЮЧОК|ФРАЗА|СУММА|ПОВТОР|УШЁЛ|КОНЕЦ|ВРЕМЯ|ИМЯ|ТЕЛЕФОН|ДЕНЬГИ|МОТИВ\\\",\\\"action\\\":\\\"CUT|REWRITE\\\",\\\"rewrite\\\":\\\"...\\\"}],\\\"loosest\\\":\\\"\\\",\\\"verdict\\\":\\\"\\\"}\";\nconst CSCH = {\"type\": \"object\", \"properties\": {\"cuts\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"quote\": {\"type\": \"string\"}, \"type\": {\"type\": \"string\"}, \"action\": {\"type\": \"string\", \"enum\": [\"CUT\", \"REWRITE\"]}, \"rewrite\": {\"type\": \"string\"}}, \"required\": [\"quote\", \"type\", \"action\", \"rewrite\"], \"additionalProperties\": false}}, \"loosest\": {\"type\": \"string\"}, \"verdict\": {\"type\": \"string\"}}, \"required\": [\"cuts\", \"loosest\", \"verdict\"], \"additionalProperties\": false};\n\n// parse both drafts (plan aside), drop broken ones (cut off, short parts, foreign letters); build a facts-check request per draft\nconst raw = $('Edit Fields4').first().json.lang; const rp = $('Render Story Prompt').first().json; const out = [];\nfor (const it of $input.all()) { const r = it.json;\n  try { const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text');\n    if (r.status !== 'completed' || !part) continue; const d = JSON.parse(part.text); const plan = String(d.plan || ''); delete d.plan;\n    if (!PARTS.every(p => String(d[p] || '').length > 1200)) continue; const mix = mixPct(raw, storyText(d)); if (mix > 1) continue;\n    const fbody = { model: 'gpt-6-luna', max_output_tokens: 12000, reasoning: { effort: 'low' }, store: false, input: [ { role: 'system', content: FACT_EDITOR }, { role: 'user', content: 'ИСХОДНИК:\\n' + rp.user_prompt + '\\n\\nПЛАН:\\n' + plan + '\\n\\nИСТОРИЯ (JSON):\\n' + JSON.stringify(d) } ], text: { format: { type: 'json_schema', name: 'story_facts', strict: true, schema: CSCH } } };\n    out.push({ json: { valid: true, draft: d, plan, mix: Math.round(mix * 100) / 100, fbody } }); } catch (e) {} }\nif (out.length === 2) {\n  const hook = (d) => '=== headline ===\\n' + d.headline + '\\n\\n=== part1 ===\\n' + d.part1;\n  const hbody = { model: 'gpt-6-luna', max_output_tokens: 3000, store: false, input: [ { role: 'system', content: HOOK_SYS }, { role: 'user', content: '=== НАЧАЛО A ===\\n' + hook(out[0].json.draft) + '\\n\\n=== НАЧАЛО B ===\\n' + hook(out[1].json.draft) } ], text: { format: { type: 'json_schema', name: 'hook', strict: true, schema: { type: 'object', properties: { why: { type: 'string' }, winner: { type: 'string', enum: ['A', 'B'] } }, required: ['why', 'winner'], additionalProperties: false } } } };\n  out.push({ json: { valid: true, kind: 'hook', fbody: hbody } }); }\nreturn out.length ? out : [{ json: { valid: false } }];\n"
    },
-   "id": "c179ab50-d4bd-41da-8c14-0813f8f2eede",
+   "id": "be536a84-affe-4ee7-8e99-fda74b20bb8d",
    "position": [
     7680,
     0
@@ -1053,7 +1053,7 @@
      },
      "conditions": [
       {
-       "id": "7e2591c0-f071-40e8-9cde-317ff72c21c8",
+       "id": "07b32e36-baff-4e87-9a39-f11194309131",
        "leftValue": "={{ $json.valid }}",
        "rightValue": true,
        "operator": {
@@ -1067,7 +1067,7 @@
     },
     "options": {}
    },
-   "id": "46a41c98-4b2e-4693-9039-8d4589bb48dd",
+   "id": "b6a8e9af-1ce5-438f-b6cd-97df9d1bf7f7",
    "position": [
     7920,
     0
@@ -1081,7 +1081,7 @@
    "parameters": {
     "jsCode": "// JS-ИСКЛЮЧЕНИЕ: выбор лучшего из двух черновиков по взвешенным ошибкам и подмена цитат\n\nconst CYR_L = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst scriptOf = (raw) => { raw = String(raw||'').toLowerCase(); if (CYR_L.includes(raw)) return 'cyr'; if (['georgian','ka','ge'].includes(raw)) return 'geo'; if (['armenian','hy','am'].includes(raw)) return 'arm'; if (['greek','el','gr'].includes(raw)) return 'grk'; return 'lat'; };\nconst RX = { cyr: /[Ѐ-ӿ]/g, geo: /[Ⴀ-ჿ]/g, arm: /[԰-֏]/g, grk: /[Ͱ-Ͽ]/g, lat: /[A-Za-zÀ-ɏ]/g };\nconst mixPct = (raw, t) => { t = String(t||''); const want = scriptOf(raw); let total = 0, good = 0;\n  for (const k of Object.keys(RX)) { const n = (t.match(RX[k]) || []).length; total += n; if (k === want) good = n; }\n  return total ? 100 * (total - good) / total : 0; };\nconst PARTS = ['part1','part2','part3','part4'];\nconst storyText = (d) => ['headline', ...PARTS].map(k => String(d[k] || '')).join(' ');\n\nconst W = { 'ГДЕ': 3, 'КРЮЧОК': 3, 'РЕПЛИКА': 2, 'ЗНАНИЕ': 2, 'ФАКТ': 2, 'ПРЕДМЕТ': 1, 'СУММА': 1, 'ФРАЗА': 1, 'ПОВТОР': 3, 'УШЁЛ': 3, 'КОНЕЦ': 2, 'ВРЕМЯ': 3, 'ИМЯ': 3, 'ТЕЛЕФОН': 3, 'ДЕНЬГИ': 2, 'МОТИВ': 3 };\nconst GROSS = ['ГДЕ', 'УШЁЛ', 'ПОВТОР', 'ВРЕМЯ', 'ИМЯ', 'ПРЕДМЕТ', 'ЗНАНИЕ', 'МОТИВ'];\nconst grossN = (cs) => cs.filter(c => GROSS.includes(String(c.type || '').toUpperCase())).length;\nconst A = $('Choose Draft').first().json; const B = $('Draft B').first().json; const raw = $('Edit Fields4').first().json.lang;\nconst scoreA = Number(A._gross || 0); let cuts = null;\ntry { const r = $input.first().json; const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text'); cuts = JSON.parse(part.text).cuts || []; } catch (e) { cuts = null; }\nif (cuts === null) return [{ json: { ...A, _pick: 'A (B без проверки)', _fact_scores: [scoreA, null] } }];\nconst scoreB = grossN(cuts);\nif (!(scoreB <= scoreA - 2)) return [{ json: { ...A, _pick: 'A', _fact_scores: [scoreA, scoreB] } }];\nconst ed = JSON.parse(JSON.stringify(B.draft)); let fixed = 0;\nconst lastLine = (t) => { const ps = String(t).split(/\\n+/).filter(x => x.trim()); return ps.length ? ps[ps.length - 1] : ''; };\nconst prot = PARTS.map(p => lastLine(ed[p]));\nfor (const c of cuts) { const q = String(c.quote || '').trim(); if (q.length < 15 || c.action !== 'REWRITE') continue; const rep = String(c.rewrite || '').trim();\n  if (!rep || mixPct(raw, rep) > 1) continue; if (prot.some(l => l && l.includes(q))) continue;\n  const p = PARTS.find(k => String(ed[k]).split(q).length === 2); if (!p) continue;\n  ed[p] = String(ed[p]).replace(q, rep).replace(/ {2,}/g, ' ').replace(/\\n{3,}/g, '\\n\\n').replace(/\\n +/g, '\\n'); fixed++; }\nfor (const p of PARTS) if (String(ed[p]).length < 0.85 * String(B.draft[p]).length) ed[p] = B.draft[p];\nreturn [{ json: { message: { role: 'assistant', content: JSON.stringify(ed) }, _plan: B.plan, _mix: B.mix, _model: 'gpt-6-luna', _pick: 'B', _fact_scores: [scoreA, scoreB], _facts_fixed: fixed } }];\n"
    },
-   "id": "25fe966c-ed83-4281-b9d6-3eac1ce99943",
+   "id": "ab71d53d-c98d-4c49-a0d9-f69316fccbc7",
    "position": [
     8160,
     0
@@ -1138,7 +1138,7 @@
      "name": "Sergey_api"
     }
    },
-   "id": "3562fe00-be6b-4d52-8092-cc8ad368d423",
+   "id": "108bb11e-3135-4d7a-b6d3-5732cc7d7003",
    "position": [
     8400,
     0
@@ -1152,7 +1152,7 @@
     "assignments": {
      "assignments": [
       {
-       "id": "1c684dd0-8e93-4bdb-8efa-b1ad6211b4d5",
+       "id": "350d2a38-c074-49b6-9975-43ca29fa2826",
        "name": "output",
        "value": "={{ ($json.output||[]).map(o => (o && o.type==='message') ? ({...o, content:(o.content||[]).map(c => (c && c.text!==null && typeof c.text==='object') ? ({...c, text:JSON.stringify(c.text)}) : c)}) : o) }}",
        "type": "array"
@@ -1162,7 +1162,7 @@
     "includeOtherFields": true,
     "options": {}
    },
-   "id": "da9f1f97-8c95-4e10-8435-fb9259eda28a",
+   "id": "7855c4a9-eaa8-4d46-b804-d7984ced51ce",
    "position": [
     8640,
     0
@@ -1214,7 +1214,7 @@
      "name": "Sergey_api"
     }
    },
-   "id": "58bfc6b5-f760-49f6-8e46-19ebe7c433b2",
+   "id": "db3d9b29-967c-4827-82c2-62fdbeafb36c",
    "position": [
     8880,
     0
@@ -1228,7 +1228,7 @@
     "assignments": {
      "assignments": [
       {
-       "id": "8429baeb-ff08-4886-a2e8-0eece4507765",
+       "id": "310c8173-9b92-4bd6-8409-382896d16edf",
        "name": "output",
        "value": "={{ ($json.output||[]).map(o => (o && o.type==='message') ? ({...o, content:(o.content||[]).map(c => (c && c.text!==null && typeof c.text==='object') ? ({...c, text:JSON.stringify(c.text)}) : c)}) : o) }}",
        "type": "array"
@@ -1238,7 +1238,7 @@
     "includeOtherFields": true,
     "options": {}
    },
-   "id": "f75242a1-af3b-4a30-ae18-a129ee853093",
+   "id": "a9988396-d64a-45de-baae-2288da11e099",
    "position": [
     9120,
     0
@@ -1295,7 +1295,7 @@
      "name": "Sergey_api"
     }
    },
-   "id": "9e6eb90d-2659-4d56-9df5-66e46804fbae",
+   "id": "6984a3a4-2cd7-4164-bb9f-0ac7cb0e78c2",
    "position": [
     9360,
     0
@@ -1309,7 +1309,7 @@
     "assignments": {
      "assignments": [
       {
-       "id": "e9cdc28c-1bbe-439f-b44b-8ba765565c65",
+       "id": "818d4a2d-37c2-479f-8c04-cde379a53531",
        "name": "output",
        "value": "={{ ($json.output||[]).map(o => (o && o.type==='message') ? ({...o, content:(o.content||[]).map(c => (c && c.text!==null && typeof c.text==='object') ? ({...c, text:JSON.stringify(c.text)}) : c)}) : o) }}",
        "type": "array"
@@ -1319,7 +1319,7 @@
     "includeOtherFields": true,
     "options": {}
    },
-   "id": "92945aea-d7da-4c59-99b4-25ce76eb9c94",
+   "id": "20dbb155-df30-409a-9bab-75612e17ea56",
    "position": [
     9600,
     0
@@ -1371,7 +1371,7 @@
      "name": "Sergey_api"
     }
    },
-   "id": "875c3228-4c24-4ddf-b3af-2e57f0f033ea",
+   "id": "ffb5c35e-35ce-4ddc-aa12-ec2043d20dfc",
    "position": [
     9840,
     0
@@ -1385,7 +1385,7 @@
     "assignments": {
      "assignments": [
       {
-       "id": "9cbf1767-45ad-4e63-addd-8c3d6e89ab1b",
+       "id": "f1b677bb-1b91-438e-9de5-89a7361db7be",
        "name": "output",
        "value": "={{ ($json.output||[]).map(o => (o && o.type==='message') ? ({...o, content:(o.content||[]).map(c => (c && c.text!==null && typeof c.text==='object') ? ({...c, text:JSON.stringify(c.text)}) : c)}) : o) }}",
        "type": "array"
@@ -1395,7 +1395,7 @@
     "includeOtherFields": true,
     "options": {}
    },
-   "id": "c4e42758-914b-4a4e-bc2d-5ef3d2b8a03f",
+   "id": "5b50c122-4c21-4938-9f99-087765b0f35f",
    "position": [
     10080,
     0
@@ -1410,7 +1410,7 @@
     "jsCode": "// JS-ИСКЛЮЧЕНИЕ: приведение ответа запасного писателя к message.content (оставлен как в v20f)\n// Turns the Responses API reply into the shape the rest of the workflow already reads\n// ({ message: { content }, finish_reason }). With strict structured outputs the text is\n// guaranteed to be one JSON object that matches the schema, so nothing is repaired here.\nconst r = $json;\nconst status = String(r.status || '');\nconst incomplete = r.incomplete_details && r.incomplete_details.reason ? String(r.incomplete_details.reason) : '';\nconst msg = (Array.isArray(r.output) ? r.output : []).find((o) => o && o.type === 'message');\nconst part = msg && Array.isArray(msg.content) ? msg.content.find((c) => c && (c.type === 'output_text' || c.type === 'refusal')) : null;\nif (!part) throw new Error('STORY_WRITER_EMPTY: no message in response, status=' + status + (incomplete ? ' incomplete=' + incomplete : ''));\nif (part.type === 'refusal') throw new Error('STORY_WRITER_REFUSAL: ' + String(part.refusal || '').slice(0, 160));\nif (status !== 'completed') throw new Error('STORY_WRITER_INCOMPLETE: status=' + status + (incomplete ? ' reason=' + incomplete : ''));\nconst text = typeof part.text === 'string' ? part.text : JSON.stringify(part.text);\nreturn { json: {\n  message: { role: 'assistant', content: text },\n  finish_reason: 'stop',\n  usage: r.usage || null,\n  response_id: r.id || null,\n} };",
     "mode": "runOnceForEachItem"
    },
-   "id": "4f70f8e9-ff35-4718-8313-4bf747141414",
+   "id": "1514d4fc-a8da-4617-995f-7a4c190e45e6",
    "position": [
     10320,
     0
@@ -1424,7 +1424,7 @@
    "parameters": {
     "jsCode": "// JS-ИСКЛЮЧЕНИЕ: отделение плана и расчёт доли чужих письменностей по алфавитам\n\nconst CYR_L = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst scriptOf = (raw) => { raw = String(raw||'').toLowerCase(); if (CYR_L.includes(raw)) return 'cyr'; if (['georgian','ka','ge'].includes(raw)) return 'geo'; if (['armenian','hy','am'].includes(raw)) return 'arm'; if (['greek','el','gr'].includes(raw)) return 'grk'; return 'lat'; };\nconst RX = { cyr: /[Ѐ-ӿ]/g, geo: /[Ⴀ-ჿ]/g, arm: /[԰-֏]/g, grk: /[Ͱ-Ͽ]/g, lat: /[A-Za-zÀ-ɏ]/g };\nconst mixPct = (raw, t) => { t = String(t||''); const want = scriptOf(raw); let total = 0, good = 0;\n  for (const k of Object.keys(RX)) { const n = (t.match(RX[k]) || []).length; total += n; if (k === want) good = n; }\n  return total ? 100 * (total - good) / total : 0; };\nconst PARTS = ['part1','part2','part3','part4'];\nconst storyText = (d) => ['headline', ...PARTS].map(k => String(d[k] || '')).join(' ');\n\n// splits the writer's JSON: the hidden plan goes aside, the story JSON goes on unchanged; measures foreign letters\nconst s = $input.first().json;\nconst raw = $('Edit Fields4').first().json.lang;\nlet d; try { d = JSON.parse(s.message.content); } catch (e) { throw new Error('STORY_JSON_PARSE: ' + e.message); }\nconst plan = String(d.plan || ''); delete d.plan;\nreturn [{ json: { ...s, message: { ...s.message, content: JSON.stringify(d) }, _plan: plan, _mix: Math.round(mixPct(raw, storyText(d)) * 100) / 100, _model: 'gpt-5.6-luna' } }];\n"
    },
-   "id": "29f3d789-13bb-4d35-8b32-4dc6c518cb90",
+   "id": "87c51f0a-356f-4a00-afb7-2a3f4a3ac2c6",
    "position": [
     10560,
     0
@@ -1438,7 +1438,7 @@
    "parameters": {
     "jsCode": "// JS-ИСКЛЮЧЕНИЕ: линтер швов текста: регулярные чистки кавычек/тире/пустых реплик по всему тексту\n\nlet j = $input.first().json; if (!j.message) j = $('Choose Draft').first().json;\nlet story; try { story = JSON.parse(j.message.content); } catch (e) { return [{ json: j }]; }\nlet seams = 0;\nconst fix = (t) => { const before = t;\n  t = t.replace(/(^|\\n)[ \\t]*[—–-][ \\t]*[—–-][ \\t]*/g, '$1— ');\n  t = t.split('\\n').filter(l => !/^\\s*[—–-]?\\s*[.,!?…]*\\s*$/.test(l) || l.trim() === '').join('\\n');\n  t = (() => { let u = t.replace(/»»/g, '»').replace(/\\.»,/g, '.»'); const o = (u.match(/«/g) || []).length, c = (u.match(/»/g) || []).length; if (c > o) u = u.replace(/([.!?…])»(\\s*)$/, '$1$2'); return u; })().replace(/([?!])\\.(?!\\.)/g, '$1').replace(/[ \\t]+([,.!?…])/g, '$1').replace(/([,.!?…])\\1{1,}(?!\\.)/g, '$1').replace(/ {2,}/g, ' ').replace(/\\n{3,}/g, '\\n\\n').trim();\n  if (t !== before) seams++; return t; };\nconst clean = (t) => String(t).replace(/(^|[\\s«(—-])cta(?=[\\s.,:;!?»)—-]|$)/gi, '$1').replace(/—\\.(?=\\S)/g, '— ').replace(/ {2,}/g, ' ').replace(/ +\\n/g, '\\n');\nfor (const p of ['part1','part2','part3','part4']) story[p] = fix(clean(story[p] || ''));\n// observe-only flags: phone-talk phrase without any phone/message mention in the same part; illness as secret\nconst flags = []; for (const p of ['part1','part2','part3','part4']) { const t = String(story[p]); if (/(закончила|закончил|завершила) разговор|положила трубку|повесила трубку|ответ пришёл/i.test(t) && !/звон|телефон|трубк|сообщени|написал|позвони|смс/i.test(t)) flags.push(p + ':разговор без звонка'); if (/онколог|опухол|рак[аеу]? |диагноз/i.test(t)) flags.push(p + ':болезнь'); if (/(\\d{3}\\s?\\d{3}\\s?\\d{3})|миллион/i.test(t)) flags.push(p + ':крупная сумма'); if (/кольц/i.test(t) && /коробоч/i.test(t) && /(на\\s+(его|её|ее)?\\s*(руке|пальце))/i.test(t)) flags.push(p + ':кольцо?'); }\nreturn [{ json: { message: { role: 'assistant', content: JSON.stringify(story) }, seams_fixed: seams, finish_reason: 'stop', writer_model: j._model || 'gpt-6-luna', pick: j._pick, fact_scores: j._fact_scores, facts_fixed: j._facts_fixed, lint_flags: flags, editor: 'v20' } }];\n"
    },
-   "id": "5c5a5d0d-e45f-4199-87d7-6516afd3b264",
+   "id": "434efdea-38f1-4585-8d1a-9e931e80dc6d",
    "position": [
     10800,
     0
@@ -1452,7 +1452,7 @@
     "assignments": {
      "assignments": [
       {
-       "id": "2c0ae337-dfbc-44b7-8ed3-fa283dfdf68d",
+       "id": "293872c2-8733-4e35-9da7-c3dff1981301",
        "name": "s",
        "value": "={{ JSON.parse($json.message.content) }}",
        "type": "object"
@@ -1463,7 +1463,7 @@
     "options": {}
    },
    "onError": "continueErrorOutput",
-   "id": "fb4134a5-a5f1-4458-9015-811b60d88a58",
+   "id": "bdee4773-69bb-4ee0-b20f-4970f1c2d4bf",
    "position": [
     11040,
     0

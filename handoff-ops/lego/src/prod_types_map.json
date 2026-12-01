@@ -1,0 +1,1484 @@
+{
+ "types": [
+  {
+   "id": 1,
+   "name": "article",
+   "table_id": 650,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-br",
+   "parallel": 8,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 2,
+   "name": "fb",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-fb-sync-br",
+   "parallel": 4,
+   "needs_site": false,
+   "websites_table_id": null,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 3,
+   "name": "4parts",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-br",
+   "parallel": 8,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 4,
+   "name": "pruna",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-pruna-br",
+   "parallel": 4,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 5,
+   "name": "4parts-remake",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-remake-disc-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 6,
+   "name": "4parts-textimg",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-textimg-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 7,
+   "name": "article-remake",
+   "table_id": 650,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-remake-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 8,
+   "name": "article-textimg",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-textimg-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 9,
+   "name": "fb-remake",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-fb-sync-remake-br",
+   "parallel": 3,
+   "needs_site": false,
+   "websites_table_id": null,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 10,
+   "name": "fb-textimg",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-fb-sync-textimg-br",
+   "parallel": 3,
+   "needs_site": false,
+   "websites_table_id": null,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 11,
+   "name": "4parts-remake-disc",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-remake-disc-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 12,
+   "name": "article-remake-4x5",
+   "table_id": 650,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-remake-4x5-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 13,
+   "name": "4parts-remake-4x5",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-remake-disc-4x5-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 14,
+   "name": "fb-remake-4x5",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-fb-sync-remake-4x5-br",
+   "parallel": 3,
+   "needs_site": false,
+   "websites_table_id": null,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 15,
+   "name": "article-textimg-4x5",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-textimg-4x5-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 16,
+   "name": "fb-textimg-4x5",
+   "table_id": null,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-fb-sync-textimg-4x5-br",
+   "parallel": 3,
+   "needs_site": false,
+   "websites_table_id": null,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 17,
+   "name": "4parts-textimg-4x5",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-textimg-4x5-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 18,
+   "name": "4parts-remake-luna6",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-remake-disc-luna6-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 19,
+   "name": "4parts-remake-da",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-remake-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 20,
+   "name": "4parts-textimg-da",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-textimg-da-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 21,
+   "name": "article-remake-da",
+   "table_id": 650,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-remake-da-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 22,
+   "name": "article-textimg-da",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-textimg-da-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 23,
+   "name": "4parts-remake-da-4x5",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-remake-da-4x5-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 24,
+   "name": "4parts-textimg-da-4x5",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-4parts-sync-textimg-da-4x5-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 25,
+   "name": "article-remake-da-4x5",
+   "table_id": 650,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-remake-da-4x5-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  },
+  {
+   "id": 26,
+   "name": "article-textimg-da-4x5",
+   "table_id": 123,
+   "worker_url": "https://kuts.air2.top/webhook/get-post-article-sync-textimg-da-4x5-br",
+   "parallel": 3,
+   "needs_site": true,
+   "websites_table_id": 124,
+   "api_filters": "filter__status__contains_not=DONE&filter__image_url__not_empty=&filter__text-orig__not_empty=&filter__lang__not_empty=&filter__website__not_empty=",
+   "required_fields": [
+    "image_url",
+    "text-orig",
+    "lang",
+    "website"
+   ],
+   "known_statuses": [
+    "",
+    "fbtext",
+    "imgready",
+    "wpready"
+   ],
+   "busy_statuses": [
+    "done",
+    "processing",
+    "failed",
+    "broken_image"
+   ],
+   "skip_error_contains": [
+    "BROKEN"
+   ],
+   "claim_status": "Processing",
+   "recover_status": "",
+   "nb": "",
+   "stuck_minutes": 15,
+   "max_rows": 50
+  }
+ ],
+ "workflows": {
+  "get-post-fb-sync-textimg-4x5-br": [
+   {
+    "wf": "2fhPgOdL6EZ1YLZU",
+    "name": "КАРТИНКИ 4:5 · Sergey 3.1 FB article BaseRow TEXTIMG (картинка по тексту и промпту)",
+    "updatedAt": "2026-11-30T09:53:01.389Z",
+    "nodes": 55,
+    "types": [
+     "fb-textimg-4x5"
+    ],
+    "path": "get-post-fb-sync-textimg-4x5-br",
+    "Textimg Input": {
+     "text": "={{ $('Edit Fields4').item.json.text_original }}",
+     "prompts_table": "952",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image From Text",
+      "qfjzVnMLdWchKp2Q"
+     ]
+    ]
+   }
+  ],
+  "get-post-fb-sync-remake-br": [
+   {
+    "wf": "6BCyUdOypyUznHKu",
+    "name": "Sergey 3.1 FB article BaseRow REMAKE (картинка через Image Remake)",
+    "updatedAt": "2026-11-18T12:31:47.197Z",
+    "nodes": 56,
+    "types": [
+     "fb-remake"
+    ],
+    "path": "get-post-fb-sync-remake-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "bQbyxWxM7H6BSYww"
+     ]
+    ]
+   }
+  ],
+  "get-post-fb-sync-textimg-br": [
+   {
+    "wf": "6qFITNr3uAcKIMcM",
+    "name": "Sergey 3.1 FB article BaseRow TEXTIMG (картинка по тексту и промпту)",
+    "updatedAt": "2026-11-18T12:31:51.769Z",
+    "nodes": 55,
+    "types": [
+     "fb-textimg"
+    ],
+    "path": "get-post-fb-sync-textimg-br",
+    "Textimg Input": {
+     "text": "={{ $('Edit Fields4').item.json.text_original }}",
+     "prompts_table": "952",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image From Text",
+      "rpZ96MZIhca6Q96a"
+     ]
+    ]
+   }
+  ],
+  "get-post-article-sync-remake-da-br": [
+   {
+    "wf": "AkV9gsTV0YiY9MUL",
+    "name": "ДА · Sergey 3.1 website СТАТЬЯ GEORGIA REMAKE (картинка с референса)",
+    "updatedAt": "2026-12-01T16:49:15.040Z",
+    "nodes": 98,
+    "types": [
+     "article-remake-da"
+    ],
+    "path": "get-post-article-sync-remake-da-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "bQbyxWxM7H6BSYww"
+     ]
+    ]
+   }
+  ],
+  "get-post-article-sync-remake-4x5-br": [
+   {
+    "wf": "D7jLLDYPUuHNO1NC",
+    "name": "КАРТИНКИ 4:5 · Sergey 3.1 website СТАТЬЯ GEORGIA REMAKE (картинка с референса)",
+    "updatedAt": "2026-11-30T09:52:55.624Z",
+    "nodes": 104,
+    "types": [
+     "article-remake-4x5"
+    ],
+    "path": "get-post-article-sync-remake-4x5-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "JtLfek4mfcg5Mzti"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-br": [
+   {
+    "wf": "MjMH0iRoOzuJbLej",
+    "name": "Sergey 3.1 website 4 parts BaseRow",
+    "updatedAt": "2026-12-01T16:48:48.053Z",
+    "nodes": 109,
+    "types": [
+     "4parts"
+    ],
+    "path": "get-post-4parts-sync-br"
+   }
+  ],
+  "get-post-fb-sync-br": [
+   {
+    "wf": "N15uCiA6vtuw9ksv",
+    "name": "Sergey 3.1 FB article BaseRow",
+    "updatedAt": "2026-11-18T12:31:42.975Z",
+    "nodes": 59,
+    "types": [
+     "fb"
+    ],
+    "path": "get-post-fb-sync-br"
+   }
+  ],
+  "get-post-article-sync-remake-br": [
+   {
+    "wf": "PMtkf1sN3kWDg35F",
+    "name": "Sergey 3.1 website СТАТЬЯ GEORGIA REMAKE (картинка с референса)",
+    "updatedAt": "2026-11-27T18:39:48.161Z",
+    "nodes": 104,
+    "types": [
+     "article-remake"
+    ],
+    "path": "get-post-article-sync-remake-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "bQbyxWxM7H6BSYww"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-remake-br": [
+   {
+    "wf": "RVlvOaAwXpwhSfdO",
+    "name": "Sergey 3.1 website 4 parts BaseRow REMAKE (картинка через Image Remake)",
+    "updatedAt": "2026-12-01T16:48:52.571Z",
+    "nodes": 105,
+    "types": [
+     "4parts-remake-da"
+    ],
+    "path": "get-post-4parts-sync-remake-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "bQbyxWxM7H6BSYww"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-textimg-da-br": [
+   {
+    "wf": "RkrZKhEInU523FzO",
+    "name": "ДА · Sergey 3.1 website 4 parts BaseRow TEXTIMG (картинка по тексту и промпту)",
+    "updatedAt": "2026-12-01T16:49:34.711Z",
+    "nodes": 104,
+    "types": [
+     "4parts-textimg-da"
+    ],
+    "path": "get-post-4parts-sync-textimg-da-br",
+    "Textimg Input": {
+     "text": "={{ $('Edit Fields4').item.json.text_original }}",
+     "prompts_table": "952",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image From Text",
+      "rpZ96MZIhca6Q96a"
+     ]
+    ]
+   }
+  ],
+  "get-post-article-sync-textimg-br": [
+   {
+    "wf": "SCmk4Z2avk9fxc2B",
+    "name": "Sergey 3.1 website СТАТЬЯ GEORGIA TEXTIMG (картинка по тексту)",
+    "updatedAt": "2026-11-27T18:39:49.429Z",
+    "nodes": 103,
+    "types": [
+     "article-textimg"
+    ],
+    "path": "get-post-article-sync-textimg-br",
+    "Textimg Input": {
+     "text": "={{ $('Edit Fields4').item.json.text_original }}",
+     "prompts_table": "952",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image From Text",
+      "rpZ96MZIhca6Q96a"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-textimg-br": [
+   {
+    "wf": "SJRXQ8StMsm7xHuQ",
+    "name": "Sergey 3.1 website 4 parts BaseRow TEXTIMG (картинка по тексту и промпту)",
+    "updatedAt": "2026-11-27T18:39:46.819Z",
+    "nodes": 110,
+    "types": [
+     "4parts-textimg"
+    ],
+    "path": "get-post-4parts-sync-textimg-br",
+    "Textimg Input": {
+     "text": "={{ $('Edit Fields4').item.json.text_original }}",
+     "prompts_table": "952",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image From Text",
+      "rpZ96MZIhca6Q96a"
+     ]
+    ]
+   }
+  ],
+  "get-post-article-sync-textimg-da-br": [
+   {
+    "wf": "UFUbCEGDuPLCiOq7",
+    "name": "ДА · Sergey 3.1 website СТАТЬЯ GEORGIA TEXTIMG (картинка по тексту)",
+    "updatedAt": "2026-12-01T16:49:19.702Z",
+    "nodes": 97,
+    "types": [
+     "article-textimg-da"
+    ],
+    "path": "get-post-article-sync-textimg-da-br",
+    "Textimg Input": {
+     "text": "={{ $('Edit Fields4').item.json.text_original }}",
+     "prompts_table": "952",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image From Text",
+      "rpZ96MZIhca6Q96a"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-remake-disc-br": [
+   {
+    "wf": "b9crSDPva1ILFdk2",
+    "name": "Sergey 3.1 website 4 parts BaseRow REMAKE + DISCUSSION (картинка через Image Remake) (копия, без призыва «лайк/Да»)",
+    "updatedAt": "2026-11-27T18:39:44.991Z",
+    "nodes": 111,
+    "types": [
+     "4parts-remake",
+     "4parts-remake-disc"
+    ],
+    "path": "get-post-4parts-sync-remake-disc-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "bQbyxWxM7H6BSYww"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-remake-da-4x5-br": [
+   {
+    "wf": "dSfkltZhLfdK1nhZ",
+    "name": "КАРТИНКИ 4:5 · ДА · Sergey 3.1 website 4 parts BaseRow REMAKE (картинка через Image Remake)",
+    "updatedAt": "2026-12-01T16:49:39.115Z",
+    "nodes": 105,
+    "types": [
+     "4parts-remake-da-4x5"
+    ],
+    "path": "get-post-4parts-sync-remake-da-4x5-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "JtLfek4mfcg5Mzti"
+     ]
+    ]
+   }
+  ],
+  "get-post-fb-sync-remake-4x5-br": [
+   {
+    "wf": "g3XsxMcRq71wb9LF",
+    "name": "КАРТИНКИ 4:5 · Sergey 3.1 FB article BaseRow REMAKE (картинка через Image Remake)",
+    "updatedAt": "2026-11-30T09:52:59.427Z",
+    "nodes": 56,
+    "types": [
+     "fb-remake-4x5"
+    ],
+    "path": "get-post-fb-sync-remake-4x5-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "JtLfek4mfcg5Mzti"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-textimg-da-4x5-br": [
+   {
+    "wf": "icmNiVYbr8zDUJmX",
+    "name": "КАРТИНКИ 4:5 · ДА · Sergey 3.1 website 4 parts BaseRow TEXTIMG (картинка по тексту и промпту)",
+    "updatedAt": "2026-12-01T16:49:43.703Z",
+    "nodes": 104,
+    "types": [
+     "4parts-textimg-da-4x5"
+    ],
+    "path": "get-post-4parts-sync-textimg-da-4x5-br",
+    "Textimg Input": {
+     "text": "={{ $('Edit Fields4').item.json.text_original }}",
+     "prompts_table": "952",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image From Text",
+      "qfjzVnMLdWchKp2Q"
+     ]
+    ]
+   }
+  ],
+  "get-post-article-sync-textimg-4x5-br": [
+   {
+    "wf": "k1fUNLvZYlOrHq5R",
+    "name": "КАРТИНКИ 4:5 · Sergey 3.1 website СТАТЬЯ GEORGIA TEXTIMG (картинка по тексту)",
+    "updatedAt": "2026-11-30T09:52:57.627Z",
+    "nodes": 103,
+    "types": [
+     "article-textimg-4x5"
+    ],
+    "path": "get-post-article-sync-textimg-4x5-br",
+    "Textimg Input": {
+     "text": "={{ $('Edit Fields4').item.json.text_original }}",
+     "prompts_table": "952",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image From Text",
+      "qfjzVnMLdWchKp2Q"
+     ]
+    ]
+   }
+  ],
+  "get-post-article-sync-textimg-da-4x5-br": [
+   {
+    "wf": "mnwSYUVQzXpIdThK",
+    "name": "КАРТИНКИ 4:5 · ДА · Sergey 3.1 website СТАТЬЯ GEORGIA TEXTIMG (картинка по тексту)",
+    "updatedAt": "2026-12-01T16:49:23.896Z",
+    "nodes": 97,
+    "types": [
+     "article-textimg-da-4x5"
+    ],
+    "path": "get-post-article-sync-textimg-da-4x5-br",
+    "Textimg Input": {
+     "text": "={{ $('Edit Fields4').item.json.text_original }}",
+     "prompts_table": "952",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image From Text",
+      "qfjzVnMLdWchKp2Q"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-textimg-4x5-br": [
+   {
+    "wf": "msoWI9zZkB9gude7",
+    "name": "КАРТИНКИ 4:5 · Sergey 3.1 website 4 parts BaseRow TEXTIMG (картинка по тексту и промпту)",
+    "updatedAt": "2026-11-30T09:52:53.493Z",
+    "nodes": 110,
+    "types": [
+     "4parts-textimg-4x5"
+    ],
+    "path": "get-post-4parts-sync-textimg-4x5-br",
+    "Textimg Input": {
+     "text": "={{ $('Edit Fields4').item.json.text_original }}",
+     "prompts_table": "952",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image From Text",
+      "qfjzVnMLdWchKp2Q"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-remake-disc-4x5-br": [
+   {
+    "wf": "nUdjRofK6QwQVPoN",
+    "name": "КАРТИНКИ 4:5 · Sergey 3.1 website 4 parts BaseRow REMAKE + DISCUSSION (картинка через Image Remake) (копия, без призыва ",
+    "updatedAt": "2026-11-30T09:52:51.663Z",
+    "nodes": 111,
+    "types": [
+     "4parts-remake-4x5"
+    ],
+    "path": "get-post-4parts-sync-remake-disc-4x5-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "JtLfek4mfcg5Mzti"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-remake-disc-luna6-br": [
+   {
+    "wf": "oWsrehUhpezu7SMu",
+    "name": "ИСТОРИИ 6-luna + план + редактор логики · Sergey 3.1 website 4 parts BaseRow REMAKE + DISCUSSION (картинка через Image Remake) (",
+    "updatedAt": "2026-12-01T16:00:47.752Z",
+    "nodes": 143,
+    "types": [
+     "4parts-remake-luna6"
+    ],
+    "path": "get-post-4parts-sync-remake-disc-luna6-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "bQbyxWxM7H6BSYww"
+     ]
+    ]
+   }
+  ],
+  "get-post-4parts-sync-pruna-br": [
+   {
+    "wf": "q8KMMev2zMuKoJG2",
+    "name": "Sergey 3.1 website 4 parts BaseRow PRUNA (copy)",
+    "updatedAt": "2026-12-01T16:49:06.529Z",
+    "nodes": 125,
+    "types": [
+     "pruna"
+    ],
+    "path": "get-post-4parts-sync-pruna-br"
+   }
+  ],
+  "get-post-article-sync-remake-da-4x5-br": [
+   {
+    "wf": "ql9yQ260z7eog26j",
+    "name": "КАРТИНКИ 4:5 · ДА · Sergey 3.1 website СТАТЬЯ GEORGIA REMAKE (картинка с референса)",
+    "updatedAt": "2026-12-01T16:49:30.229Z",
+    "nodes": 98,
+    "types": [
+     "article-remake-da-4x5"
+    ],
+    "path": "get-post-article-sync-remake-da-4x5-br",
+    "Remake Input": {
+     "image_url": "={{ $('Edit Fields4').item.json.image_url }}",
+     "row_id": "={{ $('Edit Fields46').first().json.sheet_it + '_' + $('Edit Fields4').item.json.current_row }}",
+     "quality": "={{ $('Edit Fields46').first().json.quality }}"
+    },
+    "exec": [
+     [
+      "Run Image Remake",
+      "JtLfek4mfcg5Mzti"
+     ]
+    ]
+   }
+  ],
+  "get-post-article-sync-br": [
+   {
+    "wf": "ye78sZ2foRTQTRxd",
+    "name": "Sergey 3.1 website СТАТЬЯ imgjs BaseRow GEORGIA",
+    "updatedAt": "2026-12-01T16:48:56.560Z",
+    "nodes": 103,
+    "types": [
+     "article"
+    ],
+    "path": "get-post-article-sync-br"
+   },
+   {
+    "wf": "ye78sZ2foRTQTRxd",
+    "name": "Sergey 3.1 website СТАТЬЯ imgjs BaseRow GEORGIA",
+    "updatedAt": "2026-12-01T16:48:56.560Z",
+    "nodes": 103,
+    "types": [
+     "article"
+    ],
+    "path": "get-post-article-sync-br"
+   }
+  ]
+ }
+}
