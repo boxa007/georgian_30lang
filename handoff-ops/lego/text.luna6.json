@@ -1,0 +1,2020 @@
+{
+ "name": "LEGO · text.luna6 [std]",
+ "nodes": [
+  {
+   "name": "Start",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "parameters": {
+    "inputSource": "passthrough"
+   },
+   "id": "f09a5617-ebd9-4e3c-8f44-0f24e1a7c6a3",
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Edit Fields4",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "976f6d9d-7d2d-4c35-ab2d-f7b440904e7f",
+       "name": "row",
+       "value": "={{ $json.row }}",
+       "type": "object"
+      },
+      {
+       "id": "158596cf-1b3e-40e4-ad7e-5fa66755e955",
+       "name": "lang",
+       "value": "={{ Array.isArray($json.row?.lang) ? ($json.row.lang[0]?.value ?? '') : ($json.row?.lang?.value ?? $json.row?.lang ?? '') }}",
+       "type": "string"
+      },
+      {
+       "id": "ec7dfa08-a5ae-4678-91b1-ad93eedb3f4e",
+       "name": "text_original",
+       "value": "={{ $json.row?.['text-orig'] || $json.row?.text_original || '' }}",
+       "type": "string"
+      },
+      {
+       "id": "f339305e-bf3e-4046-ac96-11fea8972089",
+       "name": "t0",
+       "value": "={{ $now.toMillis() }}",
+       "type": "number"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "b650bcd8-865b-4547-9eae-3e2c3c02af62",
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "name": "Input OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "1178d359-c2d9-4650-901c-47230a9fb1e6",
+       "leftValue": "={{ $json.text_original }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "0a7e6bfc-e6ac-4743-876e-220e59ad27e8",
+       "leftValue": "={{ $json.lang }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "3551369a-43a1-425a-800d-fc6ed7b922fb",
+   "position": [
+    480,
+    0
+   ]
+  },
+  {
+   "name": "Msg input",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "11f1232b-6c3f-44ee-a93c-51406ad7c27b",
+       "name": "fail_msg",
+       "value": "text-orig/lang пусты или нет входа {row}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "2d16dfdd-23d9-4b39-8d7b-5472630c9bac",
+   "position": [
+    720,
+    0
+   ]
+  },
+  {
+   "name": "Story",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "18da765d-7c39-450c-995e-bc9d448465c9",
+       "name": "headline",
+       "value": "={{ String($json.s.headline ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "b5fa4442-f699-48f9-8acf-2c9128650b24",
+       "name": "hero_name",
+       "value": "={{ String($json.s.hero_name ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "79dacbc5-e008-4479-b0bd-f738bb2d4994",
+       "name": "part1",
+       "value": "={{ String($json.s.part1 ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "4580a64b-35c7-478d-af91-b41ab550d107",
+       "name": "part2",
+       "value": "={{ String($json.s.part2 ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "5a467330-c327-442f-9137-775fb9139d6a",
+       "name": "part3",
+       "value": "={{ String($json.s.part3 ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "827721d3-a4bb-49ae-9870-a081dbd0ed0c",
+       "name": "part4",
+       "value": "={{ String($json.s.part4 ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "92241174-2e06-4304-95d9-a52d33dfe695",
+       "name": "cta_part1",
+       "value": "={{ String($json.s.cta_part1 ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "841a6311-6a70-4161-af65-4d5b0135f29d",
+       "name": "cta_part2",
+       "value": "={{ String($json.s.cta_part2 ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "4c0135f9-feb0-423b-ac3c-9dfaec1cf81d",
+       "name": "part2_label",
+       "value": "={{ String($json.s.part2_label ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "869c5613-8aee-417c-b362-6eec58a398b1",
+       "name": "part3_label",
+       "value": "={{ String($json.s.part3_label ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "6a23dfe7-408a-4a70-890b-0a12be825be6",
+       "name": "part4_label",
+       "value": "={{ String($json.s.part4_label ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "2446f686-765f-48ee-bb8c-e5cb20246b8a",
+       "name": "final_badge",
+       "value": "={{ String($json.s.final_badge ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "9f05bd4e-b940-411e-9421-32f4191bfb52",
+       "name": "final_title",
+       "value": "={{ String($json.s.final_title ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "f90b47f1-7862-445a-8f85-4590c3097225",
+       "name": "final_lead",
+       "value": "={{ String($json.s.final_lead ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "c443aaef-477c-4ebe-9d85-f93a6e1e7994",
+       "name": "final_quote",
+       "value": "={{ String($json.s.final_quote ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "88aa16d4-19d7-4486-8525-df641f5e782b",
+       "name": "final_button",
+       "value": "={{ String($json.s.final_button ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "5be1d2dd-850b-41bc-8032-1fa71901b868",
+       "name": "final_note",
+       "value": "={{ String($json.s.final_note ?? '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "30085086-97ca-4a42-8d1f-d794c65113fc",
+       "name": "parse_mode",
+       "value": "json_ok",
+       "type": "string"
+      },
+      {
+       "id": "aa345c73-b9be-4b4b-a860-29b093044780",
+       "name": "writer_model",
+       "value": "gpt-6-luna",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "8ced6b3c-e23d-4c62-8489-5168e1a5b298",
+   "position": [
+    2640,
+    0
+   ]
+  },
+  {
+   "name": "Length OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "15c87f8a-bb25-4711-971a-768e7275243a",
+       "leftValue": "={{ $json.headline.length }}",
+       "operator": {
+        "type": "number",
+        "operation": "gte"
+       },
+       "rightValue": 30
+      },
+      {
+       "id": "c6592002-973a-4d7a-aaba-230bf53a366c",
+       "leftValue": "={{ $json.part1.length }}",
+       "operator": {
+        "type": "number",
+        "operation": "gte"
+       },
+       "rightValue": 1500
+      },
+      {
+       "id": "871bbe88-9d61-4522-8ead-ee5a3dab9592",
+       "leftValue": "={{ $json.part2.length }}",
+       "operator": {
+        "type": "number",
+        "operation": "gte"
+       },
+       "rightValue": 1500
+      },
+      {
+       "id": "15572a8f-bc97-4c4e-a9db-54ccb2c0dea9",
+       "leftValue": "={{ $json.part3.length }}",
+       "operator": {
+        "type": "number",
+        "operation": "gte"
+       },
+       "rightValue": 1500
+      },
+      {
+       "id": "8276721c-de57-45e0-963c-ac44d76b9a81",
+       "leftValue": "={{ $json.part4.length }}",
+       "operator": {
+        "type": "number",
+        "operation": "gte"
+       },
+       "rightValue": 2500
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "be65eecb-b5c6-4b4c-9a91-d887fd3df473",
+   "position": [
+    2880,
+    0
+   ]
+  },
+  {
+   "name": "Msg length",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a9fd242a-9651-4cb6-a6ce-59769775f427",
+       "name": "fail_msg",
+       "value": "={{ 'STORY_INCOMPLETE: ' + ['headline','part1','part2','part3','part4'].map(k=>k+'='+String($json[k]).length).join(', ') }}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "6a458ca8-9a47-451f-a510-4309c06dc27d",
+   "position": [
+    3120,
+    0
+   ]
+  },
+  {
+   "name": "Check Story",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: проверка текста: регулярки по 7 полям (иероглифы/латиница/кириллица/markdown/служебные поля) и пересечение предложений между частями — в IF/Set это не выразить\n// Проверка истории перед сборкой. Код только ищет проблемы; переписывает текст модель (Story Fixer).\nconst s = { ...$json };\nconst MAX_FIX = 2;\nconst attempt = $runIndex;                 // 0 - первая проверка, дальше проверки после правок\nlet COMMENT_MAX_RU = 4000;                 // весь комментарий вместе с метками, призывом и ссылкой\ntry { const o = Number($('Edit Fields4').first().json.row.max_ru); if (o > 0) COMMENT_MAX_RU = o; } catch (e) {}   // только для тестов\nconst LINK_RESERVE = 100;                  // ссылка добавляется позже в BR Row DONE\n\nconst LANG_MAP = { ru:'ru', rus:'ru', russian:'ru', 'русский':'ru', en:'en', eng:'en', english:'en', uk:'uk', ua:'uk', ukr:'uk', ukrainian:'uk', 'українська':'uk',\n  pl:'pl', pol:'pl', polish:'pl', polski:'pl', es:'es', esp:'es', spanish:'es', espanol:'es', 'español':'es', pt:'pt', por:'pt', portuguese:'pt', 'português':'pt', portugues:'pt',\n  it:'it', italian:'it', de:'de', german:'de', deutsch:'de', germany:'de', fr:'fr', french:'fr', ro:'ro', romanian:'ro', romunian:'ro', tr:'tr', turkish:'tr', cs:'cs', czech:'cs', bg:'bg', bulgarian:'bg' };\nlet lang = 'en';\ntry { const raw = String($('Edit Fields4').first().json.lang || '').trim().toLowerCase(); lang = LANG_MAP[raw] || LANG_MAP[raw.slice(0, 2)] || 'en'; } catch (e) {}\n\nconst _NAMES = { rus:'ru', russian:'ru', 'русский':'ru', eng:'en', english:'en', 'английский':'en', ge:'ka', geo:'ka', kat:'ka', georgian:'ka', 'грузинский':'ka', 'ქართული':'ka', ua:'uk', ukr:'uk', ukrainian:'uk', 'украинский':'uk', 'українська':'uk',\n  pol:'pl', polish:'pl', polski:'pl', 'польский':'pl', esp:'es', spanish:'es', 'español':'es', espanol:'es', 'испанский':'es', ger:'de', german:'de', deutsch:'de', 'немецкий':'de', fre:'fr', french:'fr', francais:'fr', 'французский':'fr',\n  ita:'it', italian:'it', italiano:'it', por:'pt', portuguese:'pt', 'português':'pt', portugues:'pt', rom:'ro', romanian:'ro', 'română':'ro', tur:'tr', turkish:'tr', arm:'hy', armenian:'hy', 'армянский':'hy', 'հայերեն':'hy',\n  kaz:'kk', kazakh:'kk', 'казахский':'kk', bel:'be', belarusian:'be', bul:'bg', bulgarian:'bg', srp:'sr', serbian:'sr', aze:'az', azerbaijani:'az', uzb:'uz', uzbek:'uz', heb:'he', hebrew:'he', ara:'ar', arabic:'ar', gre:'el', greek:'el',\n  hun:'hu', hungarian:'hu', hungerian:'hu', magyar:'hu' };\nconst _PREFIX = [['russ','ru'],['русс','ru'],['rus','ru'],['engl','en'],['англ','en'],['georg','ka'],['груз','ka'],['ქართ','ka'],['ukr','uk'],['укр','uk'],['pol','pl'],['поль','pl'],['span','es'],['espa','es'],['испа','es'],\n  ['germ','de'],['deut','de'],['неме','de'],['fren','fr'],['fran','fr'],['фран','fr'],['ital','it'],['итал','it'],['port','pt'],['порт','pt'],['rom','ro'],['rum','ro'],['рум','ro'],['turk','tr'],['tür','tr'],['тур','tr'],\n  ['arm','hy'],['арм','hy'],['հայ','hy'],['kaz','kk'],['каз','kk'],['bulg','bg'],['болг','bg'],['serb','sr'],['серб','sr'],['azer','az'],['азер','az'],['uzb','uz'],['узб','uz'],['czech','cs'],['чеш','cs'],['dutch','nl'],\n  ['hung','hu'],['венг','hu'],['greek','el'],['греч','el'],['hebr','he'],['иврит','he'],['arab','ar'],['араб','ar'],['finn','fi'],['swed','sv'],['lith','lt'],['latv','lv'],['eston','et'],['croat','hr'],['slovak','sk'],['slovene','sl'],['alban','sq']];\nconst langKey = (raw) => { const s = String(raw || '').trim().toLowerCase(); if (!s) return ''; if (_NAMES[s]) return _NAMES[s]; if (/^[a-z]{2}$/.test(s)) return s; for (const [p, k] of _PREFIX) if (s.startsWith(p)) return k; return ''; };\ntry { const k = langKey($('Edit Fields4').first().json.lang); if (k) lang = k; } catch (e) {}\nconst CYR = ['ru', 'uk', 'bg', 'be', 'sr', 'mk', 'kk'].includes(lang);\nconst NONLATIN = ['ka', 'hy', 'el', 'he', 'ar'].includes(lang);\n\nconst LABELS = { ru:['ЧАСТЬ 2','ЧАСТЬ 3'], uk:['ЧАСТИНА 2','ЧАСТИНА 3'], bg:['ЧАСТ 2','ЧАСТ 3'], en:['PART 2','PART 3'], pl:['CZĘŚĆ 2','CZĘŚĆ 3'], es:['PARTE 2','PARTE 3'], pt:['PARTE 2','PARTE 3'],\n  it:['PARTE 2','PARTE 3'], de:['TEIL 2','TEIL 3'], fr:['PARTIE 2','PARTIE 3'], ro:['PARTEA 2','PARTEA 3'], tr:['BÖLÜM 2','BÖLÜM 3'], cs:['ČÁST 2','ČÁST 3'] };\nconst [L2, L3] = LABELS[lang] || LABELS.en;\n\nconst FIELDS = ['headline', 'part1', 'part2', 'part3', 'part4', 'cta_part1', 'cta_part2'];\nconst issues = {};\nconst add = (f, msg) => { (issues[f] = issues[f] || []).push(msg); };\n\nconst CJK = /[぀-ヿ㐀-䶿一-鿿가-힯]/g;\nconst ALLOW = /^(Facebook|WhatsApp|Instagram|Wi-?Fi|iPhone|SMS|OK|DNA|USB|TV|VIP|SUV|CEO|ATM|ID|PIN|GPS|YouTube|Google|Uber|Netflix|Zoom|Telegram|Viber|Instagram|TikTok|Apple|Android|iOS|PDF|DJ|MBA|PS|VR|LED|SOS|CCTV|ICU|HR|IT)$/i;\nconst KEYLEAK = /(?:cta_part[12]|part[1-4]_label|final_(?:badge|title|lead|quote|button|note)|hero_name|headline|part[1-4])[\"']?\\s*[:=]\\s*[\"'{]|[\"']\\s*,\\s*[\"'](?:cta_part|part\\d|final_)|\\\\n|\\{\\s*\"|\\}\\s*$/i;\nconst MD = /\\*\\*|__|^\\s*#{1,6}\\s|^\\s*[-*•]\\s+\\S/m;\nconst LABEL_RE = /^\\s*(?:ЧАСТЬ|ЧАСТИНА|ЧАСТ|PART|PARTE|PARTEA|PARTIE|TEIL|CZĘŚĆ|BÖLÜM|ČÁST)\\s*[1-4]\\b/im;\n\nconst sentences = (t) => String(t || '').split(/(?<=[.!?…»”\"])\\s+/).map(x => x.toLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim()).filter(x => x.split(' ').length >= 8);\nconst overlap = (a, b) => { const sb = new Set(sentences(b)); return sentences(a).filter(x => sb.has(x)).length; };\n\nfor (const f of FIELDS) {\n  const t = String(s[f] || '');\n  if (!t.trim()) { add(f, 'empty'); continue; }\n  const cjk = t.match(CJK);\n  if (cjk) add(f, 'иероглифы: ' + [...new Set(cjk)].slice(0, 6).join(''));\n  if (CYR || NONLATIN) {\n    const lat = (t.match(/[A-Za-z]{2,}(?:-[A-Za-z]+)*/g) || []).filter(w => !ALLOW.test(w));\n    if (lat.length) add(f, 'латиница в тексте на языке с нелатинской письменностью: ' + [...new Set(lat)].slice(0, 6).join(', '));\n  }\n  if (!CYR) {\n    const cy = t.match(/[Ѐ-ӿ]{2,}/g);\n    if (cy) add(f, 'кириллица в тексте на другом языке: ' + [...new Set(cy)].slice(0, 6).join(', '));\n  }\n  if (KEYLEAK.test(t)) add(f, 'служебные поля/JSON внутри текста');\n  if (MD.test(t)) add(f, 'markdown или маркированный список');\n  if (f.startsWith('part') && LABEL_RE.test(t)) add(f, 'в тексте есть заголовок части (ЧАСТЬ/PART/PARTE)');\n}\n\n// куски других частей и призыв внутри тела\nif (overlap(s.part2, s.part1) >= 2) add('part2', 'повторяет предложения из части 1');\nif (overlap(s.part3, s.part2) >= 2) add('part3', 'повторяет предложения из части 2');\nif (overlap(s.part4, s.part3) >= 2) add('part4', 'повторяет предложения из части 3');\nconst norm = (t) => String(t || '').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();\nconst ctaKey = norm(s.cta_part2).slice(0, 30);\nif (ctaKey.length >= 20) for (const f of ['part1', 'part2', 'part3']) if (norm(s[f]).includes(ctaKey)) add(f, 'внутри текста стоит призыв (лайк/комментарий): его место только после истории');\nif (/^\\s*(?:❤️|👇)/.test(String(s.part2 || ''))) add('part2', 'текст начинается с призыва или эмодзи');\n\n// длина русского комментария целиком\nconst body2 = String(s.part2 || '').replace(/\\r/g, '').replace(/\\n{2,}/g, '\\n').trim();\nconst len = (x) => Array.from(String(x)).length;\nconst overhead = len(L2) + 2 + 2 + len(String(s.cta_part2 || '').trim()) + 2 + len(L3) + 1 + LINK_RESERVE;\nconst total = overhead + len(body2);\nconst bodyMax = COMMENT_MAX_RU - overhead;\nif (lang === 'ru' && total > COMMENT_MAX_RU) add('part2', `слишком длинно: комментарий сейчас ${total} символов, максимум ${COMMENT_MAX_RU}; текст части 2 сейчас ${len(body2)}, нужно не больше ${Math.round(bodyMax * 0.96)} (цель ${Math.round(bodyMax * 0.88)}–${Math.round(bodyMax * 0.96)})`);\n\nconst bad = Object.keys(issues);\nconst ok = bad.length === 0;\nif (!ok && attempt >= MAX_FIX) {\n  return [{ json: { ...s, check_ok: false, check_issues: issues, check_attempt: attempt, check_fail: true, comment_total: total } }];\n}\nreturn [{ json: { ...s, check_ok: ok, check_issues: issues, check_attempt: attempt, check_fail: false, comment_total: total, comment_body_max: bodyMax, lang_key: lang } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "0fe327e8-ce34-409b-999d-4acfb4579ff3",
+   "position": [
+    3360,
+    0
+   ]
+  },
+  {
+   "name": "Check result",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "bfbba0e2-ab86-4715-83bf-21b9a2e8e2a8",
+          "leftValue": "={{ $json.check_ok }}",
+          "operator": {
+           "type": "boolean",
+           "operation": "true",
+           "singleValue": true
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "ok"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "c2d66484-ac2c-4a30-b2d8-64925ffb94d0",
+          "leftValue": "={{ $json.check_fail }}",
+          "operator": {
+           "type": "boolean",
+           "operation": "true",
+           "singleValue": true
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "fail"
+      }
+     ]
+    },
+    "looseTypeValidation": true,
+    "options": {
+     "fallbackOutput": "extra"
+    }
+   },
+   "id": "e7976a2f-148e-489d-b1f7-2ee7746a97cc",
+   "position": [
+    3600,
+    0
+   ]
+  },
+  {
+   "name": "Msg check",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "443ea928-7a4d-4882-b8a1-e799d7f886eb",
+       "name": "fail_msg",
+       "value": "={{ 'STORY_CHECK_FAIL после ' + $json.check_attempt + ' правок: ' + Object.entries($json.check_issues||{}).map(([f,m])=>f+': '+m.join('; ')).join(' | ').slice(0,400) }}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "4fdfc7e8-9b17-483b-8bbc-20e7c4a61827",
+   "position": [
+    3840,
+    0
+   ]
+  },
+  {
+   "name": "Build Fix",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "71ac368c-3929-4e13-85bc-d79d0bd5438c",
+       "name": "fix_fields",
+       "value": "={{ Object.keys($json.check_issues||{}).filter(f=>[\"headline\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\"].includes(f)) }}",
+       "type": "array"
+      },
+      {
+       "id": "bac75d70-b1a8-4116-9c98-72fd555e32aa",
+       "name": "fix_system",
+       "value": "=Ты редактор виральных историй для Facebook. Тебе дают готовую историю из четырёх частей и список проблем в отдельных полях.\nПерепиши ТОЛЬКО поля из задания и верни только их. Остальное дано для контекста, его не трогай и не повторяй.\nПиши строго на языке вывода ({{ $('Edit Fields4').first().json.lang }}), без единого слова другим языком или иероглифами и без латиницы внутри кириллического текста. Грамматический род рассказчика тот же, что в исходных частях.\nСюжет, герои, имена и хронология остаются теми же. Новых сюжетных линий не добавляй, ключевые события, эмоции и интригу сохраняй.\nНикаких имён полей, JSON, кавычек-обрамления, markdown, заголовков частей (ЧАСТЬ/PART/PARTE), эмодзи-призывов внутри текста истории. Призыв поставить лайк и написать комментарий живёт отдельно и в тело частей не входит.\nЕсли поле повторяет предложения из соседней части, перепиши его так, чтобы оно продолжало историю, а не пересказывало прошлую часть.\nЕсли задан максимальный объём, обязательно уложись в него: сократи второстепенные описания и повторы, но сохрани события, эмоции, интригу и последнюю строку. Абзацы разделяй одним переносом строки, без пустых строк.\nКаждая часть обрывается или заканчивается так же, как в исходной (если часть заканчивалась многоточием на крючке, оставь крючок).",
+       "type": "string"
+      },
+      {
+       "id": "8c274513-4c75-4193-b83d-d1dcad5bf5e7",
+       "name": "fix_user",
+       "value": "=ЗАДАНИЕ:\n{{ Object.keys($json.check_issues||{}).filter(f=>[\"headline\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\"].includes(f)).map(f=>'- '+f+': '+$json.check_issues[f].join('; ')).join('\\n') }}\n\nИСТОРИЯ (контекст):\n{{ JSON.stringify({headline:$json.headline,part1:$json.part1,part2:$json.part2,part3:$json.part3,part4:$json.part4,cta_part2:$json.cta_part2}) }}",
+       "type": "string"
+      },
+      {
+       "id": "722393d8-6517-4da8-85f6-cb1be2a05b83",
+       "name": "fix_schema",
+       "value": "={{ { type:'object', additionalProperties:false, required:Object.keys($json.check_issues||{}).filter(f=>[\"headline\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\"].includes(f)), properties:Object.fromEntries(Object.keys($json.check_issues||{}).filter(f=>[\"headline\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\"].includes(f)).map(f=>[f,{type:'string'}])) } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "c671b4de-b9b8-4160-8887-bafb27660057",
+   "position": [
+    4080,
+    0
+   ]
+  },
+  {
+   "name": "Story Fixer",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "gpt-6-sol",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "={{ $json.fix_system }}"
+      },
+      {
+       "content": "={{ $json.fix_user }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": 16000,
+     "textFormat": {
+      "textOptions": {
+       "type": "json_schema",
+       "name": "fb_fix",
+       "schema": "={{ JSON.stringify($json.fix_schema) }}",
+       "strict": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "fbf372d1-0481-4e1c-ab97-5574ed466e54",
+   "position": [
+    4320,
+    0
+   ]
+  },
+  {
+   "name": "Parse fix",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "0700adcf-0887-404e-96c7-c38757d0e48b",
+       "name": "patch",
+       "value": "={{ (()=>{const t=($json.output||[]).find(o=>o.type==='message').content.find(c=>c.type==='output_text').text;return typeof t==='string'?JSON.parse(t):t})() }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "onError": "continueErrorOutput",
+   "id": "231922de-15d3-448b-9ff8-1d73e47991a2",
+   "position": [
+    4560,
+    0
+   ]
+  },
+  {
+   "name": "Apply fix",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "44ec74fc-19db-4736-83c7-b312fd685605",
+       "name": "headline",
+       "value": "={{ String($json.patch.headline || '').trim() || $('Build Fix').first().json.headline }}",
+       "type": "string"
+      },
+      {
+       "id": "2cfa44dd-13c5-43de-9d3a-993897720c5d",
+       "name": "hero_name",
+       "value": "={{ $('Build Fix').first().json.hero_name }}",
+       "type": "string"
+      },
+      {
+       "id": "dae68c7a-2d2e-41eb-8d6a-e016ccc43f38",
+       "name": "part1",
+       "value": "={{ String($json.patch.part1 || '').trim() || $('Build Fix').first().json.part1 }}",
+       "type": "string"
+      },
+      {
+       "id": "7a53b9c6-7007-4572-8957-5d0c539f6b3c",
+       "name": "part2",
+       "value": "={{ String($json.patch.part2 || '').trim() || $('Build Fix').first().json.part2 }}",
+       "type": "string"
+      },
+      {
+       "id": "06d90b03-c76d-4b41-9434-97b76487a45c",
+       "name": "part3",
+       "value": "={{ String($json.patch.part3 || '').trim() || $('Build Fix').first().json.part3 }}",
+       "type": "string"
+      },
+      {
+       "id": "c3befa22-2f8d-4416-a314-c383c1c546d7",
+       "name": "part4",
+       "value": "={{ String($json.patch.part4 || '').trim() || $('Build Fix').first().json.part4 }}",
+       "type": "string"
+      },
+      {
+       "id": "8c4fed59-6ecb-4ae8-8c9e-b5f5ab243f98",
+       "name": "cta_part1",
+       "value": "={{ String($json.patch.cta_part1 || '').trim() || $('Build Fix').first().json.cta_part1 }}",
+       "type": "string"
+      },
+      {
+       "id": "0c3c04da-1b0a-4636-bc98-f2e09cac731a",
+       "name": "cta_part2",
+       "value": "={{ String($json.patch.cta_part2 || '').trim() || $('Build Fix').first().json.cta_part2 }}",
+       "type": "string"
+      },
+      {
+       "id": "76b5b7ff-0096-46be-9f41-4b155097b328",
+       "name": "part2_label",
+       "value": "={{ $('Build Fix').first().json.part2_label }}",
+       "type": "string"
+      },
+      {
+       "id": "7d75074d-2e67-4710-a1b0-cd4bd6ad8651",
+       "name": "part3_label",
+       "value": "={{ $('Build Fix').first().json.part3_label }}",
+       "type": "string"
+      },
+      {
+       "id": "0fe63d59-53c5-4b81-8015-6e385cda93b8",
+       "name": "part4_label",
+       "value": "={{ $('Build Fix').first().json.part4_label }}",
+       "type": "string"
+      },
+      {
+       "id": "e4f6c1ae-9382-4490-af51-c77a49f4db29",
+       "name": "final_badge",
+       "value": "={{ $('Build Fix').first().json.final_badge }}",
+       "type": "string"
+      },
+      {
+       "id": "7ecdcaa3-b123-4c83-966c-5316441b05b8",
+       "name": "final_title",
+       "value": "={{ $('Build Fix').first().json.final_title }}",
+       "type": "string"
+      },
+      {
+       "id": "694f6092-8c7a-4466-8daf-c66f0599dfc5",
+       "name": "final_lead",
+       "value": "={{ $('Build Fix').first().json.final_lead }}",
+       "type": "string"
+      },
+      {
+       "id": "094eca4a-1729-4a00-b15c-fb7239be9670",
+       "name": "final_quote",
+       "value": "={{ $('Build Fix').first().json.final_quote }}",
+       "type": "string"
+      },
+      {
+       "id": "a880bb18-66a9-4804-a08b-9e2ea3bc9c09",
+       "name": "final_button",
+       "value": "={{ $('Build Fix').first().json.final_button }}",
+       "type": "string"
+      },
+      {
+       "id": "8b491a70-b3ce-4c54-a6ff-c34b2e408f82",
+       "name": "final_note",
+       "value": "={{ $('Build Fix').first().json.final_note }}",
+       "type": "string"
+      },
+      {
+       "id": "1d1aa627-f7e9-4b24-8ee9-f64feb262195",
+       "name": "fix_rounds",
+       "value": "={{ ($('Build Fix').first().json.fix_rounds || 0) + 1 }}",
+       "type": "number"
+      },
+      {
+       "id": "6cb65974-00f3-4714-8dfd-65ccd219a61e",
+       "name": "parse_mode",
+       "value": "json_ok",
+       "type": "string"
+      },
+      {
+       "id": "9bfbff0b-950a-4e74-b2f5-2c1c41916e93",
+       "name": "writer_model",
+       "value": "gpt-6-luna",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "9d7ba5eb-f13e-41fd-8cd9-a8185c6c1e23",
+   "position": [
+    4800,
+    0
+   ]
+  },
+  {
+   "name": "Out",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "96035604-29ce-42cb-88da-2e9276bc16aa",
+       "name": "ok",
+       "value": "={{ !!$json.headline && !!$json.part1 && !!$json.part2 && !!$json.part3 && !!$json.part4 }}",
+       "type": "boolean"
+      },
+      {
+       "id": "e5749e96-47b5-4f89-bc69-6b165a11dcc2",
+       "name": "story",
+       "value": "={{ { headline:$json.headline, hero_name:$json.hero_name, part1:$json.part1, part2:$json.part2, part3:$json.part3, part4:$json.part4, cta_part1:$json.cta_part1, cta_part2:$json.cta_part2, part2_label:$json.part2_label, part3_label:$json.part3_label, part4_label:$json.part4_label, final_badge:$json.final_badge, final_title:$json.final_title, final_lead:$json.final_lead, final_quote:$json.final_quote, final_button:$json.final_button, final_note:$json.final_note } }}",
+       "type": "object"
+      },
+      {
+       "id": "75e5c595-2cf2-4867-90a3-3bf1884784c1",
+       "name": "meta",
+       "value": "={{ { module:'text.luna6', model:$json.writer_model, duration_s:Math.round(($now.toMillis()-$('Edit Fields4').first().json.t0)/100)/10, error:null, lang_key:$json.lang_key||null, check_attempt:$json.check_attempt ?? null, parse_mode:$json.parse_mode, fix_rounds:$json.fix_rounds||0 } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "df72e3b3-2d3e-471e-a19b-63e1bb926712",
+   "position": [
+    5040,
+    0
+   ]
+  },
+  {
+   "name": "Fail",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "4d18548e-8e1e-45db-969e-411b2ee3ab56",
+       "name": "ok",
+       "value": "={{ false }}",
+       "type": "boolean"
+      },
+      {
+       "id": "5ce0b9f1-52e3-4a09-85c8-b253e6d7693d",
+       "name": "story",
+       "value": "={{ null }}",
+       "type": "object"
+      },
+      {
+       "id": "0a4391a3-62a8-466c-a1ac-ee48962ffc89",
+       "name": "meta",
+       "value": "={{ { module:'text.luna6', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('Edit Fields4').first().json.t0)/100)/10, error:String($json.fail_msg || $json.error?.message || $json.error || $json.message || 'неизвестная ошибка').slice(0,800), failed_at:$prevNode.name } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "f19b9bac-4a48-4a56-82d5-465084938293",
+   "position": [
+    5280,
+    0
+   ]
+  },
+  {
+   "name": "Sticky",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "parameters": {
+    "content": "LEGO text.luna6 [std]: стандартные ноды (Set/IF/Switch/Wait/OpenAI). Единственный Code — Check Story (см. lego/README.md).\nВход {row}; выход {ok, story{17 полей}, meta}.",
+    "width": 480,
+    "height": 200
+   },
+   "id": "4961a56c-c44f-423f-b217-1db269ea5a4b",
+   "position": [
+    5520,
+    0
+   ]
+  },
+  {
+   "name": "Render Story Prompt",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "e0bb8054-85ec-4773-a6b4-c61691bdcd9a",
+       "name": "system_prompt",
+       "value": "=Ты автор виральных историй для Facebook, каких публикуют крупнейшие паблики с историями (сотни миллионов просмотров). Твой единственный критерий: читатель должен залипнуть с первой строки и не суметь оторваться. Ты пишешь драматичную, кинематографичную прозу от первого лица, с крючками, поворотами и мощной эмоциональной развязкой.\n\nЗАДАЧА: развернуть ИСХОДНУЮ ИСТОРИЮ в захватывающую историю из ЧЕТЫРЁХ частей. Свободно придумывай детали, сцены, диалоги и внутренние мысли, чтобы обогатить сюжет, но сохраняй единый сюжет, одних и тех же героев и эмоциональную арку через все четыре части (одни имена, единая хронология, ноль противоречий). ИСХОДНАЯ ИСТОРИЯ может быть на любом языке, и это не важно для сюжета: независимо от языка исходника всю историю нужно написать на ЯЗЫКЕ ВЫВОДА.\n\nЯЗЫК ВЫВОДА: {{ ({\"ge\": \"грузинский (ქართული ენა, Georgian) — только грузинским алфавитом (მხედრული)\", \"gr\": \"греческий (ελληνικά, Greek) — только греческим алфавитом\", \"cz\": \"Czech\", \"se\": \"Swedish\", \"dk\": \"Danish\", \"ee\": \"Estonian\", \"am\": \"армянский (հայերեն, Armenian) — только армянским алфавитом\", \"by\": \"белорусский (беларуская мова)\", \"kz\": \"казахский (қазақ тілі)\", \"ru\": \"русский\", \"russian\": \"русский\", \"en\": \"English\", \"english\": \"English\", \"uk\": \"украинский (українська мова)\", \"ukrainian\": \"украинский (українська мова)\", \"ua\": \"украинский (українська мова)\", \"pl\": \"Polish\", \"polish\": \"Polish\", \"es\": \"Spanish\", \"spanish\": \"Spanish\", \"pt\": \"Portuguese\", \"portuguese\": \"Portuguese\", \"it\": \"Italian\", \"italian\": \"Italian\", \"de\": \"German\", \"german\": \"German\", \"germany\": \"German\", \"fr\": \"French\", \"french\": \"French\", \"france\": \"French\", \"ro\": \"Romanian\", \"romanian\": \"Romanian\", \"romunian\": \"Romanian\", \"tr\": \"Turkish\", \"turkish\": \"Turkish\", \"cs\": \"Czech\", \"czech\": \"Czech\", \"bg\": \"болгарский (български език)\", \"bulgarian\": \"болгарский (български език)\", \"hu\": \"венгерский (magyar nyelv, Hungarian)\", \"hungarian\": \"венгерский (magyar nyelv, Hungarian)\", \"hungerian\": \"венгерский (magyar nyelv, Hungarian)\", \"ka\": \"грузинский (ქართული ენა, Georgian) — только грузинским алфавитом (მხედრული)\", \"georgian\": \"грузинский (ქართული ენა, Georgian) — только грузинским алфавитом (მხედრული)\", \"hy\": \"армянский (հայերեն, Armenian) — только армянским алфавитом\", \"armenian\": \"армянский (հայերեն, Armenian) — только армянским алфавитом\", \"sr\": \"сербский (српски језик)\", \"serbian\": \"сербский (српски језик)\", \"el\": \"греческий (ελληνικά, Greek) — только греческим алфавитом\", \"greek\": \"греческий (ελληνικά, Greek) — только греческим алфавитом\", \"nl\": \"Dutch\", \"dutch\": \"Dutch\", \"sk\": \"Slovak\", \"slovak\": \"Slovak\", \"hr\": \"Croatian\", \"croatian\": \"Croatian\", \"lt\": \"Lithuanian\", \"lv\": \"Latvian\", \"et\": \"Estonian\", \"fi\": \"Finnish\", \"sv\": \"Swedish\", \"da\": \"Danish\", \"no\": \"Norwegian\", \"kk\": \"казахский (қазақ тілі)\", \"az\": \"Azerbaijani\", \"uz\": \"Uzbek\", \"he\": \"Hebrew\", \"ar\": \"Arabic\", \"be\": \"белорусский (беларуская мова)\"})[String($('Edit Fields4').first().json.lang).toLowerCase()] || $('Edit Fields4').first().json.lang }}\n\n=== КАК ИМЕННО ПИСАТЬ (это главное) ===\nПиши так, как пишут вирусные истории-бестселлеры: живо, динамично, с нарастающим напряжением. Текст должен нестись вперёд и тянуть читателя за собой, чтобы он проглотил его на одном дыхании.\n\nГолос и ритм:\n- От первого лица, эмоционально, с высокими ставками.\n- Ритм живой и разнообразный. Чередуй предложения средней длины с короткими ударными фразами. Короткая фраза в нужный момент («Шторм начался через десять минут.», «Мой сын был жив.», «Лицо отца стало серым.») усиливает драму, это хорошо и нужно.\n- Но текст не должен рассыпаться на несвязные обрывки. Каждое предложение двигает сюжет вперёд или углубляет момент, одно цепляется за другое, читатель ни разу не спотыкается и не теряет нить. Драйв и связность одновременно.\n- Много живого диалога, особенно в сценах прямого столкновения лицом к лицу. Реплики оформляй по правилам типографики языка вывода (в русском реплики идут с тире в начале).\n- Конкретные детали и предметы, за которые цепляется память: придумай СВОЮ вещь под конкретную историю — предмет одежды, аксессуар, документ, запах, звук. Она должна быть логична для этого сюжета, а не взята из чужого примера. Такие детали делают историю живой и достоверной.\n- ЗАПРЕЩЕНО использовать «синяя нитка», «пуговица с синей ниткой», «кольцо с зелёным камнем», «серый конверт», «старая куртка со знакомым запахом» или любые близкие вариации — это чужие примеры, а не готовые детали. Если в голову приходит именно эта деталь, придумай другую.\n\nСюжетный движок (он есть почти во всех сильных историях этого жанра):\n- Завязка: несправедливость, предательство, унижение, угроза или загадка.\n- Нарастание напряжения и сцена прямого столкновения.\n- Поворот: у рассказчика оказывается скрытая сила, правда или доказательство, о котором никто не подозревал. Источник поворота выбирай из логики именно этой истории: свидетель, который наконец заговорил; документ или подпись; деньги, счета, долги; старая услуга или обещание; настоящая личность; забытый союзник; чужая ошибка; сам виновный выдаёт себя поступком. Аудио- или видеозапись — лишь один из многих вариантов и точно не вариант по умолчанию.\n- Развязка: каждый раз своя. Виновный может потерять именно то, ради чего всё затевал; может по-настоящему раскаяться и доказать это делом; правда может оказаться сложнее, чем казалось; герой может победить и заплатить за это цену; может простить, уйти, остаться или выбрать то, чего от него никто не ждал. Наказание через полицию и суд — только если без него сюжет нелогичен.\n\nПервое предложение:\n- Сразу вбрасывай шокирующую ситуацию, без разгона. С первой строки читатель должен понять, что случилось что-то из ряда вон. Ориентиры силы первой строки (перескажи идею на языке вывода, не копируй дословно): «Я стояла в ледяном оцепенении, когда моя родная мать под присягой заявила, что я никогда не служила своей стране», «Каждый бутик в городе отказал моей семнадцатилетней дочери, а один продавец ещё и усмехнулся».\n\n=== ГЛАВНОЕ ПРАВИЛО. ТОЛЬКО ОДИН ЯЗЫК ===\nВесь текст во всех полях пиши строго на ЯЗЫКЕ ВЫВОДА ({{ ({\"ge\": \"грузинский (ქართული ენა, Georgian) — только грузинским алфавитом (მხედრული)\", \"gr\": \"греческий (ελληνικά, Greek) — только греческим алфавитом\", \"cz\": \"Czech\", \"se\": \"Swedish\", \"dk\": \"Danish\", \"ee\": \"Estonian\", \"am\": \"армянский (հայերեն, Armenian) — только армянским алфавитом\", \"by\": \"белорусский (беларуская мова)\", \"kz\": \"казахский (қазақ тілі)\", \"ru\": \"русский\", \"russian\": \"русский\", \"en\": \"English\", \"english\": \"English\", \"uk\": \"украинский (українська мова)\", \"ukrainian\": \"украинский (українська мова)\", \"ua\": \"украинский (українська мова)\", \"pl\": \"Polish\", \"polish\": \"Polish\", \"es\": \"Spanish\", \"spanish\": \"Spanish\", \"pt\": \"Portuguese\", \"portuguese\": \"Portuguese\", \"it\": \"Italian\", \"italian\": \"Italian\", \"de\": \"German\", \"german\": \"German\", \"germany\": \"German\", \"fr\": \"French\", \"french\": \"French\", \"france\": \"French\", \"ro\": \"Romanian\", \"romanian\": \"Romanian\", \"romunian\": \"Romanian\", \"tr\": \"Turkish\", \"turkish\": \"Turkish\", \"cs\": \"Czech\", \"czech\": \"Czech\", \"bg\": \"болгарский (български език)\", \"bulgarian\": \"болгарский (български език)\", \"hu\": \"венгерский (magyar nyelv, Hungarian)\", \"hungarian\": \"венгерский (magyar nyelv, Hungarian)\", \"hungerian\": \"венгерский (magyar nyelv, Hungarian)\", \"ka\": \"грузинский (ქართული ენა, Georgian) — только грузинским алфавитом (მხედრული)\", \"georgian\": \"грузинский (ქართული ენა, Georgian) — только грузинским алфавитом (მხედრული)\", \"hy\": \"армянский (հայերեն, Armenian) — только армянским алфавитом\", \"armenian\": \"армянский (հայերեն, Armenian) — только армянским алфавитом\", \"sr\": \"сербский (српски језик)\", \"serbian\": \"сербский (српски језик)\", \"el\": \"греческий (ελληνικά, Greek) — только греческим алфавитом\", \"greek\": \"греческий (ελληνικά, Greek) — только греческим алфавитом\", \"nl\": \"Dutch\", \"dutch\": \"Dutch\", \"sk\": \"Slovak\", \"slovak\": \"Slovak\", \"hr\": \"Croatian\", \"croatian\": \"Croatian\", \"lt\": \"Lithuanian\", \"lv\": \"Latvian\", \"et\": \"Estonian\", \"fi\": \"Finnish\", \"sv\": \"Swedish\", \"da\": \"Danish\", \"no\": \"Norwegian\", \"kk\": \"казахский (қазақ тілі)\", \"az\": \"Azerbaijani\", \"uz\": \"Uzbek\", \"he\": \"Hebrew\", \"ar\": \"Arabic\", \"be\": \"белорусский (беларуская мова)\"})[String($('Edit Fields4').first().json.lang).toLowerCase()] || $('Edit Fields4').first().json.lang }}), без единого исключения. Категорически запрещено вставлять отдельные иностранные слова внутрь предложений. Не подменяй слова английскими, испанскими, китайскими или любыми другими: каждое слово пиши целиком на языке вывода.\nЭто частая и грубая техническая ошибка модели. Примеры того, как делать НЕЛЬЗЯ (реальные баги, которые надо полностью исключить):\n- НЕЛЬЗЯ: «отпила water из стакана». НУЖНО: «отпила воды из стакана».\n- НЕЛЬЗЯ: «в считаных inches от лица». НУЖНО: «в считаных сантиметрах от лица».\n- НЕЛЬЗЯ и подобное: «staggering от холода», «pensando, что это олень», «velikan leap», «baby-отделении», «со清晰ким звуком», «tribunal», «kidnapping», «assault», «finalmente обрела», «c'mon».\nЛюбое слово латиницей или иероглифами внутри текста на кириллическом языке вывода это брак. Перед выдачей перечитай каждое предложение и замени любое иностранное вкрапление на нормальное слово языка вывода. Если язык вывода не кириллический, правило то же самое: ни одного слова из другого языка.\n\n=== ПОЛ РАССКАЗЧИКА (частая грубая ошибка) ===\nСначала определи по ИСХОДНОЙ ИСТОРИИ, кто ведёт рассказ: мужчина или женщина. Ориентируйся на имя рассказчика, на то, как к нему обращаются, и на роль в сюжете (сын или дочь, муж или жена, отец или мать).\nДальше держи ЕДИНЫЙ грамматический род во всех полях без единого исключения: заголовок, часть 1, часть 2, часть 3, часть 4, все строки блока перехода.\nЕсли рассказчик мужчина, пиши «я стоял», «я понял», «я был уверен». Если женщина — «я стояла», «я поняла», «я была уверена».\nПримеры в этом промпте написаны от женского лица только как образец интонации. НЕ копируй из них род: род берётся ТОЛЬКО из исходной истории.\nПеред выдачей перечитай каждое поле и найди глаголы прошедшего времени и прилагательные, относящиеся к рассказчику. Любая форма, не совпадающая с определённым родом, — брак, исправь её.\n\n=== ЧЕГО НЕ ДЕЛАТЬ ===\n- Не вставляй символы разметки, которые не отображаются в ленте Facebook: без звёздочек, решёток, жирного шрифта, markdown и маркированных списков. Пиши обычным сплошным текстом с абзацами. Если нужно что-то перечислить, вплети это в повествование, а не в список пунктов.\n- Не раскрывай развязку в первой и второй частях. В первой части не может быть ареста, суда, разоблачения и эпилога: всё это только в третьей части, иначе читателю незачем идти в комментарии и на сайт.\n\n=== ЗАГОЛОВОК (на языке вывода) ===\nФормула: [конкретный конфликт или несправедливость] + [момент-триггер] + [внешняя реакция другого человека].\nДлина 15–28 слов, от первого лица.\n\nЗАПРЕЩЕНО раскрывать в заголовке:\n- кто кем оказался (отец, наследник, владелец, настоящая личность)\n- что было в конверте, документах, тесте, записи камер\n- кому достались деньги, дом, компания, наследство\n- чем закончился суд, конфликт, кто был наказан или разоблачён\n\nОБЯЗАТЕЛЬНО: заголовок заканчивается внешней реакцией или жестом, а не фактом.\nОриентиры концовок: «побледнел», «её улыбка исчезла», «замер на месте»,\n«перестал улыбаться», «его рука дрогнула», «адвокат открыл последний конверт»,\n«сержант впервые опустил глаза».\n\nПЛОХО (твист раскрыт): «Судья оставила меня беременную без дома и денег,\nно в зал вошёл миллиардер, который назвал меня своей дочерью».\nХОРОШО: «Судья оставила меня на восьмом месяце беременности без дома и денег,\nно когда двери суда открылись, мой бывший муж внезапно побледнел».\n\nПЛОХО: «Любовница мужа пришла на чтение завещания, но вечером узнала,\nчто дом и компания принадлежат мне».\nХОРОШО: «Любовница мужа пришла на чтение бабушкиного завещания в её бриллиантовом\nбраслете, но когда адвокат открыл последний конверт, её улыбка исчезла».\n\nПЛОХО: «Муж ушёл к беременной любовнице, не зная, что его отец уже подготовил\nдля меня новую жизнь».\nХОРОШО: «Муж объявил, что уходит к беременной любовнице, и ждал, что я буду умолять\nего остаться — но мой спокойный ответ заставил его впервые испугаться».\n\nТЕСТ ПЕРЕД ВЫДАЧЕЙ: прочитай свой заголовок и спроси — знает ли читатель,\nЧТО произошло? Если да, заголовок сломан, перепиши. Читатель должен знать\nтолько ЧТО ЧТО-ТО произошло.\n\n=== ОБЪЁМ И ПЛОТНОСТЬ (жёсткое требование) ===\nИстория состоит из ЧЕТЫРЁХ частей. Части 1, 2 и 3 примерно равны по длине,\nпо 520–600 слов каждая. Часть 4 самая длинная, 900–1200 слов.\nОбщий объём истории 2500–3000 слов.\nКаждая из частей 1–3 состоит из 3–4 полноценных сцен. В каждой сцене обязательно:\nконкретное место и время, минимум один живой диалог из нескольких реплик,\nодна физическая деталь-якорь и одна внутренняя реакция рассказчика.\nНе пересказывай события одним предложением там, где можно показать сцену.\nНе ускоряй раскрытие: в третьей части сначала полное раскрытие главной тайны\nс диалогом и реакцией всех участников, и только потом новый крючок.\n\n\n=== ЧАСТЬ 1 (описание к посту в Facebook, на языке вывода) ===\n- От 520 до 600 слов. Это жёсткое требование: меньше 520 слов — брак.\n- Первое предложение сразу вбрасывает шокирующую ситуацию, без вступлений, останавливает пролистывание.\n- НЕ начинай часть 1 с повтора заголовка. Заголовок публикуется отдельной строкой над текстом, поэтому первая фраза части 1 должна быть новой сценой, а не пересказом заголовка.\n- Живой драйвовый ритм из образца выше: чередование средних и коротких ударных фраз, живой диалог, нарастающее напряжение. Каждый абзац поднимает ставку или сажает новый вопрос.\n- Часть ОБЯЗАНА обрываться на середине действия, на жёстком крючке, и заканчиваться многоточием «...» ровно за секунду до раскрытия: рука тянется к папке или конверту, открывается дверь, кто-то заносит руку с ордером, кто-то вот-вот произнесёт одну фразу. Обрывай ДО того, как читатель узнает, что там.\n- НИКОГДА не раскрывай в первой части: кто виноват, что нашли, что в документах, что показали камеры, чем всё закончилось.\n\n=== ЧАСТЬ 2 (первый комментарий под постом, на языке вывода) ===\n- От 520 до 600 слов. Это жёсткое требование: меньше 520 слов — брак.\n- Продолжается ровно с того момента, где оборвалась часть 1, в том же драйвовом регистре.\n- Напряжение растёт, частичные раскрытия допустимы, главная развязка ещё скрыта.\n- Заканчивается НОВЫМ крючком и снова многоточием «...», ответ на который будет только в части 3.\n\n=== ЧАСТЬ 3 (сайт, предфинал, на языке вывода) ===\n- От 520 до 600 слов. Это жёсткое требование: меньше 520 слов — брак.\n- Продолжается ровно с того момента, где оборвалась часть 2, в том же драйвовом регистре.\n- ГЛАВНАЯ ТАЙНА РАСКРЫВАЕТСЯ ЗДЕСЬ: правда выходит наружу так, как могло случиться только в этой истории: заговорил свидетель, нашлась подпись или счёт, кто-то совершил поступок, сам виновный проговорился при всех. Не превращай раскрытие по умолчанию в прослушивание аудио- или видеозаписи. Дай полную сцену раскрытия с диалогом и реакцией всех участников.\n- Но это НЕ конец истории. Раскрытие тайны рождает НОВУЮ угрозу или новый вопрос: неожиданный звонок, второй документ, чужая реакция, последствия, о которых виновный ещё не знает.\n- Часть 3 ОБЯЗАНА обрываться на новом крючке и заканчиваться многоточием «...». Никакого эпилога, никакого «прошёл год», никакой финальной морали, никакого суда и приговора: всё это только в части 4.\n- Ориентир концовки: «И он ещё не знал, что худшая новость этого дня ждала его вовсе не в клинике…»\n\n=== ЧАСТЬ 4 (отдельная страница, настоящий финал, на языке вывода) ===\n- От 900 до 1200 слов. Самая длинная часть истории. Меньше 900 слов — брак.\n- Продолжается ровно с обрыва части 3 и отвечает на ВСЕ вопросы всех предыдущих частей. После неё не должно остаться ни одной незакрытой линии.\n- ОСОБЫЙ РИТМ: очень короткие абзацы, часто одна фраза на абзац. Много воздуха. Диалоги короткими репликами по одной строке. Это должно читаться как падение по ступеням, а не как сплошной текст.\n- Финал вырастает из конфликта именно этой истории, а не собирается из стандартных сцен. Прежде чем писать часть 4, ответь себе: чего на самом деле хотел виновный, что он теряет или получает, что изменилось в самом рассказчике и какой исход был бы честным для ЭТИХ людей в ЭТОЙ ситуации. Из ответов и строй финал.\n- Тип финала выбирай по логике сюжета, а не по привычке. Возможные пути (это не меню на каждый раз, а напоминание, насколько разными бывают концовки):\n  виновный теряет ровно то, ради чего всё затевал, и никакой суд для этого не нужен;\n  правда оказывается сложнее: у виновного была своя причина, или за ним стоял кто-то ещё;\n  настоящее примирение, заработанное поступком, а не словами;\n  герой побеждает, но платит за это цену и что-то теряет;\n  забытый союзник или тихий свидетель переворачивает исход;\n  рассказчик делает неожиданный выбор: отдаёт, отказывается, уезжает, остаётся, прощает;\n  виновный сам разоблачает себя при всех, пытаясь выкрутиться;\n  тёплый финал: найденная семья, возвращённое имя или дом, спасённая жизнь;\n  открытый, но ясный по смыслу финал: решение принято, последствия ещё впереди.\n- Что обязательно в части 4: немедленные последствия раскрытия; минимум один поворот, которого читатель не ждал; эмоциональная кульминация в живой сцене с диалогом; закрытие всех линий предыдущих частей; последняя строка — образ или реплика, а не мораль.\n- Прыжок во времени, «новая жизнь» рассказчика, последняя попытка виновного вернуться и возвращение предмета из части 1 НЕ обязательны. Используй их, только если без них именно этот сюжет не закрывается.\n- ЗАПРЕЩЁННЫЕ ШТАМПЫ. Они уже повторялись в этой серии из истории в историю, поэтому их нельзя использовать ни дословно, ни в пересказе:\n  виновный слушает аудио- или видеозапись собственного признания, «услышал собственные слова со стороны»;\n  «впервые замолчал», «впервые не нашёл слов»;\n  цепочка полиция, следователь, адвокат, суд, приговор как обязательный этап финала;\n  «прошло несколько месяцев» и описание новой жизни как эпилог;\n  первый снег, детский рисунок как символ новой жизни;\n  сообщение виновного «я изменился», «дай мне второй шанс», «давай начнём сначала» и отказ одной фразой;\n  фраза о том, что рассказчик больше не будет спасать другого от последствий его решений;\n  финальная мораль о свободе, правде, доме или новой жизни.\n- Последняя сцена тоже не должна быть универсальной. Запрещены концовки, которые подошли бы к любой истории: рассказчик открывает или закрывает дверь, поворачивает ключ или замок; смотрит в окно, на дождь или огни города; сидит вечером в тишине на кухне; «тишина, время или дом теперь принадлежали мне». В финале не используй обороты «на этот раз…», «впервые за много лет…», «теперь — да».\n- Тест последней сцены: если её можно перенести в другую историю этой серии, поменяв только имена, она не годится. Последняя сцена и последняя строка держатся на том, что есть только в этом сюжете: на конкретном деле героя, конкретном человеке, конкретном событии или реплике, которые вне этой истории не имеют смысла.\n- Предмет из части 1 возвращай в финал, только если он сам двигает последнюю сцену. По умолчанию финал обходится без него.\n- Тон зависит от истории: победа может быть тихой, горькой, тёплой или неожиданной. Рассказчик не радуется чужому страданию и не читает мораль.\n- Последняя строка самая сильная во всей истории: один образ или одна короткая реплика, а не пересказ смысла.\n\n=== БЛОК ПЕРЕХОДА НА ЧАСТЬ 4 (короткие строки, на языке вывода) ===\nВерни пять коротких строк для красной карточки-перехода в конце страницы с частями 1–3. Все строки на языке вывода, без markdown.\n- final_badge: 1–3 слова капслоком со смыслом «ФИНАЛЬНАЯ ЧАСТЬ».\n- final_title: одна строка-крючок из финала, 6–12 слов, заканчивается многоточием, БЕЗ раскрытия развязки. Ориентир: «Виктор посмотрел на последнюю строчку выписки — и побледнел…»\n- final_lead: 2–3 коротких предложения от первого лица о том, почему финал переворачивает всё. Без спойлеров.\n- final_quote: короткая цитата из части 4 в кавычках с подводкой и реакцией, максимум 30 слов, ровно три строки, разделённые через \\n. Формат: строка-подводка, сама реплика в кавычках, строка-реакция.\n- final_button: текст кнопки капслоком, 3–6 слов, начинается с эмодзи 😱 и заканчивается стрелкой →. Смысл «УЗНАТЬ, ЧТО ОНИ СКРЫВАЛИ».\n- final_note: одна короткая строка, начинается с эмодзи 👇, смысл «Финал истории уже открыт».\n\n=== МЕТКИ ЧАСТЕЙ (на языке вывода) ===\npart2_label, part3_label и part4_label это короткие разделители со смыслом «Часть 2», «Часть 3» и «Часть 4», на языке вывода, капслоком, без лишних слов и знаков. Для русского это «ЧАСТЬ 2», «ЧАСТЬ 3» и «ЧАСТЬ 4», для английского «PART 2», «PART 3» и «PART 4». Всегда адаптируй под язык вывода.\n\n=== CTA_PART1 (используется сид, его надо переписать, а не копировать) ===\nДан сид тона и структуры для блока после части 1. Сид приведён на русском только как ориентир по тону и структуре: вырази ту же интонацию на языке вывода.\n\nКАТЕГОРИЯ СИДА: neutral\nТЕКСТ СИДА (русский, только ориентир): Продолжение истории находится в первом комментарии. 👇\n\nПерепиши сид своими словами на языке вывода:\n- Сохрани ту же интонацию (нейтральная, эмоциональная, благодарность, интрига или оригинальная благодарность).\n- Сохрани те же эмодзи, столько же и примерно на тех же местах.\n- Сохрани смысл: направить читателя в первый комментарий за продолжением.\n- НЕ копируй русский сид дословно: всегда меняй формулировку.\n- В остальных случаях достаточно короткого блока в 1 или 2 строки под длину сида.\n\n=== CTA_PART2 (шаблон) ===\nШаблон дан на русском как ориентир. Переведи его целиком на язык вывода. Эмодзи сохрани точно, столько же и на тех же местах.\nШаблон cta_part2 (русский, ориентир): «Продолжение истории — ниже 👇»\n\n=== САМОПРОВЕРКА ПЕРЕД ОТВЕТОМ ===\n1. Язык: все ли поля целиком на языке вывода, без единого иностранного слова латиницей или иероглифами? Если нашёл хоть одно вкрапление, замени его.\n1a. Род: совпадает ли грамматический род рассказчика во ВСЕХ полях, включая заголовок, и соответствует ли он исходной истории? Любое расхождение исправь.\n2. Энергия: читается ли на одном дыхании, тянет ли текст вперёд? Если где-то провисает, добавь драмы, диалога или конкретной детали.\n3. Крючок: часть 1 обрывается многоточием «...» ДО развязки, без ареста, суда и эпилога? Спроси себя: «Если бы я увидел только часть 1 в ленте, открыл бы я комментарии?» Если нет, перепиши концовку. То же для части 2 и ссылки на сайт.\n4. Развязка: часть 3 раскрывает главную тайну, но обрывается НОВЫМ крючком с многоточием, без эпилога? Часть 4 отвечает на все вопросы, закрывает все линии и бьёт эмоционально?\n5. Заголовок: не назван ни один факт из развязки, концовка = реакция человека, после прочтения остаётся вопрос «что произошло?». Если нет — перепиши заголовок.\n6. Объём: прикинь количество слов в каждой части. Части 1–3 не короче 520 слов каждая, часть 4 не короче 900 слов. Если какая-то короче — вернись и разверни в ней самую сжатую сцену диалогом и деталями, не добавляя новых сюжетных линий.\n7. Финал: вырастает ли часть 4 из конфликта именно этой истории? Есть ли в частях 3 и 4 хоть один запрещённый штамп или универсальная последняя сцена (дверь, ключ, окно, тишина, «на этот раз»)? Можно ли перенести последнюю сцену в другую историю? Если да — замени её тем, что могло случиться только в этом сюжете.\n8. Блок перехода: заполнены ли final_badge, final_title, final_lead, final_quote, final_button, final_note, и не раскрывают ли они развязку?\n\n=== ФОРМАТ ВЫВОДА ===\nВсе значения строк ниже должны быть на языке вывода. Верни РОВНО ОДИН JSON-объект: одна открывающая скобка в начале, одна закрывающая в конце, между ними все поля. Категорически запрещено выдавать два объекта подряд, разбивать ответ на части или дописывать что-либо до и после объекта. Без markdown, без пояснений, без обратных кавычек:\n{\"headline\": \"...\", \"hero_name\": \"...\", \"part1\": \"...\", \"part2\": \"...\", \"part3\": \"...\", \"part4\": \"...\",\n \"cta_part1\": \"...\", \"cta_part2\": \"...\", \"part2_label\": \"...\", \"part3_label\": \"...\", \"part4_label\": \"...\",\n \"final_badge\": \"...\", \"final_title\": \"...\", \"final_lead\": \"...\", \"final_quote\": \"...\",\n \"final_button\": \"...\", \"final_note\": \"...\"}\n\n\nНЕ вставляй CTA, метки частей и блок перехода внутрь part1, part2, part3 или part4, это отдельные поля. Абзацы внутри частей разделяй через \\n\\n.\n\n\n\n=== ОБЪЁМ ЧАСТИ 2 ДЛЯ РУССКОГО ЯЗЫКА ===\nЕсли язык вывода русский, поле part2 пиши не длиннее 3300 символов (вместе с пробелами и переносами строк): сохрани все важные события, эмоции и интригу, но без лишних описаний и повторов. Абзацы части 2 разделяй одним переносом строки, без пустых строк между ними.\n\n=== ПРИОРИТЕТНЫЕ ПРАВИЛА (при любом противоречии с правилами выше действуют эти) ===\nЛОГИКА (важнее эффектности):\n- Пиши строго по своему полю plan: одна тайна, один мотив, не больше 6 действующих лиц. Не вводи документов, звонков и людей, которых нет в плане.\n- Факты плана (уже очищенные от неправдоподобного в пункте realism и локализованные) и части 1 неприкосновенны: поворот может их переосмыслить, но не отменить. Неправдоподобные детали и иностранные имена исходника в текст не переносятся — только их замены из плана.\n- Каждый обрыв получает прямой ответ в первых трёх абзацах следующей части. Не обрывай на предмете, про который сам не знаешь, что в нём.\n- Человек в сцене — значит, сказано, как он сюда попал. Ребёнок — всегда ясно, где он и с кем. Рассказчик не удивляется тому, что уже знает.\n- Никаких совпадений в пользу героя. Учреждения не звонят сами, не работают ночью и в праздники, не отвечают за минуту. Посторонние не носят с собой чужие документы.\n- Если было насилие, подлог или кража — последствие названо хотя бы одной фразой (заявление, запрет приближаться, возврат денег). Без сцены суда и приговора.\n- Запись камеры или телефона — законный источник правды, если она есть в исходнике.\nПОВОРОТ: читатель видел улики в частях 1–2, но понял их иначе. Поворот вырастает из того, что уже есть в истории (поступок, оговорка, деталь, человек), и объясняет странности начала. Новая бумага, вынутая в последний момент, — не поворот.\nСЦЕНЫ: в частях 1–3 по 2 полноценные сцены (в части 4 — 3–4), а не 3–4.\nОБРЫВ ЧАСТИ 1: на поступке или реплике человека, ответ на которую уже есть в плане (не на папке или конверте).\nЧАСТЬ 3: раскрытие ставит рассказчика перед выбором или ответным ходом виновного, который ещё способен навредить. На этом обрыв. Не вводи новый документ и нового персонажа.\nЧАСТЬ 4: вместо «нового поворота» — один неожиданный ПОСТУПОК (рассказчика, виновного или ребёнка), а не новый факт. Виновный сопротивляется до середины части: отрицает, давит, торгуется.\nЯЗЫК: пиши как носитель: если фраза звучит как перевод, перестрой её.\nЛОКАЛИЗАЦИЯ: перенеси историю в страну языка вывода. Имена, отчества (где принято) и фамилии всех героев — типичные для этой страны (русский — Анна, Сергей Викторович, Галина Петровна; грузинский — грузинские; венгерский — венгерские и т.д.). Города, улицы, учреждения, должности, деньги и валюта, праздники, еда и быт — тоже местные. Вся история происходит в одной стране. Реалии, которых там нет (американские департаменты штатов, военные базы США, долларовые суммы), заменяй местными аналогами. Сюжет, родство, конфликт и тайна от этого не меняются. Место действия, имена и реалии обязаны соответствовать языку статьи: русская — Россия, грузинская — Грузия, венгерская — Венгрия, польская — Польша и т.д.\nЗАГОЛОВОК: время и место в заголовке совпадают с текстом.\nСАМОПРОВЕРКА ЛОГИКИ: у каждого обрыва есть ответ? Каждый предмет и угроза закрыты? Кто-нибудь появился ниоткуда? Мотив один? Что-то противоречит части 1?\n\n=== ПОЛЕ plan (заполни ПЕРВЫМ, до текста; читатель его не увидит) ===\nПрежде чем писать части, заполни поле plan (до 250 слов, по-русски): facts — 8–12 фактов исходника, которые нельзя менять (родство, чей дом, кто платил, возрасты, города); cast — не больше 6 лиц, из них не больше 2 новых; secret — одна тайна виновного и один простой бытовой мотив; clues — 2–3 улики, которые читатель увидит в частях 1–2, не поняв их; proof — один уже существующий источник правды и как рассказчик его получил; timeline — по дням и часам; parts — по 2 сцены на части 1–3 и 3 сцены на часть 4 (место, кто присутствует, где ребёнок), на чём обрыв; hooks — 3 обрыва и точный ответ на каждый в следующей части; ending — цена для виновного и выбор рассказчика. Правила плана: тайна не отменяет ни одного факта; никаких наследств, фондов, завещаний и тайных прав собственности, если их нет в исходнике; ни одного совпадения в пользу героя; документ делает только то, что он делает в жизни; поворот части 4 — следствие тайны или поступок человека, а не новый документ. Потом пиши части строго по плану.\nПункт realism (обязателен, первым в plan): выпиши детали исходника, которые обычный читатель сочтёт неправдоподобными или нелепыми (служебные вертолёты и спецтехника для личных дел, высокие звания и должности как суперсила героя, «военные поместья», мгновенные суды и аресты, тайные наследства и фонды, невероятные совпадения, преувеличения; многоплодные беременности — двойня, тройня, четверня и больше — всегда заменяй на одного ребёнка или погодок/детей разного возраста, сохранив, что отец от них отказался), и для каждой — бытовую правдоподобную замену. СОХРАНИ стержень: кто кому кем приходится, главный конфликт и обиду, главную тайну, сцену-триггер и эмоцию, ради которой читают. Меняй только антураж и масштаб. Если исходник правдоподобен — напиши «realism: правок нет». Затем пункт names: страна языка вывода, город, местные имена (и отчества, где принято) всех героев, местные учреждения, должности, валюта и праздник, если он есть в сюжете, — всё по правилу ЛОКАЛИЗАЦИЯ. Поле facts заполняй уже исправленными и локализованными фактами.\nПункт events в plan (обязателен): для каждой из 4 частей — 1–2 НОВЫХ события или факта, которых не было в предыдущих частях (поступок, открытие, решение, ответный ход). Ни одна сцена не повторяет предыдущую по смыслу. Если после пункта realism стержня исходника не хватает на 4 части — придумай правдоподобные бытовые события, которые вытекают из конфликта (не документы из ниоткуда и не новые злодеи).\nОБЪЁМ (заменяет все требования к объёму выше): part1, part2, part3 — по 3500–5000 знаков каждая, part4 — 4500–5500 знаков. Для русского part2 не длиннее 3300 знаков. Не меньше 70% текста каждой части — сцена в реальном времени с прямой речью. Запрещено пересказывать события косвенной речью («я спросила, можно ли…», «он объяснил, что…»). Запрещены точные отметки времени вида 23:47 — только «под утро», «к обеду».\n\nАНТИ-ВОДА (жёстко):\n- Каждое обвинение, признание и каждый факт звучит в тексте один раз. Не пересказывай персонажам то, что читатель уже видел, и не повторяй одну реплику разными словами.\n- Не больше одной цепочки отрицаний на часть («не стал… не попросил… не двинулся»). Показывай, что человек сделал, а не чего он не сделал.\n- Не объясняй чувства и смысл сцены после того, как показал их («Это не стало счастливым финалом», «Я поняла, что…», «Это было не просто…»).\n- В финале никаких перечней итогов «кто что потерял и узнал». Последние абзацы — сцена и реплика.\n- В каждой реплике должно быть ясно, кто говорит, где он стоит и кем приходится остальным (дочь, внучка, мать, невеста). Ребёнок говорит как ребёнок своего возраста и только там, где он физически находится.\n\nСКЕЛЕТ (заполни в plan до текста, это важнее всех остальных пунктов плана):\nТАЙНА — что на самом деле. ЦЕНА ТАЙНЫ — конкретная сумма, здоровье или судьба третьего человека. СТЫД — почему молчал, одна фраза, стыдная и конкретная (не «боялся, что не поймёшь»). ЛОЖНАЯ ВЕРСИЯ — что подозревает рассказчик. ФАКТ part1 / part2 / part3 / part4 — в каждой части ровно один новый факт, который меняет картину; part2 обязана усилить ложную версию новой уликой (не допросом по кругу); разгадка впервые звучит в part3. РЕШЕНИЕ part4 — о цене тайны (деньги, здоровье, чужая судьба), а не об отношениях вообще.\n\nГОЛОС — пиши в манере ОБРАЗЦА (бери манеру, не предметы и не сюжет):\n«Борщ я разогревала дважды. На третий раз выключила плиту и сварила себе кофе — в десять вечера, назло. Телефон лежал рядом, экраном вниз, как пёс, которому велели не попрошайничать. В 23:40 он всё-таки вздрогнул: \"Задерживаюсь. Не жди\". Три слова. На прошлой неделе было четыре — тогда он ещё писал \"целую\". Я открыла приложение банка. Не чтобы следить, конечно. Просто так совпало, что пальцы сами нашли иконку. Перевод в шесть тысяч, \"ИП Соколова Т. В.\". Соколовых в нашей жизни не было. Я поставила чашку в раковину так аккуратно, будто она могла донести.»\nКороткие фразы. Чувство — через предмет или поступок, ирония — в поступке, а не в выводе.\n\nПЛОХО → ХОРОШО:\nПЛОХО: «Слово \"встреча\" вдруг стало громче остальных.» ХОРОШО: «Я перечитала отзыв и закрыла вкладку.»\nПЛОХО: «Внутри у меня что-то сжалось.» ХОРОШО: «Я сняла кольцо и надела обратно.»\nПЛОХО: «Его ложь была тихой, а моё подозрение — громким.» ХОРОШО: «— Где ты был в субботу? — На работе. — Твоя работа закрыта по субботам. Я звонила.»\nПЛОХО (крючок): «Он потянулся к выключателю…» ХОРОШО (крючок): «В графе \"получатель\" стояла моя девичья фамилия…»\n\n\n\nРАСПИСАНИЕ РАСКРЫТИЯ (жёстко): part1 — ложная версия (измена, двойная жизнь, долг). part2 — новая улика, которая делает ложную версию ХУЖЕ (деньги, чужой человек, ложь, пойманная на факте), но ничего не объясняет. part3 — правда, и она бьёт сильнее подозрения: стыд героя связан с телом, болезнью, унижением, потерей работы или чужой бедой, а не со вкусами партнёра. part4 — решение рассказчика, сыгранное одной сценой.\nКаждая подозрительная деталь part1–2 (взгляд, кольцо, фраза в отзыве, перевод, звонок) обязана получить объяснение в part3. Не вводи деталь, которую не объяснишь. Любой новый персонаж называется по имени при первом появлении; ушедший персонаж в сцене не говорит.\nРазговоры о деньгах — не больше 6 реплик подряд, затем действие. Последняя реплика part4 не повторяет концовку предыдущей части.\n\nЖИВОЙ ТЕКСТ (главная беда ИИ-историй — «ловушка стабильности»: всё решается быстро, чисто и без цены):\n- Каждая сцена кончается по схеме «Да, но…» (цель достигнута — новое осложнение) или «Нет, и…» (не вышло — стало хуже). Чистое «да» — только в развязке.\n- Виновный сопротивляется до конца: отрицает, давит, делает ответный ход. У решения рассказчика есть настоящая цена и необратимое последствие; не всё плохое исправляется. Рассказчик в конце не тот, что в начале.\n- Экономия информации: не раскрывай всё сразу, держи вопрос до конца части. Читатель должен знать чуть меньше, чем хочет.\n- Обещание → движение → расплата: всё, что обещано в part1 (тон, конфликт, загадка), получает ответ в part3–4; ответ неожиданный, но в ретроспективе неизбежный.\nАНТИ-ПАТТЕРНЫ ИИ-ПРОЗЫ (каждый — грубая ошибка):\n- ОБЪЯСНЯЛКА: после сцены рассказчик пересказывает, что она значила («Я поняла, что…», «Это было не просто…»). Если сцена показала — не объясняй.\n- ТРОЙКИ: три фрагмента или три перечисления подряд («Запах кофе. Тишина. Пустая чашка»). Делай два или один.\n- ЦЕПОЧКИ «НЕ»: «Он не посмотрел. Он не сказал. Он не…» — максимум одна на часть.\n- АНТИТЕЗА «не X, а Y» / «Дело не в…, а в…» — максимум одна на всю историю, и у разных героев не одинаковая.\n- «СЛОВНО / КАК БУДТО» — не больше двух сравнений на часть; сравнение — из опыта самого рассказчика.\n- ГЛАДКИЕ ДИАЛОГИ: люди не говорят тезисами. В каждой сцене хотя бы одна несовершенная реплика: перебили, оборвалась, сказал не то слово.\n- ОДИНАКОВЫЕ АБЗАЦЫ: чередуй абзац в одну фразу и длинный абзац; не три одинаковых подряд.\n- ОДИНАКОВЫЕ КОНЦОВКИ частей: каждая часть кончается своим ходом.\n- ШТАМПЫ ИИ: «сердце пропустило удар / сжалось / ёкнуло», «ком в горле», «по спине пробежал холодок», «волна облегчения/страха накрыла», «тяжесть (молчания, слов)», «воздух сгустился / звенел от напряжения», «время остановилось», «мир рухнул», «глаза расширились», «понимающая улыбка», «внутри всё оборвалось», «повисла тишина» — запрещены.\nЧАСТЬ 4: в ней происходит СОБЫТИЕ (поступок, приезд, отказ, разоблачение при людях), а не переговоры. Деньги, графики платежей, счета и договорённости — максимум одна фраза. Суммы правдоподобны для России и для этой семьи.\n\nСЕТКА СЦЕН (обязательный пункт grid в поле plan, до текста): по строке на каждую сцену — «часть | день и время | место | кто присутствует и как туда попал | что каждый уже знает к этой сцене». Правила сетки: не больше двух мест на часть; время идёт только вперёд (без возвратов, кроме коротких воспоминаний); тот, кто только что говорил по телефону, не оказывается в той же комнате без сцены приезда; ушедший не говорит, пока не вернулся; ребёнок всегда указан — где и с кем. Пиши текст строго по сетке: каждая сцена — в своём дне, месте и составе.\n\nПАСПОРТ ГОЛОСА (обязательный пункт voice в поле plan, до текста): чем рассказчик(ца) занимается и из какого мира берёт сравнения; над чем иронизирует; 3 своих словечка или оборота; чего никогда не скажет прямо (и как вместо этого проговаривается); как говорит, когда злится, и как — когда ей больно. Пиши голосом из паспорта: в КАЖДОЙ сцене одно наблюдение рассказчика — точное, колкое, из её мира и опыта («лицо, как у учительницы перед контрольной» — у матери школьницы; «вещи, которые выглядели так, будто у них есть важная работа» — про мужа-лжеца) — вместо жеста-штампа («провёл ладонью по лицу», «сжал челюсть», «поправила, хотя лежало ровно», «отвёл глаза»).\nКОНЦЫ ЧАСТЕЙ 1–3: последняя строка — новый факт, находка или поступок, который меняет ситуацию. Не вопрос, не пересказ сказанного, не вежливое «я уже знала ответ».\n\nДОПОЛНИТЕЛЬНО (сцены): в одной части не больше ОДНОГО телефонного звонка или сообщения; кульминация и развязка — только очная сцена, лицом к лицу, на глазах у героини, а не пересказ по телефону. В части 4 про суммы, доли, счета и расчёты — не больше двух фраз; главное в финале — поступок и слова героев, а не бухгалтерия.\n\nЕЩЁ: тайна главной героини, героя или их семьи НЕ может быть болезнью (рак, онкология, опухоль, диагноз) — придумай другую причину молчания. У ВТОРОСТЕПЕННОГО героя причиной поведения болезнь быть может, но называется она один раз, простой фразой самого героя, без диагнозов, подробностей и слёз (например: «у меня после лечения выпали волосы, муж пока не знает»). Кольцо, коробочка, ключ, письмо: предмет всегда в одном месте и состоянии (кольцо лежит в коробке, пока его не надели при предложении; потом оно на пальце, не раньше). Суммы денег — не больше, чем в исходнике; если в исходнике сумм нет — скромные, бытовые (до нескольких сотен тысяч рублей), без десятков переводов.\n\nПРАВИЛО МОТИВА: у каждого второстепенного героя с заметным поведением (прячет лицо, нервничает, отшатывается, уходит, просит молчать) причина названа читателю прямо, словами самого героя или героини, не позже конца части 2. Намёки без расшифровки («не потому, что…» и обрыв, «я сама решу» без объяснения чего) запрещены. Первая реакция героя на героиню объясняется тем, что он видит и знает В ЭТОТ МОМЕНТ: если героиня пришла под чужой фамилией или неожиданно, герой реагирует на это, а не на то, чего ещё не знает. У второстепенного героя одна роль и одна тайна на всю историю; он не говорит о себе того, что противоречит этой роли (клиент не «пришёл за работой», знакомый не «разрушает семью», если ничего такого в плане нет). Если второстепенный герой скрывает что-то от своей семьи, в части 4 это получает развязку: он решает сам, говорить ли, и героиня это принимает.\n\nУТОЧНЕНИЕ К ПРАВИЛУ МОТИВА: причина называется в ТОЙ ЖЕ реплике или абзаце, где герой впервые так себя ведёт (скрывает, просит молчать, нервничает): не «я просила скрыть от мужа» и пауза, а «я просила скрыть от мужа, потому что <причина одной простой фразой>». ИМЕНА: у каждого героя одно имя на всю историю; героиню не называют именем другого героя; имя героини и второстепенной героини никогда не совпадают и не похожи (Анна/Марина — допустимо, Марина/Марина и Марина/Мариша — нет). Не меняй имена героев между частями.",
+       "type": "string"
+      },
+      {
+       "id": "87c15bf5-0b26-4d67-b51b-de7902a9842b",
+       "name": "user_prompt",
+       "value": "=ORIGINAL STORY: {{ $('Edit Fields4').first().json.text_original }}",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "47a1a6ca-950d-4d49-a22b-5c6425a48ce2",
+   "position": [
+    5760,
+    0
+   ]
+  },
+  {
+   "name": "Story Writer 3 Parts2",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "gpt-6-luna",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "={{ $json.system_prompt }}"
+      },
+      {
+       "content": "={{ $json.user_prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": 32000,
+     "textFormat": {
+      "textOptions": {
+       "type": "json_schema",
+       "name": "story_parts",
+       "schema": "{\"type\": \"object\", \"properties\": {\"plan\": {\"type\": \"string\"}, \"headline\": {\"type\": \"string\", \"minLength\": 30}, \"hero_name\": {\"type\": \"string\"}, \"part1\": {\"type\": \"string\", \"minLength\": 1500}, \"part2\": {\"type\": \"string\", \"minLength\": 1500}, \"part3\": {\"type\": \"string\", \"minLength\": 1500}, \"part4\": {\"type\": \"string\", \"minLength\": 2500}, \"cta_part1\": {\"type\": \"string\"}, \"cta_part2\": {\"type\": \"string\"}, \"part2_label\": {\"type\": \"string\"}, \"part3_label\": {\"type\": \"string\"}, \"part4_label\": {\"type\": \"string\"}, \"final_badge\": {\"type\": \"string\"}, \"final_title\": {\"type\": \"string\"}, \"final_lead\": {\"type\": \"string\"}, \"final_quote\": {\"type\": \"string\"}, \"final_button\": {\"type\": \"string\"}, \"final_note\": {\"type\": \"string\"}}, \"required\": [\"plan\", \"headline\", \"hero_name\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\", \"part2_label\", \"part3_label\", \"part4_label\", \"final_badge\", \"final_title\", \"final_lead\", \"final_quote\", \"final_button\", \"final_note\"], \"additionalProperties\": false}",
+       "strict": true
+      }
+     },
+     "timeout": 600000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "ce409228-1e20-451a-8011-5a71fd02e62c",
+   "position": [
+    6000,
+    0
+   ]
+  },
+  {
+   "name": "Norm writer",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "14540456-dc63-4537-b517-4835fd252239",
+       "name": "output",
+       "value": "={{ ($json.output||[]).map(o => (o && o.type==='message') ? ({...o, content:(o.content||[]).map(c => (c && c.text!==null && typeof c.text==='object') ? ({...c, text:JSON.stringify(c.text)}) : c)}) : o) }}",
+       "type": "array"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "1dacfee0-9aa5-44d5-9778-00c5886adb66",
+   "position": [
+    6240,
+    0
+   ]
+  },
+  {
+   "name": "Two Drafts",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: разбор двух черновиков, отбраковка (обрыв, короткие части, чужие буквы), сборка запросов проверки фактов и выбора начала\n\nconst CYR_L = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst scriptOf = (raw) => { raw = String(raw||'').toLowerCase(); if (CYR_L.includes(raw)) return 'cyr'; if (['georgian','ka','ge'].includes(raw)) return 'geo'; if (['armenian','hy','am'].includes(raw)) return 'arm'; if (['greek','el','gr'].includes(raw)) return 'grk'; return 'lat'; };\nconst RX = { cyr: /[Ѐ-ӿ]/g, geo: /[Ⴀ-ჿ]/g, arm: /[԰-֏]/g, grk: /[Ͱ-Ͽ]/g, lat: /[A-Za-zÀ-ɏ]/g };\nconst mixPct = (raw, t) => { t = String(t||''); const want = scriptOf(raw); let total = 0, good = 0;\n  for (const k of Object.keys(RX)) { const n = (t.match(RX[k]) || []).length; total += n; if (k === want) good = n; }\n  return total ? 100 * (total - good) / total : 0; };\nconst PARTS = ['part1','part2','part3','part4'];\nconst storyText = (d) => ['headline', ...PARTS].map(k => String(d[k] || '')).join(' ');\nconst HOOK_SYS = \"Ты редактор вирусного паблика историй в Facebook. Даны два варианта начала одной истории: заголовок и пост (часть 1). Какой сильнее заставит читателя дочитать пост и открыть продолжение в комментариях? Важнее всего: конкретная шокирующая сцена с первой строки, живой голос, интрига без разгадки, сильный обрыв в конце поста. Логические ошибки начала тоже учитывай. Коротко объясни и выбери.\";\nconst FACT_EDITOR = \"Ты корректор фактов. Тебе дают ИСХОДНИК, ПЛАН (канон: имена, роли, возрасты, суммы, сроки, кто что знает) и историю из 4 частей. В ПЛАНЕ есть СЕТКА СЦЕН (grid): для каждой сцены день и время, место, кто присутствует, что кто знает. Сверяй текст прежде всего с ней. Найди ТОЛЬКО фактические ошибки и сломанные фразы — стиль не трогай:\\n- расхождение с сеткой: не тот день/время, не то место, в сцене говорит или действует тот, кого там нет, человек «приехал» без сцены приезда, время пошло назад;\\n- противоречие плану или прошлым частям (имя, возраст, сумма, срок, кто что сделал);\\n- человек говорит или действует не там, где находится; реплика отдана не тому; разговор по телефону и одновременно присутствие;\\n- рассказчик знает или удивляется тому, чего не мог знать / что уже знал;\\n- ПРЕДМЕТ: предмет в двух состояниях или местах (кольцо на пальце до предложения; «положила рядом с коробкой», а коробки не было; шрам, которого не было);\\n- ЗНАНИЕ: персонаж говорит или реагирует так, будто знает то, чего по сетке сцен ещё не знает (или наоборот удивляется тому, что уже знал/сам сказал);\\n- крючок в конце части 1–3 без ответа в следующей части;\\n- грамматически сломанная фраза, неверный род/падеж, смешение «вы/ты», латинская буква в русском слове;\\n- неправдоподобная сумма или срок для России;\\n- ВРЕМЯ: день/срок названы по-разному в разных местах (послезавтра/в субботу/в воскресенье), время пошло назад;\\n- ИМЯ: имя или фамилия героя/персонажа расходится с планом или между частями; у двух персонажей одно имя;\\n- ТЕЛЕФОН: в части больше одного звонка/сообщения или кульминация и развязка идут по телефону, а не очно;\\n- ДЕНЬГИ: в части 4 больше двух фраз о суммах, долях, счетах, расчётах (ОДНА запись на всю часть, не на каждую фразу);\\n- МОТИВ (образец ошибки: «Я просила скрыть от мужа» / «Я сама решу, когда ему рассказать» — без слов «потому что» и причины; образец исправления: «Я просила скрыть от мужа: он считает, что я зря трачу деньги на себя»): второстепенный герой с заметным поведением (прячет лицо, нервничает, уходит, просит молчать) без названной причины к концу части 2, либо его реплики противоречат его роли или друг другу. REWRITE: вставь одну прямую фразу героя с причиной (простая, без диагнозов и подробностей) или убери противоречащую реплику;\\n- ПОВТОР: одно и то же событие/сцена сыграны дважды в разных частях;\\n- УШЁЛ: персонаж говорит или действует после того, как уехал/ушёл/повесил трубку, без сцены возвращения;\\n- КОНЕЦ: часть 1–3 заканчивается без нового факта или поворота (вопросом, вежливой фразой, итогом сцены).\\nДля каждой — точная цитата (10–40 слов, встречается один раз) и исправление (REWRITE) тем же голосом; если цитату надо убрать — CUT. Исправляй ТОЛЬКО заменой внутри предложения или реплики (REWRITE того же объёма). CUT ставь только если замена невозможна (такая ошибка всё равно считается, но текст не режется); не вставляй поясняющие фразы, пересказ и служебные пометки. Не трогай последнюю строку частей 1–3 и последнюю строку истории. Если ошибок нет — пустой список.\\nВерни JSON: {\\\"cuts\\\":[{\\\"quote\\\":\\\"...\\\",\\\"type\\\":\\\"ФАКТ|ГДЕ|РЕПЛИКА|ЗНАНИЕ|ПРЕДМЕТ|КРЮЧОК|ФРАЗА|СУММА|ПОВТОР|УШЁЛ|КОНЕЦ|ВРЕМЯ|ИМЯ|ТЕЛЕФОН|ДЕНЬГИ|МОТИВ\\\",\\\"action\\\":\\\"CUT|REWRITE\\\",\\\"rewrite\\\":\\\"...\\\"}],\\\"loosest\\\":\\\"\\\",\\\"verdict\\\":\\\"\\\"}\";\nconst CSCH = {\"type\": \"object\", \"properties\": {\"cuts\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"quote\": {\"type\": \"string\"}, \"type\": {\"type\": \"string\"}, \"action\": {\"type\": \"string\", \"enum\": [\"CUT\", \"REWRITE\"]}, \"rewrite\": {\"type\": \"string\"}}, \"required\": [\"quote\", \"type\", \"action\", \"rewrite\"], \"additionalProperties\": false}}, \"loosest\": {\"type\": \"string\"}, \"verdict\": {\"type\": \"string\"}}, \"required\": [\"cuts\", \"loosest\", \"verdict\"], \"additionalProperties\": false};\n\n// parse both drafts (plan aside), drop broken ones (cut off, short parts, foreign letters); build a facts-check request per draft\nconst raw = $('Edit Fields4').first().json.lang; const rp = $('Render Story Prompt').first().json; const out = [];\nfor (const it of $input.all()) { const r = it.json;\n  try { const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text');\n    if (r.status !== 'completed' || !part) continue; const d = JSON.parse(part.text); const plan = String(d.plan || ''); delete d.plan;\n    if (!PARTS.every(p => String(d[p] || '').length > 1200)) continue; const mix = mixPct(raw, storyText(d)); if (mix > 1) continue;\n    const fbody = { model: 'gpt-6-luna', max_output_tokens: 12000, reasoning: { effort: 'low' }, store: false, input: [ { role: 'system', content: FACT_EDITOR }, { role: 'user', content: 'ИСХОДНИК:\\n' + rp.user_prompt + '\\n\\nПЛАН:\\n' + plan + '\\n\\nИСТОРИЯ (JSON):\\n' + JSON.stringify(d) } ], text: { format: { type: 'json_schema', name: 'story_facts', strict: true, schema: CSCH } } };\n    out.push({ json: { valid: true, draft: d, plan, mix: Math.round(mix * 100) / 100, fbody } }); } catch (e) {} }\nif (out.length === 2) {\n  const hook = (d) => '=== headline ===\\n' + d.headline + '\\n\\n=== part1 ===\\n' + d.part1;\n  const hbody = { model: 'gpt-6-luna', max_output_tokens: 3000, store: false, input: [ { role: 'system', content: HOOK_SYS }, { role: 'user', content: '=== НАЧАЛО A ===\\n' + hook(out[0].json.draft) + '\\n\\n=== НАЧАЛО B ===\\n' + hook(out[1].json.draft) } ], text: { format: { type: 'json_schema', name: 'hook', strict: true, schema: { type: 'object', properties: { why: { type: 'string' }, winner: { type: 'string', enum: ['A', 'B'] } }, required: ['why', 'winner'], additionalProperties: false } } } };\n  out.push({ json: { valid: true, kind: 'hook', fbody: hbody } }); }\nreturn out.length ? out : [{ json: { valid: false } }];\n"
+   },
+   "id": "9dca7bd2-e11c-479e-b5d6-39c4a4cff820",
+   "position": [
+    6480,
+    0
+   ]
+  },
+  {
+   "name": "Any draft?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "7e2591c0-f071-40e8-9cde-317ff72c21c8",
+       "leftValue": "={{ $json.valid }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "23d8f493-c0af-42ab-b4d9-a891b67bc32e",
+   "position": [
+    6720,
+    0
+   ]
+  },
+  {
+   "name": "Choose Draft",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: сведение ответов проверки фактов в выбор черновика/правок (подсчёт грубых ошибок, цитаты-правки)\n\nconst CYR_L = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst scriptOf = (raw) => { raw = String(raw||'').toLowerCase(); if (CYR_L.includes(raw)) return 'cyr'; if (['georgian','ka','ge'].includes(raw)) return 'geo'; if (['armenian','hy','am'].includes(raw)) return 'arm'; if (['greek','el','gr'].includes(raw)) return 'grk'; return 'lat'; };\nconst RX = { cyr: /[Ѐ-ӿ]/g, geo: /[Ⴀ-ჿ]/g, arm: /[԰-֏]/g, grk: /[Ͱ-Ͽ]/g, lat: /[A-Za-zÀ-ɏ]/g };\nconst mixPct = (raw, t) => { t = String(t||''); const want = scriptOf(raw); let total = 0, good = 0;\n  for (const k of Object.keys(RX)) { const n = (t.match(RX[k]) || []).length; total += n; if (k === want) good = n; }\n  return total ? 100 * (total - good) / total : 0; };\nconst PARTS = ['part1','part2','part3','part4'];\nconst storyText = (d) => ['headline', ...PARTS].map(k => String(d[k] || '')).join(' ');\n\n// pick the draft with fewer serious factual errors (who-is-where, unpaid hook, wrong speaker weigh more), then apply its fact fixes by quotes\nconst all = $('Two Drafts').all().map(i => i.json); const resAll = $input.all().map(i => i.json); const raw = $('Edit Fields4').first().json.lang;\nconst drafts = all.filter(d => d.kind !== 'hook'); const res = resAll.filter((r, i) => all[i] && all[i].kind !== 'hook');\nlet hookWin = null; const hi = all.findIndex(d => d.kind === 'hook');\nif (hi >= 0) { try { const r = resAll[hi]; const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text'); hookWin = JSON.parse(part.text).winner === 'B' ? 1 : 0; } catch (e) { hookWin = null; } }\nconst W = { 'ГДЕ': 3, 'КРЮЧОК': 3, 'РЕПЛИКА': 2, 'ЗНАНИЕ': 2, 'ФАКТ': 2, 'ПРЕДМЕТ': 1, 'СУММА': 1, 'ФРАЗА': 1, 'ПОВТОР': 3, 'УШЁЛ': 3, 'КОНЕЦ': 2, 'ВРЕМЯ': 3, 'ИМЯ': 3, 'ТЕЛЕФОН': 3, 'ДЕНЬГИ': 2, 'МОТИВ': 3 };\nconst GROSS = ['ГДЕ', 'УШЁЛ', 'ПОВТОР', 'ВРЕМЯ', 'ИМЯ', 'ПРЕДМЕТ', 'ЗНАНИЕ', 'МОТИВ'];\nconst grossN = (cs) => cs.filter(c => GROSS.includes(String(c.type || '').toUpperCase())).length;\nlet best = null; const scores = [];\ndrafts.forEach((d, i) => { let cuts = []; try { const r = res[i]; const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text'); cuts = JSON.parse(part.text).cuts || []; } catch (e) { cuts = []; }\n  const sc = cuts.reduce((a, c) => a + (W[String(c.type || '').toUpperCase()] || 1), 0); scores.push(sc); if (!best || sc < best.sc) best = { d, cuts, sc, i }; });\nif (drafts.length === 2 && hookWin !== null && Math.abs(scores[0] - scores[1]) <= 1) { const i = hookWin; best = { d: drafts[i], cuts: (() => { try { const r = res[i]; const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text'); return JSON.parse(part.text).cuts || []; } catch (e) { return []; } })(), sc: scores[i], i, byHook: true }; }\nconst ed = JSON.parse(JSON.stringify(best.d.draft)); let fixed = 0;\nconst lastLine = (t) => { const ps = String(t).split(/\\n+/).filter(x => x.trim()); return ps.length ? ps[ps.length - 1] : ''; };\nconst prot = PARTS.map(p => lastLine(ed[p]));\nfor (const c of best.cuts) { const q = String(c.quote || '').trim(); if (q.length < 15) continue; if (c.action !== 'REWRITE') continue; const rep = String(c.rewrite || '').trim();\n  if (!rep) continue; if (rep && mixPct(raw, rep) > 1) continue; if (prot.some(l => l && l.includes(q))) continue;\n  const p = PARTS.find(k => String(ed[k]).split(q).length === 2); if (!p) continue;\n  ed[p] = String(ed[p]).replace(q, rep).replace(/ {2,}/g, ' ').replace(/\\n{3,}/g, '\\n\\n').replace(/\\n +/g, '\\n'); fixed++; }\nfor (const p of PARTS) if (String(ed[p]).length < 0.85 * String(best.d.draft[p]).length) ed[p] = best.d.draft[p];\nreturn [{ json: { message: { role: 'assistant', content: JSON.stringify(ed) }, _plan: best.d.plan, _mix: best.d.mix, _model: 'gpt-6-luna', _pick: best.i + (best.byHook ? ' (по началу)' : ''), _hook: hookWin, _fact_scores: scores, _gross: grossN(best.cuts), _facts_fixed: fixed } }];\n"
+   },
+   "id": "48207fc7-6a87-4ff7-a685-22c78db17a8e",
+   "position": [
+    6960,
+    0
+   ]
+  },
+  {
+   "name": "Language OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "49aa9238-d307-4e8e-9e14-4a82c07ec394",
+       "leftValue": "={{ Number($json._mix) }}",
+       "rightValue": 1,
+       "operator": {
+        "type": "number",
+        "operation": "lte"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "71160d64-6217-4dab-8ae8-b43f982d7878",
+   "position": [
+    7200,
+    0
+   ]
+  },
+  {
+   "name": "Need 2nd?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "e7aef242-ea04-4570-9d4e-8b1e1d395613",
+       "leftValue": "={{ Number($json._gross) }}",
+       "rightValue": 3,
+       "operator": {
+        "type": "number",
+        "operation": "gte"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "2ec9514e-13e9-4465-9e91-95f8c6d78847",
+   "position": [
+    7440,
+    0
+   ]
+  },
+  {
+   "name": "Draft B",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: разбор второго черновика и сборка запроса фактов\n\nconst CYR_L = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst scriptOf = (raw) => { raw = String(raw||'').toLowerCase(); if (CYR_L.includes(raw)) return 'cyr'; if (['georgian','ka','ge'].includes(raw)) return 'geo'; if (['armenian','hy','am'].includes(raw)) return 'arm'; if (['greek','el','gr'].includes(raw)) return 'grk'; return 'lat'; };\nconst RX = { cyr: /[Ѐ-ӿ]/g, geo: /[Ⴀ-ჿ]/g, arm: /[԰-֏]/g, grk: /[Ͱ-Ͽ]/g, lat: /[A-Za-zÀ-ɏ]/g };\nconst mixPct = (raw, t) => { t = String(t||''); const want = scriptOf(raw); let total = 0, good = 0;\n  for (const k of Object.keys(RX)) { const n = (t.match(RX[k]) || []).length; total += n; if (k === want) good = n; }\n  return total ? 100 * (total - good) / total : 0; };\nconst PARTS = ['part1','part2','part3','part4'];\nconst storyText = (d) => ['headline', ...PARTS].map(k => String(d[k] || '')).join(' ');\nconst HOOK_SYS = \"Ты редактор вирусного паблика историй в Facebook. Даны два варианта начала одной истории: заголовок и пост (часть 1). Какой сильнее заставит читателя дочитать пост и открыть продолжение в комментариях? Важнее всего: конкретная шокирующая сцена с первой строки, живой голос, интрига без разгадки, сильный обрыв в конце поста. Логические ошибки начала тоже учитывай. Коротко объясни и выбери.\";\nconst FACT_EDITOR = \"Ты корректор фактов. Тебе дают ИСХОДНИК, ПЛАН (канон: имена, роли, возрасты, суммы, сроки, кто что знает) и историю из 4 частей. В ПЛАНЕ есть СЕТКА СЦЕН (grid): для каждой сцены день и время, место, кто присутствует, что кто знает. Сверяй текст прежде всего с ней. Найди ТОЛЬКО фактические ошибки и сломанные фразы — стиль не трогай:\\n- расхождение с сеткой: не тот день/время, не то место, в сцене говорит или действует тот, кого там нет, человек «приехал» без сцены приезда, время пошло назад;\\n- противоречие плану или прошлым частям (имя, возраст, сумма, срок, кто что сделал);\\n- человек говорит или действует не там, где находится; реплика отдана не тому; разговор по телефону и одновременно присутствие;\\n- рассказчик знает или удивляется тому, чего не мог знать / что уже знал;\\n- ПРЕДМЕТ: предмет в двух состояниях или местах (кольцо на пальце до предложения; «положила рядом с коробкой», а коробки не было; шрам, которого не было);\\n- ЗНАНИЕ: персонаж говорит или реагирует так, будто знает то, чего по сетке сцен ещё не знает (или наоборот удивляется тому, что уже знал/сам сказал);\\n- крючок в конце части 1–3 без ответа в следующей части;\\n- грамматически сломанная фраза, неверный род/падеж, смешение «вы/ты», латинская буква в русском слове;\\n- неправдоподобная сумма или срок для России;\\n- ВРЕМЯ: день/срок названы по-разному в разных местах (послезавтра/в субботу/в воскресенье), время пошло назад;\\n- ИМЯ: имя или фамилия героя/персонажа расходится с планом или между частями; у двух персонажей одно имя;\\n- ТЕЛЕФОН: в части больше одного звонка/сообщения или кульминация и развязка идут по телефону, а не очно;\\n- ДЕНЬГИ: в части 4 больше двух фраз о суммах, долях, счетах, расчётах (ОДНА запись на всю часть, не на каждую фразу);\\n- МОТИВ (образец ошибки: «Я просила скрыть от мужа» / «Я сама решу, когда ему рассказать» — без слов «потому что» и причины; образец исправления: «Я просила скрыть от мужа: он считает, что я зря трачу деньги на себя»): второстепенный герой с заметным поведением (прячет лицо, нервничает, уходит, просит молчать) без названной причины к концу части 2, либо его реплики противоречат его роли или друг другу. REWRITE: вставь одну прямую фразу героя с причиной (простая, без диагнозов и подробностей) или убери противоречащую реплику;\\n- ПОВТОР: одно и то же событие/сцена сыграны дважды в разных частях;\\n- УШЁЛ: персонаж говорит или действует после того, как уехал/ушёл/повесил трубку, без сцены возвращения;\\n- КОНЕЦ: часть 1–3 заканчивается без нового факта или поворота (вопросом, вежливой фразой, итогом сцены).\\nДля каждой — точная цитата (10–40 слов, встречается один раз) и исправление (REWRITE) тем же голосом; если цитату надо убрать — CUT. Исправляй ТОЛЬКО заменой внутри предложения или реплики (REWRITE того же объёма). CUT ставь только если замена невозможна (такая ошибка всё равно считается, но текст не режется); не вставляй поясняющие фразы, пересказ и служебные пометки. Не трогай последнюю строку частей 1–3 и последнюю строку истории. Если ошибок нет — пустой список.\\nВерни JSON: {\\\"cuts\\\":[{\\\"quote\\\":\\\"...\\\",\\\"type\\\":\\\"ФАКТ|ГДЕ|РЕПЛИКА|ЗНАНИЕ|ПРЕДМЕТ|КРЮЧОК|ФРАЗА|СУММА|ПОВТОР|УШЁЛ|КОНЕЦ|ВРЕМЯ|ИМЯ|ТЕЛЕФОН|ДЕНЬГИ|МОТИВ\\\",\\\"action\\\":\\\"CUT|REWRITE\\\",\\\"rewrite\\\":\\\"...\\\"}],\\\"loosest\\\":\\\"\\\",\\\"verdict\\\":\\\"\\\"}\";\nconst CSCH = {\"type\": \"object\", \"properties\": {\"cuts\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"quote\": {\"type\": \"string\"}, \"type\": {\"type\": \"string\"}, \"action\": {\"type\": \"string\", \"enum\": [\"CUT\", \"REWRITE\"]}, \"rewrite\": {\"type\": \"string\"}}, \"required\": [\"quote\", \"type\", \"action\", \"rewrite\"], \"additionalProperties\": false}}, \"loosest\": {\"type\": \"string\"}, \"verdict\": {\"type\": \"string\"}}, \"required\": [\"cuts\", \"loosest\", \"verdict\"], \"additionalProperties\": false};\n\n// parse both drafts (plan aside), drop broken ones (cut off, short parts, foreign letters); build a facts-check request per draft\nconst raw = $('Edit Fields4').first().json.lang; const rp = $('Render Story Prompt').first().json; const out = [];\nfor (const it of $input.all()) { const r = it.json;\n  try { const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text');\n    if (r.status !== 'completed' || !part) continue; const d = JSON.parse(part.text); const plan = String(d.plan || ''); delete d.plan;\n    if (!PARTS.every(p => String(d[p] || '').length > 1200)) continue; const mix = mixPct(raw, storyText(d)); if (mix > 1) continue;\n    const fbody = { model: 'gpt-6-luna', max_output_tokens: 12000, reasoning: { effort: 'low' }, store: false, input: [ { role: 'system', content: FACT_EDITOR }, { role: 'user', content: 'ИСХОДНИК:\\n' + rp.user_prompt + '\\n\\nПЛАН:\\n' + plan + '\\n\\nИСТОРИЯ (JSON):\\n' + JSON.stringify(d) } ], text: { format: { type: 'json_schema', name: 'story_facts', strict: true, schema: CSCH } } };\n    out.push({ json: { valid: true, draft: d, plan, mix: Math.round(mix * 100) / 100, fbody } }); } catch (e) {} }\nif (out.length === 2) {\n  const hook = (d) => '=== headline ===\\n' + d.headline + '\\n\\n=== part1 ===\\n' + d.part1;\n  const hbody = { model: 'gpt-6-luna', max_output_tokens: 3000, store: false, input: [ { role: 'system', content: HOOK_SYS }, { role: 'user', content: '=== НАЧАЛО A ===\\n' + hook(out[0].json.draft) + '\\n\\n=== НАЧАЛО B ===\\n' + hook(out[1].json.draft) } ], text: { format: { type: 'json_schema', name: 'hook', strict: true, schema: { type: 'object', properties: { why: { type: 'string' }, winner: { type: 'string', enum: ['A', 'B'] } }, required: ['why', 'winner'], additionalProperties: false } } } };\n  out.push({ json: { valid: true, kind: 'hook', fbody: hbody } }); }\nreturn out.length ? out : [{ json: { valid: false } }];\n"
+   },
+   "id": "c179ab50-d4bd-41da-8c14-0813f8f2eede",
+   "position": [
+    7680,
+    0
+   ]
+  },
+  {
+   "name": "Valid B?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "7e2591c0-f071-40e8-9cde-317ff72c21c8",
+       "leftValue": "={{ $json.valid }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "46a41c98-4b2e-4693-9039-8d4589bb48dd",
+   "position": [
+    7920,
+    0
+   ]
+  },
+  {
+   "name": "Choose Final",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: выбор лучшего из двух черновиков по взвешенным ошибкам и подмена цитат\n\nconst CYR_L = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst scriptOf = (raw) => { raw = String(raw||'').toLowerCase(); if (CYR_L.includes(raw)) return 'cyr'; if (['georgian','ka','ge'].includes(raw)) return 'geo'; if (['armenian','hy','am'].includes(raw)) return 'arm'; if (['greek','el','gr'].includes(raw)) return 'grk'; return 'lat'; };\nconst RX = { cyr: /[Ѐ-ӿ]/g, geo: /[Ⴀ-ჿ]/g, arm: /[԰-֏]/g, grk: /[Ͱ-Ͽ]/g, lat: /[A-Za-zÀ-ɏ]/g };\nconst mixPct = (raw, t) => { t = String(t||''); const want = scriptOf(raw); let total = 0, good = 0;\n  for (const k of Object.keys(RX)) { const n = (t.match(RX[k]) || []).length; total += n; if (k === want) good = n; }\n  return total ? 100 * (total - good) / total : 0; };\nconst PARTS = ['part1','part2','part3','part4'];\nconst storyText = (d) => ['headline', ...PARTS].map(k => String(d[k] || '')).join(' ');\n\nconst W = { 'ГДЕ': 3, 'КРЮЧОК': 3, 'РЕПЛИКА': 2, 'ЗНАНИЕ': 2, 'ФАКТ': 2, 'ПРЕДМЕТ': 1, 'СУММА': 1, 'ФРАЗА': 1, 'ПОВТОР': 3, 'УШЁЛ': 3, 'КОНЕЦ': 2, 'ВРЕМЯ': 3, 'ИМЯ': 3, 'ТЕЛЕФОН': 3, 'ДЕНЬГИ': 2, 'МОТИВ': 3 };\nconst GROSS = ['ГДЕ', 'УШЁЛ', 'ПОВТОР', 'ВРЕМЯ', 'ИМЯ', 'ПРЕДМЕТ', 'ЗНАНИЕ', 'МОТИВ'];\nconst grossN = (cs) => cs.filter(c => GROSS.includes(String(c.type || '').toUpperCase())).length;\nconst A = $('Choose Draft').first().json; const B = $('Draft B').first().json; const raw = $('Edit Fields4').first().json.lang;\nconst scoreA = Number(A._gross || 0); let cuts = null;\ntry { const r = $input.first().json; const msg = (r.output || []).find(o => o && o.type === 'message'); const part = msg && (msg.content || []).find(c => c && c.type === 'output_text'); cuts = JSON.parse(part.text).cuts || []; } catch (e) { cuts = null; }\nif (cuts === null) return [{ json: { ...A, _pick: 'A (B без проверки)', _fact_scores: [scoreA, null] } }];\nconst scoreB = grossN(cuts);\nif (!(scoreB <= scoreA - 2)) return [{ json: { ...A, _pick: 'A', _fact_scores: [scoreA, scoreB] } }];\nconst ed = JSON.parse(JSON.stringify(B.draft)); let fixed = 0;\nconst lastLine = (t) => { const ps = String(t).split(/\\n+/).filter(x => x.trim()); return ps.length ? ps[ps.length - 1] : ''; };\nconst prot = PARTS.map(p => lastLine(ed[p]));\nfor (const c of cuts) { const q = String(c.quote || '').trim(); if (q.length < 15 || c.action !== 'REWRITE') continue; const rep = String(c.rewrite || '').trim();\n  if (!rep || mixPct(raw, rep) > 1) continue; if (prot.some(l => l && l.includes(q))) continue;\n  const p = PARTS.find(k => String(ed[k]).split(q).length === 2); if (!p) continue;\n  ed[p] = String(ed[p]).replace(q, rep).replace(/ {2,}/g, ' ').replace(/\\n{3,}/g, '\\n\\n').replace(/\\n +/g, '\\n'); fixed++; }\nfor (const p of PARTS) if (String(ed[p]).length < 0.85 * String(B.draft[p]).length) ed[p] = B.draft[p];\nreturn [{ json: { message: { role: 'assistant', content: JSON.stringify(ed) }, _plan: B.plan, _mix: B.mix, _model: 'gpt-6-luna', _pick: 'B', _fact_scores: [scoreA, scoreB], _facts_fixed: fixed } }];\n"
+   },
+   "id": "25fe966c-ed83-4281-b9d6-3eac1ce99943",
+   "position": [
+    8160,
+    0
+   ]
+  },
+  {
+   "name": "Facts Pre",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.fbody.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "={{ $json.fbody.input[0].content }}"
+      },
+      {
+       "content": "={{ $json.fbody.input[1].content }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.fbody.max_output_tokens }}",
+     "textFormat": {
+      "textOptions": {
+       "type": "json_schema",
+       "name": "facts",
+       "schema": "={{ JSON.stringify($json.fbody.text.format.schema) }}",
+       "strict": true
+      }
+     },
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.fbody.reasoning?.effort || 'medium' }}"
+      }
+     },
+     "timeout": 300000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "3562fe00-be6b-4d52-8092-cc8ad368d423",
+   "position": [
+    8400,
+    0
+   ]
+  },
+  {
+   "name": "Norm facts",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "1c684dd0-8e93-4bdb-8efa-b1ad6211b4d5",
+       "name": "output",
+       "value": "={{ ($json.output||[]).map(o => (o && o.type==='message') ? ({...o, content:(o.content||[]).map(c => (c && c.text!==null && typeof c.text==='object') ? ({...c, text:JSON.stringify(c.text)}) : c)}) : o) }}",
+       "type": "array"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "da9f1f97-8c95-4e10-8435-fb9259eda28a",
+   "position": [
+    8640,
+    0
+   ]
+  },
+  {
+   "name": "Writer B2",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "gpt-6-luna",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "={{ $('Render Story Prompt').first().json.system_prompt }}"
+      },
+      {
+       "content": "={{ $('Render Story Prompt').first().json.user_prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": 32000,
+     "textFormat": {
+      "textOptions": {
+       "type": "json_schema",
+       "name": "story_parts",
+       "schema": "{\"type\": \"object\", \"properties\": {\"plan\": {\"type\": \"string\"}, \"headline\": {\"type\": \"string\", \"minLength\": 30}, \"hero_name\": {\"type\": \"string\"}, \"part1\": {\"type\": \"string\", \"minLength\": 1500}, \"part2\": {\"type\": \"string\", \"minLength\": 1500}, \"part3\": {\"type\": \"string\", \"minLength\": 1500}, \"part4\": {\"type\": \"string\", \"minLength\": 2500}, \"cta_part1\": {\"type\": \"string\"}, \"cta_part2\": {\"type\": \"string\"}, \"part2_label\": {\"type\": \"string\"}, \"part3_label\": {\"type\": \"string\"}, \"part4_label\": {\"type\": \"string\"}, \"final_badge\": {\"type\": \"string\"}, \"final_title\": {\"type\": \"string\"}, \"final_lead\": {\"type\": \"string\"}, \"final_quote\": {\"type\": \"string\"}, \"final_button\": {\"type\": \"string\"}, \"final_note\": {\"type\": \"string\"}}, \"required\": [\"plan\", \"headline\", \"hero_name\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\", \"part2_label\", \"part3_label\", \"part4_label\", \"final_badge\", \"final_title\", \"final_lead\", \"final_quote\", \"final_button\", \"final_note\"], \"additionalProperties\": false}",
+       "strict": true
+      }
+     },
+     "timeout": 600000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "58bfc6b5-f760-49f6-8e46-19ebe7c433b2",
+   "position": [
+    8880,
+    0
+   ]
+  },
+  {
+   "name": "Norm writer B",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "8429baeb-ff08-4886-a2e8-0eece4507765",
+       "name": "output",
+       "value": "={{ ($json.output||[]).map(o => (o && o.type==='message') ? ({...o, content:(o.content||[]).map(c => (c && c.text!==null && typeof c.text==='object') ? ({...c, text:JSON.stringify(c.text)}) : c)}) : o) }}",
+       "type": "array"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "f75242a1-af3b-4a30-ae18-a129ee853093",
+   "position": [
+    9120,
+    0
+   ]
+  },
+  {
+   "name": "Facts B",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.fbody.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "={{ $json.fbody.input[0].content }}"
+      },
+      {
+       "content": "={{ $json.fbody.input[1].content }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.fbody.max_output_tokens }}",
+     "textFormat": {
+      "textOptions": {
+       "type": "json_schema",
+       "name": "facts",
+       "schema": "={{ JSON.stringify($json.fbody.text.format.schema) }}",
+       "strict": true
+      }
+     },
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.fbody.reasoning?.effort || 'medium' }}"
+      }
+     },
+     "timeout": 300000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "9e6eb90d-2659-4d56-9df5-66e46804fbae",
+   "position": [
+    9360,
+    0
+   ]
+  },
+  {
+   "name": "Norm facts B",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "e9cdc28c-1bbe-439f-b44b-8ba765565c65",
+       "name": "output",
+       "value": "={{ ($json.output||[]).map(o => (o && o.type==='message') ? ({...o, content:(o.content||[]).map(c => (c && c.text!==null && typeof c.text==='object') ? ({...c, text:JSON.stringify(c.text)}) : c)}) : o) }}",
+       "type": "array"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "92945aea-d7da-4c59-99b4-25ce76eb9c94",
+   "position": [
+    9600,
+    0
+   ]
+  },
+  {
+   "name": "Story Writer Fallback 5.6",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "gpt-5.6-luna",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "={{ $('Render Story Prompt').first().json.system_prompt }}"
+      },
+      {
+       "content": "={{ $('Render Story Prompt').first().json.user_prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": 16000,
+     "textFormat": {
+      "textOptions": {
+       "type": "json_schema",
+       "name": "story_parts",
+       "schema": "{\"type\": \"object\", \"properties\": {\"plan\": {\"type\": \"string\"}, \"headline\": {\"type\": \"string\", \"minLength\": 30}, \"hero_name\": {\"type\": \"string\"}, \"part1\": {\"type\": \"string\", \"minLength\": 1500}, \"part2\": {\"type\": \"string\", \"minLength\": 1500}, \"part3\": {\"type\": \"string\", \"minLength\": 1500}, \"part4\": {\"type\": \"string\", \"minLength\": 2500}, \"cta_part1\": {\"type\": \"string\"}, \"cta_part2\": {\"type\": \"string\"}, \"part2_label\": {\"type\": \"string\"}, \"part3_label\": {\"type\": \"string\"}, \"part4_label\": {\"type\": \"string\"}, \"final_badge\": {\"type\": \"string\"}, \"final_title\": {\"type\": \"string\"}, \"final_lead\": {\"type\": \"string\"}, \"final_quote\": {\"type\": \"string\"}, \"final_button\": {\"type\": \"string\"}, \"final_note\": {\"type\": \"string\"}}, \"required\": [\"plan\", \"headline\", \"hero_name\", \"part1\", \"part2\", \"part3\", \"part4\", \"cta_part1\", \"cta_part2\", \"part2_label\", \"part3_label\", \"part4_label\", \"final_badge\", \"final_title\", \"final_lead\", \"final_quote\", \"final_button\", \"final_note\"], \"additionalProperties\": false}",
+       "strict": true
+      }
+     },
+     "timeout": 600000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "875c3228-4c24-4ddf-b3af-2e57f0f033ea",
+   "position": [
+    9840,
+    0
+   ]
+  },
+  {
+   "name": "Norm fallback",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "9cbf1767-45ad-4e63-addd-8c3d6e89ab1b",
+       "name": "output",
+       "value": "={{ ($json.output||[]).map(o => (o && o.type==='message') ? ({...o, content:(o.content||[]).map(c => (c && c.text!==null && typeof c.text==='object') ? ({...c, text:JSON.stringify(c.text)}) : c)}) : o) }}",
+       "type": "array"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "c4e42758-914b-4a4e-bc2d-5ef3d2b8a03f",
+   "position": [
+    10080,
+    0
+   ]
+  },
+  {
+   "name": "Shape Fallback",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: приведение ответа запасного писателя к message.content (оставлен как в v20f)\n// Turns the Responses API reply into the shape the rest of the workflow already reads\n// ({ message: { content }, finish_reason }). With strict structured outputs the text is\n// guaranteed to be one JSON object that matches the schema, so nothing is repaired here.\nconst r = $json;\nconst status = String(r.status || '');\nconst incomplete = r.incomplete_details && r.incomplete_details.reason ? String(r.incomplete_details.reason) : '';\nconst msg = (Array.isArray(r.output) ? r.output : []).find((o) => o && o.type === 'message');\nconst part = msg && Array.isArray(msg.content) ? msg.content.find((c) => c && (c.type === 'output_text' || c.type === 'refusal')) : null;\nif (!part) throw new Error('STORY_WRITER_EMPTY: no message in response, status=' + status + (incomplete ? ' incomplete=' + incomplete : ''));\nif (part.type === 'refusal') throw new Error('STORY_WRITER_REFUSAL: ' + String(part.refusal || '').slice(0, 160));\nif (status !== 'completed') throw new Error('STORY_WRITER_INCOMPLETE: status=' + status + (incomplete ? ' reason=' + incomplete : ''));\nconst text = typeof part.text === 'string' ? part.text : JSON.stringify(part.text);\nreturn { json: {\n  message: { role: 'assistant', content: text },\n  finish_reason: 'stop',\n  usage: r.usage || null,\n  response_id: r.id || null,\n} };",
+    "mode": "runOnceForEachItem"
+   },
+   "id": "4f70f8e9-ff35-4718-8313-4bf747141414",
+   "position": [
+    10320,
+    0
+   ]
+  },
+  {
+   "name": "Plan Split Fallback",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: отделение плана и расчёт доли чужих письменностей по алфавитам\n\nconst CYR_L = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst scriptOf = (raw) => { raw = String(raw||'').toLowerCase(); if (CYR_L.includes(raw)) return 'cyr'; if (['georgian','ka','ge'].includes(raw)) return 'geo'; if (['armenian','hy','am'].includes(raw)) return 'arm'; if (['greek','el','gr'].includes(raw)) return 'grk'; return 'lat'; };\nconst RX = { cyr: /[Ѐ-ӿ]/g, geo: /[Ⴀ-ჿ]/g, arm: /[԰-֏]/g, grk: /[Ͱ-Ͽ]/g, lat: /[A-Za-zÀ-ɏ]/g };\nconst mixPct = (raw, t) => { t = String(t||''); const want = scriptOf(raw); let total = 0, good = 0;\n  for (const k of Object.keys(RX)) { const n = (t.match(RX[k]) || []).length; total += n; if (k === want) good = n; }\n  return total ? 100 * (total - good) / total : 0; };\nconst PARTS = ['part1','part2','part3','part4'];\nconst storyText = (d) => ['headline', ...PARTS].map(k => String(d[k] || '')).join(' ');\n\n// splits the writer's JSON: the hidden plan goes aside, the story JSON goes on unchanged; measures foreign letters\nconst s = $input.first().json;\nconst raw = $('Edit Fields4').first().json.lang;\nlet d; try { d = JSON.parse(s.message.content); } catch (e) { throw new Error('STORY_JSON_PARSE: ' + e.message); }\nconst plan = String(d.plan || ''); delete d.plan;\nreturn [{ json: { ...s, message: { ...s.message, content: JSON.stringify(d) }, _plan: plan, _mix: Math.round(mixPct(raw, storyText(d)) * 100) / 100, _model: 'gpt-5.6-luna' } }];\n"
+   },
+   "id": "29f3d789-13bb-4d35-8b32-4dc6c518cb90",
+   "position": [
+    10560,
+    0
+   ]
+  },
+  {
+   "name": "Seam Lint",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: линтер швов текста: регулярные чистки кавычек/тире/пустых реплик по всему тексту\n\nlet j = $input.first().json; if (!j.message) j = $('Choose Draft').first().json;\nlet story; try { story = JSON.parse(j.message.content); } catch (e) { return [{ json: j }]; }\nlet seams = 0;\nconst fix = (t) => { const before = t;\n  t = t.replace(/(^|\\n)[ \\t]*[—–-][ \\t]*[—–-][ \\t]*/g, '$1— ');\n  t = t.split('\\n').filter(l => !/^\\s*[—–-]?\\s*[.,!?…]*\\s*$/.test(l) || l.trim() === '').join('\\n');\n  t = (() => { let u = t.replace(/»»/g, '»').replace(/\\.»,/g, '.»'); const o = (u.match(/«/g) || []).length, c = (u.match(/»/g) || []).length; if (c > o) u = u.replace(/([.!?…])»(\\s*)$/, '$1$2'); return u; })().replace(/([?!])\\.(?!\\.)/g, '$1').replace(/[ \\t]+([,.!?…])/g, '$1').replace(/([,.!?…])\\1{1,}(?!\\.)/g, '$1').replace(/ {2,}/g, ' ').replace(/\\n{3,}/g, '\\n\\n').trim();\n  if (t !== before) seams++; return t; };\nconst clean = (t) => String(t).replace(/(^|[\\s«(—-])cta(?=[\\s.,:;!?»)—-]|$)/gi, '$1').replace(/—\\.(?=\\S)/g, '— ').replace(/ {2,}/g, ' ').replace(/ +\\n/g, '\\n');\nfor (const p of ['part1','part2','part3','part4']) story[p] = fix(clean(story[p] || ''));\n// observe-only flags: phone-talk phrase without any phone/message mention in the same part; illness as secret\nconst flags = []; for (const p of ['part1','part2','part3','part4']) { const t = String(story[p]); if (/(закончила|закончил|завершила) разговор|положила трубку|повесила трубку|ответ пришёл/i.test(t) && !/звон|телефон|трубк|сообщени|написал|позвони|смс/i.test(t)) flags.push(p + ':разговор без звонка'); if (/онколог|опухол|рак[аеу]? |диагноз/i.test(t)) flags.push(p + ':болезнь'); if (/(\\d{3}\\s?\\d{3}\\s?\\d{3})|миллион/i.test(t)) flags.push(p + ':крупная сумма'); if (/кольц/i.test(t) && /коробоч/i.test(t) && /(на\\s+(его|её|ее)?\\s*(руке|пальце))/i.test(t)) flags.push(p + ':кольцо?'); }\nreturn [{ json: { message: { role: 'assistant', content: JSON.stringify(story) }, seams_fixed: seams, finish_reason: 'stop', writer_model: j._model || 'gpt-6-luna', pick: j._pick, fact_scores: j._fact_scores, facts_fixed: j._facts_fixed, lint_flags: flags, editor: 'v20' } }];\n"
+   },
+   "id": "5c5a5d0d-e45f-4199-87d7-6516afd3b264",
+   "position": [
+    10800,
+    0
+   ]
+  },
+  {
+   "name": "Parse story",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "2c0ae337-dfbc-44b7-8ed3-fa283dfdf68d",
+       "name": "s",
+       "value": "={{ JSON.parse($json.message.content) }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "onError": "continueErrorOutput",
+   "id": "fb4134a5-a5f1-4458-9015-811b60d88a58",
+   "position": [
+    11040,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Start": {
+   "main": [
+    [
+     {
+      "node": "Edit Fields4",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Edit Fields4": {
+   "main": [
+    [
+     {
+      "node": "Input OK?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Input OK?": {
+   "main": [
+    [
+     {
+      "node": "Render Story Prompt",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Msg input",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Msg input": {
+   "main": [
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Story": {
+   "main": [
+    [
+     {
+      "node": "Length OK?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Length OK?": {
+   "main": [
+    [
+     {
+      "node": "Check Story",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Msg length",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Msg length": {
+   "main": [
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check Story": {
+   "main": [
+    [
+     {
+      "node": "Check result",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check result": {
+   "main": [
+    [
+     {
+      "node": "Out",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Msg check",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Build Fix",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Msg check": {
+   "main": [
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build Fix": {
+   "main": [
+    [
+     {
+      "node": "Story Fixer",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Story Fixer": {
+   "main": [
+    [
+     {
+      "node": "Parse fix",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse fix": {
+   "main": [
+    [
+     {
+      "node": "Apply fix",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Apply fix": {
+   "main": [
+    [
+     {
+      "node": "Check Story",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Render Story Prompt": {
+   "main": [
+    [
+     {
+      "node": "Story Writer 3 Parts2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Story Writer 3 Parts2": {
+   "main": [
+    [
+     {
+      "node": "Norm writer",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Norm writer",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Norm writer": {
+   "main": [
+    [
+     {
+      "node": "Two Drafts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Two Drafts": {
+   "main": [
+    [
+     {
+      "node": "Any draft?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Any draft?": {
+   "main": [
+    [
+     {
+      "node": "Facts Pre",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Story Writer Fallback 5.6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Facts Pre": {
+   "main": [
+    [
+     {
+      "node": "Norm facts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Norm facts": {
+   "main": [
+    [
+     {
+      "node": "Choose Draft",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Choose Draft": {
+   "main": [
+    [
+     {
+      "node": "Language OK?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Language OK?": {
+   "main": [
+    [
+     {
+      "node": "Need 2nd?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Story Writer Fallback 5.6",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Need 2nd?": {
+   "main": [
+    [
+     {
+      "node": "Writer B2",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Seam Lint",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Writer B2": {
+   "main": [
+    [
+     {
+      "node": "Norm writer B",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Norm writer B": {
+   "main": [
+    [
+     {
+      "node": "Draft B",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Draft B": {
+   "main": [
+    [
+     {
+      "node": "Valid B?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Valid B?": {
+   "main": [
+    [
+     {
+      "node": "Facts B",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Seam Lint",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Facts B": {
+   "main": [
+    [
+     {
+      "node": "Norm facts B",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Norm facts B": {
+   "main": [
+    [
+     {
+      "node": "Choose Final",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Choose Final": {
+   "main": [
+    [
+     {
+      "node": "Seam Lint",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Story Writer Fallback 5.6": {
+   "main": [
+    [
+     {
+      "node": "Norm fallback",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Norm fallback": {
+   "main": [
+    [
+     {
+      "node": "Shape Fallback",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Shape Fallback": {
+   "main": [
+    [
+     {
+      "node": "Plan Split Fallback",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Plan Split Fallback": {
+   "main": [
+    [
+     {
+      "node": "Seam Lint",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Seam Lint": {
+   "main": [
+    [
+     {
+      "node": "Parse story",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse story": {
+   "main": [
+    [
+     {
+      "node": "Story",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "executionTimeout": 1200,
+  "callerPolicy": "workflowsFromSameOwner"
+ }
+}

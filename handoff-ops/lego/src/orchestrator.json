@@ -1,0 +1,1064 @@
+{
+ "id": "gbg0frW7DPmlmYoq",
+ "name": "LEGO · orchestrator (test)",
+ "description": null,
+ "active": true,
+ "activeVersionId": "8f3eeb3a-7268-4c55-bae5-9d15519e425a",
+ "createdAt": "2026-12-01T10:24:24.805Z",
+ "updatedAt": "2026-12-01T10:43:03.949Z",
+ "isArchived": false,
+ "versionId": "8f3eeb3a-7268-4c55-bae5-9d15519e425a",
+ "versionCounter": 2,
+ "sourceWorkflowId": null,
+ "triggerCount": 1,
+ "nodes": [
+  {
+   "id": "f55f7605-2c94-4c73-aa63-5fe7a1b779bd",
+   "name": "Webhook",
+   "webhookId": "7cd0c101-1132-429d-a14b-e8e357c00c83",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "lego-orch-test",
+    "responseMode": "lastNode",
+    "responseData": "firstEntryJson",
+    "options": {}
+   }
+  },
+  {
+   "id": "f3115402-4043-4503-9cdf-aa7858debaac",
+   "name": "Cfg SQL",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// читает тип из тела запроса и строит SQL к lego_pipelines (только чтение)\nconst b = $json.body || {};\nconst name = String(b.type || '').trim();\nif (!name) throw new Error('нужно поле type (имя строки lego_pipelines)');\nif (!b.row || typeof b.row !== 'object') throw new Error('нужно поле row (строка Baserow)');\nconst q = \"'\" + name.replace(/'/g, \"''\") + \"'\";\nreturn [{ json: { sql: 'select name, text_module_wf_id, cta_mode, image_module, image_ratio, format, publish, note from lego_pipelines where name = ' + q + ' limit 1', type: name } }];"
+   }
+  },
+  {
+   "id": "5623b903-5f65-4763-8bf0-ce525bf395b3",
+   "name": "Read lego_pipelines",
+   "type": "n8n-nodes-base.postgres",
+   "typeVersion": 2.5,
+   "alwaysOutputData": true,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "operation": "executeQuery",
+    "query": "={{ $json.sql }}",
+    "options": {}
+   },
+   "credentials": {
+    "postgres": {
+     "id": "r1ms6ufD2FlUoEjy",
+     "name": "Dispatcher DB (postgres)"
+    }
+   }
+  },
+  {
+   "id": "0c0c115e-0496-4d2b-8eea-3ee0842cc519",
+   "name": "Prep",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// конфиг типа + строка → вход модуля TEXT\nconst cfg = $input.first().json;\nif (!cfg || !cfg.text_module_wf_id) throw new Error('тип не найден в lego_pipelines или пуст text_module_wf_id: ' + $('Cfg SQL').first().json.type);\nreturn [{ json: { row: $('Webhook').first().json.body.row, cfg } }];"
+   }
+  },
+  {
+   "id": "3082953f-9361-4ee1-8a48-0b083b3f0ed5",
+   "name": "TEXT module",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "position": [
+    880,
+    0
+   ],
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "={{ $json.cfg.text_module_wf_id }}",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   }
+  },
+  {
+   "id": "7942fbf8-7513-40ed-8e1d-8f7f4ff704d4",
+   "name": "IMAGE (stub)",
+   "notesInFlow": true,
+   "notes": "IMAGE: следующий этап (image_module, image_ratio). Сейчас — заглушка.",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    2420,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "f61bd7cb-1183-465d-b771-7b085469d415",
+   "name": "LAYOUT (stub)",
+   "notesInFlow": true,
+   "notes": "LAYOUT: следующий этап (format) + layout_test. Сейчас — заглушка.",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    2640,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "b749bddc-6c04-403c-aed8-8775158c9254",
+   "name": "PUBLISH (stub)",
+   "notesInFlow": true,
+   "notes": "PUBLISH: следующий этап (publish). Сейчас — заглушка, НИЧЕГО не публикует.",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    2860,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "ae3bfd12-b8f5-43ea-bbba-abbd41334a66",
+   "name": "Result",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3080,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// ответ теста: конфиг типа + TEXT + CTA; story_final = story с призывом из CTA-модуля\nconst t = $('TEXT module').first().json || {};\nconst cta = $('CTA Collect').first().json || {};\nconst p = $('Prep').first().json;\nlet story_final = t.story ? Object.assign({}, t.story) : null;\nif (story_final && cta.ok === true) { story_final.cta_part1 = cta.cta_part1; story_final.cta_part2 = cta.cta_part2; if (cta.part3_label) story_final.part3_label = cta.part3_label; }\nconst ctaOk = cta.ok === true || cta.ok === null;\nreturn [{ json: { type: p.cfg.name, cfg: p.cfg, text: t, cta, story_final, ok: t.ok === true && ctaOk } }];"
+   }
+  },
+  {
+   "id": "a16367c9-5f11-4661-92f4-04fa0cb1022f",
+   "name": "Sticky",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    0,
+    -320
+   ],
+   "parameters": {
+    "width": 700,
+    "height": 260,
+    "content": "## LEGO · orchestrator (test)\nТолько для тестов. POST /webhook/lego-orch-test {type, row}\n→ lego_pipelines(name=type) → TEXT (text_module_wf_id) → CTA по cta_mode (da → LEGO · cta.da, discussion → LEGO · cta.discussion, иначе пропуск) → JSON.\nIMAGE / LAYOUT / PUBLISH — заглушки, следующий этап.\nНичего не пишет в WP/FB/Baserow."
+   }
+  },
+  {
+   "name": "CTA Prep",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1100,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// вход CTA-модуля: story из TEXT, lang из строки, режим из lego_pipelines.cta_mode\nconst t = $('TEXT module').first().json || {};\nconst p = $('Prep').first().json;\nlet lang = p.row && p.row.lang;\nif (Array.isArray(lang)) lang = lang[0];\nif (lang && typeof lang === 'object') lang = lang.value;\nlang = String(lang || '').trim();\nconst mode = String(p.cfg.cta_mode || '').trim().toLowerCase();\nconst known = mode === 'da' || mode === 'discussion';\nconst run = t.ok === true && !!t.story && known;\nreturn [{ json: { story: t.story || null, lang, mode, run_da: run && mode === 'da', run_disc: run && mode === 'discussion',\n  skipped: run ? null : (t.ok === true ? ('cta_mode=' + (mode || 'пусто') + ': CTA пропущен') : 'text_failed') } }];"
+   },
+   "id": "77cdb7a9-48db-4ab0-a62c-c014d708759c"
+  },
+  {
+   "name": "CTA da?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1320,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.run_da }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "7532f83a-a173-4226-8214-a1484bbc2139"
+  },
+  {
+   "name": "CTA da module",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "position": [
+    1540,
+    -140
+   ],
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "hUxpu7FlNQ5vJlEW",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "cec72ed1-9ced-4590-bb10-7246f244b54b"
+  },
+  {
+   "name": "CTA discussion?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1540,
+    120
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.run_disc }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "03aea1fa-e45c-44cb-8364-addab8caac90"
+  },
+  {
+   "name": "CTA discussion module",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "position": [
+    1760,
+    60
+   ],
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "mgddEVy2Pn4svA68",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "806d18f3-27e1-4478-849b-abc6736e539f"
+  },
+  {
+   "name": "CTA skip",
+   "notesInFlow": true,
+   "notes": "cta_mode не da/discussion или TEXT не ok: CTA пропущен",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    1760,
+    240
+   ],
+   "parameters": {},
+   "id": "d4dad29c-7150-4cb4-b93e-20c85e0f5f5a"
+  },
+  {
+   "name": "CTA Collect",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1980,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// сводит три ветки (da / discussion / пропуск) в один объект cta\nlet r = null, via = null;\nfor (const [n, m] of [['CTA da module', 'da'], ['CTA discussion module', 'discussion']]) { try { if ($(n).isExecuted) { r = $(n).first().json; via = m; } } catch (e) {} }\nconst prep = $('CTA Prep').first().json;\nif (!r) return [{ json: { ok: null, skipped: prep.skipped || 'cta_mode не задан', mode: prep.mode } }];\nif (!r || r.error || r.ok === undefined) return [{ json: { ok: false, mode: via, error: String((r && (r.error && (r.error.message || r.error))) || 'модуль CTA вернул пустой ответ').slice(0, 500) } }];\nreturn [{ json: r }];"
+   },
+   "id": "d6da0ddc-d3fd-4639-aa35-9306c397b34f"
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Cfg SQL",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cfg SQL": {
+   "main": [
+    [
+     {
+      "node": "Read lego_pipelines",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read lego_pipelines": {
+   "main": [
+    [
+     {
+      "node": "Prep",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prep": {
+   "main": [
+    [
+     {
+      "node": "TEXT module",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "TEXT module": {
+   "main": [
+    [
+     {
+      "node": "CTA Prep",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IMAGE (stub)": {
+   "main": [
+    [
+     {
+      "node": "LAYOUT (stub)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "LAYOUT (stub)": {
+   "main": [
+    [
+     {
+      "node": "PUBLISH (stub)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "PUBLISH (stub)": {
+   "main": [
+    [
+     {
+      "node": "Result",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CTA Prep": {
+   "main": [
+    [
+     {
+      "node": "CTA da?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CTA da?": {
+   "main": [
+    [
+     {
+      "node": "CTA da module",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "CTA discussion?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CTA discussion?": {
+   "main": [
+    [
+     {
+      "node": "CTA discussion module",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "CTA skip",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CTA da module": {
+   "main": [
+    [
+     {
+      "node": "CTA Collect",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CTA discussion module": {
+   "main": [
+    [
+     {
+      "node": "CTA Collect",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CTA skip": {
+   "main": [
+    [
+     {
+      "node": "CTA Collect",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CTA Collect": {
+   "main": [
+    [
+     {
+      "node": "IMAGE (stub)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "nodeGroups": [],
+ "settings": {
+  "executionTimeout": 1500,
+  "executionOrder": "v1"
+ },
+ "staticData": null,
+ "pinData": null,
+ "meta": null,
+ "tags": [],
+ "shared": [
+  {
+   "role": "workflow:owner",
+   "workflowId": "gbg0frW7DPmlmYoq",
+   "projectId": "pyp5H9EpId9jYjXz",
+   "project": {
+    "id": "pyp5H9EpId9jYjXz",
+    "name": "Admin Admin <svemail2@gmail.com>",
+    "type": "personal",
+    "icon": null,
+    "description": null,
+    "customTelemetryTags": [],
+    "creatorId": "919d5807-9e71-42c2-9a9a-bf43427ffdb1",
+    "createdAt": "2025-05-02T10:02:50.447Z",
+    "updatedAt": "2025-05-02T10:04:24.743Z"
+   },
+   "createdAt": "2026-12-01T10:24:24.805Z",
+   "updatedAt": "2026-12-01T10:24:24.805Z"
+  }
+ ],
+ "activeVersion": {
+  "versionId": "8f3eeb3a-7268-4c55-bae5-9d15519e425a",
+  "workflowId": "gbg0frW7DPmlmYoq",
+  "nodes": [
+   {
+    "id": "f55f7605-2c94-4c73-aa63-5fe7a1b779bd",
+    "name": "Webhook",
+    "webhookId": "7cd0c101-1132-429d-a14b-e8e357c00c83",
+    "type": "n8n-nodes-base.webhook",
+    "typeVersion": 2,
+    "position": [
+     0,
+     0
+    ],
+    "parameters": {
+     "httpMethod": "POST",
+     "path": "lego-orch-test",
+     "responseMode": "lastNode",
+     "responseData": "firstEntryJson",
+     "options": {}
+    }
+   },
+   {
+    "id": "f3115402-4043-4503-9cdf-aa7858debaac",
+    "name": "Cfg SQL",
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2,
+    "position": [
+     220,
+     0
+    ],
+    "parameters": {
+     "jsCode": "// читает тип из тела запроса и строит SQL к lego_pipelines (только чтение)\nconst b = $json.body || {};\nconst name = String(b.type || '').trim();\nif (!name) throw new Error('нужно поле type (имя строки lego_pipelines)');\nif (!b.row || typeof b.row !== 'object') throw new Error('нужно поле row (строка Baserow)');\nconst q = \"'\" + name.replace(/'/g, \"''\") + \"'\";\nreturn [{ json: { sql: 'select name, text_module_wf_id, cta_mode, image_module, image_ratio, format, publish, note from lego_pipelines where name = ' + q + ' limit 1', type: name } }];"
+    }
+   },
+   {
+    "id": "5623b903-5f65-4763-8bf0-ce525bf395b3",
+    "name": "Read lego_pipelines",
+    "type": "n8n-nodes-base.postgres",
+    "typeVersion": 2.5,
+    "alwaysOutputData": true,
+    "position": [
+     440,
+     0
+    ],
+    "parameters": {
+     "operation": "executeQuery",
+     "query": "={{ $json.sql }}",
+     "options": {}
+    },
+    "credentials": {
+     "postgres": {
+      "id": "r1ms6ufD2FlUoEjy",
+      "name": "Dispatcher DB (postgres)"
+     }
+    }
+   },
+   {
+    "id": "0c0c115e-0496-4d2b-8eea-3ee0842cc519",
+    "name": "Prep",
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2,
+    "position": [
+     660,
+     0
+    ],
+    "parameters": {
+     "jsCode": "// конфиг типа + строка → вход модуля TEXT\nconst cfg = $input.first().json;\nif (!cfg || !cfg.text_module_wf_id) throw new Error('тип не найден в lego_pipelines или пуст text_module_wf_id: ' + $('Cfg SQL').first().json.type);\nreturn [{ json: { row: $('Webhook').first().json.body.row, cfg } }];"
+    }
+   },
+   {
+    "id": "3082953f-9361-4ee1-8a48-0b083b3f0ed5",
+    "name": "TEXT module",
+    "type": "n8n-nodes-base.executeWorkflow",
+    "typeVersion": 1.2,
+    "onError": "continueRegularOutput",
+    "position": [
+     880,
+     0
+    ],
+    "parameters": {
+     "source": "database",
+     "workflowId": {
+      "__rl": true,
+      "value": "={{ $json.cfg.text_module_wf_id }}",
+      "mode": "id"
+     },
+     "mode": "once",
+     "options": {
+      "waitForSubWorkflow": true
+     }
+    }
+   },
+   {
+    "id": "7942fbf8-7513-40ed-8e1d-8f7f4ff704d4",
+    "name": "IMAGE (stub)",
+    "notesInFlow": true,
+    "notes": "IMAGE: следующий этап (image_module, image_ratio). Сейчас — заглушка.",
+    "type": "n8n-nodes-base.noOp",
+    "typeVersion": 1,
+    "position": [
+     2420,
+     0
+    ],
+    "parameters": {}
+   },
+   {
+    "id": "f61bd7cb-1183-465d-b771-7b085469d415",
+    "name": "LAYOUT (stub)",
+    "notesInFlow": true,
+    "notes": "LAYOUT: следующий этап (format) + layout_test. Сейчас — заглушка.",
+    "type": "n8n-nodes-base.noOp",
+    "typeVersion": 1,
+    "position": [
+     2640,
+     0
+    ],
+    "parameters": {}
+   },
+   {
+    "id": "b749bddc-6c04-403c-aed8-8775158c9254",
+    "name": "PUBLISH (stub)",
+    "notesInFlow": true,
+    "notes": "PUBLISH: следующий этап (publish). Сейчас — заглушка, НИЧЕГО не публикует.",
+    "type": "n8n-nodes-base.noOp",
+    "typeVersion": 1,
+    "position": [
+     2860,
+     0
+    ],
+    "parameters": {}
+   },
+   {
+    "id": "ae3bfd12-b8f5-43ea-bbba-abbd41334a66",
+    "name": "Result",
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2,
+    "position": [
+     3080,
+     0
+    ],
+    "parameters": {
+     "jsCode": "// ответ теста: конфиг типа + TEXT + CTA; story_final = story с призывом из CTA-модуля\nconst t = $('TEXT module').first().json || {};\nconst cta = $('CTA Collect').first().json || {};\nconst p = $('Prep').first().json;\nlet story_final = t.story ? Object.assign({}, t.story) : null;\nif (story_final && cta.ok === true) { story_final.cta_part1 = cta.cta_part1; story_final.cta_part2 = cta.cta_part2; if (cta.part3_label) story_final.part3_label = cta.part3_label; }\nconst ctaOk = cta.ok === true || cta.ok === null;\nreturn [{ json: { type: p.cfg.name, cfg: p.cfg, text: t, cta, story_final, ok: t.ok === true && ctaOk } }];"
+    }
+   },
+   {
+    "id": "a16367c9-5f11-4661-92f4-04fa0cb1022f",
+    "name": "Sticky",
+    "type": "n8n-nodes-base.stickyNote",
+    "typeVersion": 1,
+    "position": [
+     0,
+     -320
+    ],
+    "parameters": {
+     "width": 700,
+     "height": 260,
+     "content": "## LEGO · orchestrator (test)\nТолько для тестов. POST /webhook/lego-orch-test {type, row}\n→ lego_pipelines(name=type) → TEXT (text_module_wf_id) → CTA по cta_mode (da → LEGO · cta.da, discussion → LEGO · cta.discussion, иначе пропуск) → JSON.\nIMAGE / LAYOUT / PUBLISH — заглушки, следующий этап.\nНичего не пишет в WP/FB/Baserow."
+    }
+   },
+   {
+    "name": "CTA Prep",
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2,
+    "position": [
+     1100,
+     0
+    ],
+    "parameters": {
+     "jsCode": "// вход CTA-модуля: story из TEXT, lang из строки, режим из lego_pipelines.cta_mode\nconst t = $('TEXT module').first().json || {};\nconst p = $('Prep').first().json;\nlet lang = p.row && p.row.lang;\nif (Array.isArray(lang)) lang = lang[0];\nif (lang && typeof lang === 'object') lang = lang.value;\nlang = String(lang || '').trim();\nconst mode = String(p.cfg.cta_mode || '').trim().toLowerCase();\nconst known = mode === 'da' || mode === 'discussion';\nconst run = t.ok === true && !!t.story && known;\nreturn [{ json: { story: t.story || null, lang, mode, run_da: run && mode === 'da', run_disc: run && mode === 'discussion',\n  skipped: run ? null : (t.ok === true ? ('cta_mode=' + (mode || 'пусто') + ': CTA пропущен') : 'text_failed') } }];"
+    },
+    "id": "77cdb7a9-48db-4ab0-a62c-c014d708759c"
+   },
+   {
+    "name": "CTA da?",
+    "type": "n8n-nodes-base.if",
+    "typeVersion": 2.2,
+    "position": [
+     1320,
+     0
+    ],
+    "parameters": {
+     "conditions": {
+      "options": {
+       "caseSensitive": true,
+       "leftValue": "",
+       "typeValidation": "loose"
+      },
+      "conditions": [
+       {
+        "id": "c1",
+        "leftValue": "={{ $json.run_da }}",
+        "rightValue": true,
+        "operator": {
+         "type": "boolean",
+         "operation": "true",
+         "singleValue": true
+        }
+       }
+      ],
+      "combinator": "and"
+     },
+     "looseTypeValidation": true,
+     "options": {}
+    },
+    "id": "7532f83a-a173-4226-8214-a1484bbc2139"
+   },
+   {
+    "name": "CTA da module",
+    "type": "n8n-nodes-base.executeWorkflow",
+    "typeVersion": 1.2,
+    "onError": "continueRegularOutput",
+    "position": [
+     1540,
+     -140
+    ],
+    "parameters": {
+     "source": "database",
+     "workflowId": {
+      "__rl": true,
+      "value": "hUxpu7FlNQ5vJlEW",
+      "mode": "id"
+     },
+     "mode": "once",
+     "options": {
+      "waitForSubWorkflow": true
+     }
+    },
+    "id": "cec72ed1-9ced-4590-bb10-7246f244b54b"
+   },
+   {
+    "name": "CTA discussion?",
+    "type": "n8n-nodes-base.if",
+    "typeVersion": 2.2,
+    "position": [
+     1540,
+     120
+    ],
+    "parameters": {
+     "conditions": {
+      "options": {
+       "caseSensitive": true,
+       "leftValue": "",
+       "typeValidation": "loose"
+      },
+      "conditions": [
+       {
+        "id": "c1",
+        "leftValue": "={{ $json.run_disc }}",
+        "rightValue": true,
+        "operator": {
+         "type": "boolean",
+         "operation": "true",
+         "singleValue": true
+        }
+       }
+      ],
+      "combinator": "and"
+     },
+     "looseTypeValidation": true,
+     "options": {}
+    },
+    "id": "03aea1fa-e45c-44cb-8364-addab8caac90"
+   },
+   {
+    "name": "CTA discussion module",
+    "type": "n8n-nodes-base.executeWorkflow",
+    "typeVersion": 1.2,
+    "onError": "continueRegularOutput",
+    "position": [
+     1760,
+     60
+    ],
+    "parameters": {
+     "source": "database",
+     "workflowId": {
+      "__rl": true,
+      "value": "mgddEVy2Pn4svA68",
+      "mode": "id"
+     },
+     "mode": "once",
+     "options": {
+      "waitForSubWorkflow": true
+     }
+    },
+    "id": "806d18f3-27e1-4478-849b-abc6736e539f"
+   },
+   {
+    "name": "CTA skip",
+    "notesInFlow": true,
+    "notes": "cta_mode не da/discussion или TEXT не ok: CTA пропущен",
+    "type": "n8n-nodes-base.noOp",
+    "typeVersion": 1,
+    "position": [
+     1760,
+     240
+    ],
+    "parameters": {},
+    "id": "d4dad29c-7150-4cb4-b93e-20c85e0f5f5a"
+   },
+   {
+    "name": "CTA Collect",
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2,
+    "position": [
+     1980,
+     0
+    ],
+    "parameters": {
+     "jsCode": "// сводит три ветки (da / discussion / пропуск) в один объект cta\nlet r = null, via = null;\nfor (const [n, m] of [['CTA da module', 'da'], ['CTA discussion module', 'discussion']]) { try { if ($(n).isExecuted) { r = $(n).first().json; via = m; } } catch (e) {} }\nconst prep = $('CTA Prep').first().json;\nif (!r) return [{ json: { ok: null, skipped: prep.skipped || 'cta_mode не задан', mode: prep.mode } }];\nif (!r || r.error || r.ok === undefined) return [{ json: { ok: false, mode: via, error: String((r && (r.error && (r.error.message || r.error))) || 'модуль CTA вернул пустой ответ').slice(0, 500) } }];\nreturn [{ json: r }];"
+    },
+    "id": "d6da0ddc-d3fd-4639-aa35-9306c397b34f"
+   }
+  ],
+  "connections": {
+   "Webhook": {
+    "main": [
+     [
+      {
+       "node": "Cfg SQL",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "Cfg SQL": {
+    "main": [
+     [
+      {
+       "node": "Read lego_pipelines",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "Read lego_pipelines": {
+    "main": [
+     [
+      {
+       "node": "Prep",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "Prep": {
+    "main": [
+     [
+      {
+       "node": "TEXT module",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "TEXT module": {
+    "main": [
+     [
+      {
+       "node": "CTA Prep",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "IMAGE (stub)": {
+    "main": [
+     [
+      {
+       "node": "LAYOUT (stub)",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "LAYOUT (stub)": {
+    "main": [
+     [
+      {
+       "node": "PUBLISH (stub)",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "PUBLISH (stub)": {
+    "main": [
+     [
+      {
+       "node": "Result",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "CTA Prep": {
+    "main": [
+     [
+      {
+       "node": "CTA da?",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "CTA da?": {
+    "main": [
+     [
+      {
+       "node": "CTA da module",
+       "type": "main",
+       "index": 0
+      }
+     ],
+     [
+      {
+       "node": "CTA discussion?",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "CTA discussion?": {
+    "main": [
+     [
+      {
+       "node": "CTA discussion module",
+       "type": "main",
+       "index": 0
+      }
+     ],
+     [
+      {
+       "node": "CTA skip",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "CTA da module": {
+    "main": [
+     [
+      {
+       "node": "CTA Collect",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "CTA discussion module": {
+    "main": [
+     [
+      {
+       "node": "CTA Collect",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "CTA skip": {
+    "main": [
+     [
+      {
+       "node": "CTA Collect",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "CTA Collect": {
+    "main": [
+     [
+      {
+       "node": "IMAGE (stub)",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   }
+  },
+  "nodeGroups": [],
+  "authors": "Admin Admin",
+  "name": null,
+  "description": null,
+  "autosaved": false,
+  "createdAt": "2026-12-01T10:43:03.952Z",
+  "updatedAt": "2026-12-01T10:43:03.952Z",
+  "workflowPublishHistory": [
+   {
+    "id": 11225,
+    "workflowId": "gbg0frW7DPmlmYoq",
+    "versionId": "8f3eeb3a-7268-4c55-bae5-9d15519e425a",
+    "event": "activated",
+    "userId": "919d5807-9e71-42c2-9a9a-bf43427ffdb1",
+    "createdAt": "2026-12-01T10:43:04.194Z"
+   },
+   {
+    "id": 11226,
+    "workflowId": "gbg0frW7DPmlmYoq",
+    "versionId": "8f3eeb3a-7268-4c55-bae5-9d15519e425a",
+    "event": "deactivated",
+    "userId": "919d5807-9e71-42c2-9a9a-bf43427ffdb1",
+    "createdAt": "2026-12-01T10:43:04.744Z"
+   },
+   {
+    "id": 11227,
+    "workflowId": "gbg0frW7DPmlmYoq",
+    "versionId": "8f3eeb3a-7268-4c55-bae5-9d15519e425a",
+    "event": "activated",
+    "userId": "919d5807-9e71-42c2-9a9a-bf43427ffdb1",
+    "createdAt": "2026-12-01T10:43:04.744Z"
+   }
+  ]
+ }
+}

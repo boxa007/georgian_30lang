@@ -1,0 +1,1062 @@
+{
+ "name": "LEGO · image [std]",
+ "nodes": [
+  {
+   "name": "Start",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "parameters": {
+    "inputSource": "passthrough"
+   },
+   "id": "536fab53-5b3d-441d-9e32-87faa2f63447",
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "In",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "2534f624-0ad9-4ca1-ab16-69cbd163b113",
+       "name": "mode",
+       "value": "={{ String($json.mode||'none').trim().toLowerCase() }}",
+       "type": "string"
+      },
+      {
+       "id": "515a58bf-c9ce-4e7c-b7a6-f2a28dccfcbb",
+       "name": "ratio",
+       "value": "={{ String($json.ratio||'1:1').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "c8f9b092-9881-459f-a6e2-6c2d712bbd3b",
+       "name": "key",
+       "value": "={{ String($json.mode||'none').trim().toLowerCase() + '|' + String($json.ratio||'1:1').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "7de84677-e104-4e79-aedf-f32854a5554c",
+       "name": "image_url",
+       "value": "={{ String($json.image_url || $json.row?.image_url || '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "4df738b3-c831-44a0-b863-51a14b50723b",
+       "name": "text",
+       "value": "={{ String($json.text || $json.row?.['text-orig'] || $json.row?.text_original || '').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "f548153d-8f0d-44be-ac15-2a136b1520e7",
+       "name": "row_id",
+       "value": "={{ String($json.row_id || ($json.row?.id !== undefined ? 'row_' + $json.row.id : '')) }}",
+       "type": "string"
+      },
+      {
+       "id": "b22aa486-d89f-4a68-9f90-3ae609102625",
+       "name": "quality",
+       "value": "={{ String($json.quality ?? '') }}",
+       "type": "string"
+      },
+      {
+       "id": "098c2fa1-7855-4b53-bd27-47f108a2dc55",
+       "name": "prompts_table",
+       "value": "={{ String($json.prompts_table || '') }}",
+       "type": "string"
+      },
+      {
+       "id": "e1178543-487e-4f5c-a4e8-844279ffc32d",
+       "name": "t0",
+       "value": "={{ $now.toMillis() }}",
+       "type": "number"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "96c180a6-4d81-48fb-a772-f99706b3d766",
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "name": "Route",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "5abd4a33-c603-42b3-a8b5-50aff38dc0b6",
+          "leftValue": "={{ $json.key }}",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          },
+          "rightValue": "remake|1:1"
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "remake 1:1"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "9548b4e8-51a1-4493-ab3f-fe04a1f74524",
+          "leftValue": "={{ $json.key }}",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          },
+          "rightValue": "remake|4:5"
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "remake 4:5"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "f2689fb7-ada9-4613-9c07-840938ae4071",
+          "leftValue": "={{ $json.key }}",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          },
+          "rightValue": "textimg|1:1"
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "textimg 1:1"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "b2972795-d472-401b-a796-1d781991e9b1",
+          "leftValue": "={{ $json.key }}",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          },
+          "rightValue": "textimg|4:5"
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "textimg 4:5"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "f8e1e37d-4660-4f50-b26f-fd001c054920",
+          "leftValue": "={{ $json.mode }}",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          },
+          "rightValue": "none"
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "none"
+      }
+     ]
+    },
+    "looseTypeValidation": true,
+    "options": {
+     "fallbackOutput": "extra"
+    }
+   },
+   "id": "e72b8458-d45f-41a2-9b22-d371af17e618",
+   "position": [
+    480,
+    0
+   ]
+  },
+  {
+   "name": "Bad mode",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "c7778c9e-ee9a-437d-8ca3-3ec24d017845",
+       "name": "ok",
+       "value": "={{ false }}",
+       "type": "boolean"
+      },
+      {
+       "id": "7c4c1db8-f69f-4ce0-a43a-6f60aec63acc",
+       "name": "image_url",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "e1389a4c-a9cd-4edc-b0e7-b5bd7f9a17be",
+       "name": "meta",
+       "value": "={{ { module:'image', error:'неизвестный mode/ratio: ' + $json.key + ' (нужно remake|textimg|none и 1:1|4:5)' } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "a2780f7f-5ed0-4584-b753-72c003feca49",
+   "position": [
+    720,
+    0
+   ]
+  },
+  {
+   "name": "Skip",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "802d93d1-49e6-4b9c-9a65-d4bbe81c6375",
+       "name": "ok",
+       "value": "={{ null }}",
+       "type": "boolean"
+      },
+      {
+       "id": "e45a53b9-982c-4a2b-bdb5-e2e7e7ec321e",
+       "name": "image_url",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "58b70bb7-7246-4181-a107-67e4d3eb81e0",
+       "name": "meta",
+       "value": "={{ { module:'image', mode:'none', skipped:'картинка не нужна для этого типа', error:null } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "a5b4c889-b0e4-4b63-981b-7fca9e1b47cd",
+   "position": [
+    960,
+    0
+   ]
+  },
+  {
+   "name": "Remake input OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "9479d91b-a012-4246-a2dc-905bf54de70a",
+       "leftValue": "={{ $json.image_url }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "7ee8909e-c33c-46a8-a162-213aafcb8e92",
+       "leftValue": "={{ $json.row_id }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "144bedc6-3160-403a-9010-8acc319d555b",
+   "position": [
+    1200,
+    0
+   ]
+  },
+  {
+   "name": "Remake input OK? 4:5",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "2280e20d-813d-4221-911f-8bc83a9ddd95",
+       "leftValue": "={{ $json.image_url }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "553c3bcd-f48c-4e28-8684-f5eec90f91df",
+       "leftValue": "={{ $json.row_id }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "c9b7ee3e-9261-4168-b055-cfd71cb0b82f",
+   "position": [
+    1440,
+    0
+   ]
+  },
+  {
+   "name": "Textimg input OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "eafedb9c-1fcf-4308-ad76-0f0bf84158af",
+       "leftValue": "={{ $json.text }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "24980c1b-1ace-41e4-96d7-47a7e5af3e48",
+       "leftValue": "={{ $json.row_id }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "a5c4ee46-f0b8-4eb4-9587-e6b469159956",
+       "leftValue": "={{ $json.prompts_table }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "00d012be-54ca-4530-b07c-27994e7bfcb9",
+   "position": [
+    1680,
+    0
+   ]
+  },
+  {
+   "name": "Textimg input OK? 4:5",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "609326ad-3139-4b17-a6d0-4369d4ddcc32",
+       "leftValue": "={{ $json.text }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "fac3fc64-0599-4f93-87b8-c8fc9f2492cc",
+       "leftValue": "={{ $json.row_id }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "7129323f-8b7d-4ca6-8032-6302b805aa9c",
+       "leftValue": "={{ $json.prompts_table }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "be4ce5f9-c18c-4b86-babf-9482f9daeafd",
+   "position": [
+    1920,
+    0
+   ]
+  },
+  {
+   "name": "Bad input",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "563e5092-2e2a-4479-83ff-2aea8f2a0651",
+       "name": "ok",
+       "value": "={{ false }}",
+       "type": "boolean"
+      },
+      {
+       "id": "9460b71a-2e4c-471d-b963-271da58788c9",
+       "name": "image_url",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "70b550b6-cf19-4303-bae4-9e5ad417dea1",
+       "name": "meta",
+       "value": "={{ { module:'image', mode:$json.mode, error:'нет входных полей для ' + $json.key + ': remake нужен image_url+row_id, textimg — text+row_id+prompts_table' } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "0db6a350-efa1-46c1-8b85-17cf01d646ca",
+   "position": [
+    2160,
+    0
+   ]
+  },
+  {
+   "name": "Remake Input",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "70f89bc1-beba-4f7b-84b8-b4fbcdfc6281",
+       "name": "image_url",
+       "value": "={{ $json.image_url }}",
+       "type": "string"
+      },
+      {
+       "id": "eceb5d14-9a5e-4acd-a11f-8ac044bfaeac",
+       "name": "row_id",
+       "value": "={{ $json.row_id }}",
+       "type": "string"
+      },
+      {
+       "id": "699d1d56-f4f9-456e-8631-ab44bd29f4ff",
+       "name": "quality",
+       "value": "={{ $json.quality }}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "c7b3d0eb-7c69-40aa-abab-85f65a4fe5dc",
+   "position": [
+    2400,
+    0
+   ]
+  },
+  {
+   "name": "Remake Input 4:5",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "5e8ce742-6670-4bfb-80cc-7cd93d312948",
+       "name": "image_url",
+       "value": "={{ $json.image_url }}",
+       "type": "string"
+      },
+      {
+       "id": "83846d37-8f9e-4e51-8cd8-7a60cb83a737",
+       "name": "row_id",
+       "value": "={{ $json.row_id }}",
+       "type": "string"
+      },
+      {
+       "id": "0c12ec8a-2e2b-4476-8b67-2a0406258972",
+       "name": "quality",
+       "value": "={{ $json.quality }}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "bda57fe9-e05b-4eb6-a01d-863ae1c9f706",
+   "position": [
+    2640,
+    0
+   ]
+  },
+  {
+   "name": "Textimg Input",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "2edf0e5a-33e4-4172-9125-e6d0e302b01d",
+       "name": "text",
+       "value": "={{ $json.text }}",
+       "type": "string"
+      },
+      {
+       "id": "295a6772-4792-4874-b505-db3699771658",
+       "name": "prompts_table",
+       "value": "={{ $json.prompts_table }}",
+       "type": "string"
+      },
+      {
+       "id": "f22501f8-a11a-4516-a325-43f2c39b6f32",
+       "name": "row_id",
+       "value": "={{ $json.row_id }}",
+       "type": "string"
+      },
+      {
+       "id": "fa5e11cf-52d9-425b-8f39-3cc7810b5d9b",
+       "name": "quality",
+       "value": "={{ $json.quality }}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "c25c5a34-cec9-448a-94c5-067811d74b08",
+   "position": [
+    2880,
+    0
+   ]
+  },
+  {
+   "name": "Textimg Input 4:5",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "975f6fa9-ede9-465e-a74d-c811d3120afb",
+       "name": "text",
+       "value": "={{ $json.text }}",
+       "type": "string"
+      },
+      {
+       "id": "82b75d64-475b-4297-97c7-4a4807d8426e",
+       "name": "prompts_table",
+       "value": "={{ $json.prompts_table }}",
+       "type": "string"
+      },
+      {
+       "id": "dd5e964b-148f-4c21-8ff9-0bcdd1b0ab05",
+       "name": "row_id",
+       "value": "={{ $json.row_id }}",
+       "type": "string"
+      },
+      {
+       "id": "24279249-7547-4773-890e-9b10335a3089",
+       "name": "quality",
+       "value": "={{ $json.quality }}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "8bc6ef5b-4271-476a-bf95-0ab0ca068ee7",
+   "position": [
+    3120,
+    0
+   ]
+  },
+  {
+   "name": "Image Remake",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "bQbyxWxM7H6BSYww",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "dc194b42-9120-42f7-8b88-8009a908db32",
+   "position": [
+    3360,
+    0
+   ]
+  },
+  {
+   "name": "Image Remake 4:5",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "JtLfek4mfcg5Mzti",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "ad1139bf-1e18-4aba-a15a-a52ff800f77f",
+   "position": [
+    3600,
+    0
+   ]
+  },
+  {
+   "name": "Image From Text",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "rpZ96MZIhca6Q96a",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "33bba7b0-1d1a-4e03-b665-ea9317e79cc4",
+   "position": [
+    3840,
+    0
+   ]
+  },
+  {
+   "name": "Image From Text 4:5",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "qfjzVnMLdWchKp2Q",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "5e173611-b7ad-4246-ba18-de3d4b1575a4",
+   "position": [
+    4080,
+    0
+   ]
+  },
+  {
+   "name": "Result",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "691d50cb-52eb-4810-a250-426672199e11",
+       "name": "ok",
+       "value": "={{ !!$json.image_url && !$json.error }}",
+       "type": "boolean"
+      },
+      {
+       "id": "ff7c80d1-5e13-4961-b55d-c1a501ba9944",
+       "name": "image_url",
+       "value": "={{ String($json.image_url||'') }}",
+       "type": "string"
+      },
+      {
+       "id": "ec3e7cf3-52e8-4884-808d-c6c0fc6c7b6e",
+       "name": "meta",
+       "value": "={{ { module:'image', mode:$('In').first().json.mode, ratio:$('In').first().json.ratio, model_used:$json.model_used||null, prompt_used:$json.prompt_used||null, attempts:$json.attempts||null, duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:($json.image_url && !$json.error) ? null : String($json.error?.message || $json.error || 'картинка не получена') } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "748487c8-5b41-4906-a0e2-7ce88c4c5899",
+   "position": [
+    4320,
+    0
+   ]
+  },
+  {
+   "name": "Sticky",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "parameters": {
+    "content": "LEGO image [std]: единый контракт IMAGE поверх боевых подworkflow (Image Remake / Image From Text, обычные и 4:5 — без изменений).\nВход {mode: remake|textimg|none, ratio: 1:1|4:5, row или image_url / text, row_id, quality, prompts_table}; выход {ok, image_url, meta}. Code/HTTP нет.",
+    "width": 480,
+    "height": 200
+   },
+   "id": "fc516afd-6dbd-4d2d-b689-8b4865f4d64d",
+   "position": [
+    4560,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Start": {
+   "main": [
+    [
+     {
+      "node": "In",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "In": {
+   "main": [
+    [
+     {
+      "node": "Route",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Route": {
+   "main": [
+    [
+     {
+      "node": "Remake input OK?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Remake input OK? 4:5",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Textimg input OK?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Textimg input OK? 4:5",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Skip",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Bad mode",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Remake input OK?": {
+   "main": [
+    [
+     {
+      "node": "Remake Input",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Bad input",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Remake Input": {
+   "main": [
+    [
+     {
+      "node": "Image Remake",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Image Remake": {
+   "main": [
+    [
+     {
+      "node": "Result",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Remake input OK? 4:5": {
+   "main": [
+    [
+     {
+      "node": "Remake Input 4:5",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Bad input",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Remake Input 4:5": {
+   "main": [
+    [
+     {
+      "node": "Image Remake 4:5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Image Remake 4:5": {
+   "main": [
+    [
+     {
+      "node": "Result",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Textimg input OK?": {
+   "main": [
+    [
+     {
+      "node": "Textimg Input",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Bad input",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Textimg Input": {
+   "main": [
+    [
+     {
+      "node": "Image From Text",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Image From Text": {
+   "main": [
+    [
+     {
+      "node": "Result",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Textimg input OK? 4:5": {
+   "main": [
+    [
+     {
+      "node": "Textimg Input 4:5",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Bad input",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Textimg Input 4:5": {
+   "main": [
+    [
+     {
+      "node": "Image From Text 4:5",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Image From Text 4:5": {
+   "main": [
+    [
+     {
+      "node": "Result",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "executionTimeout": 900,
+  "callerPolicy": "workflowsFromSameOwner"
+ }
+}

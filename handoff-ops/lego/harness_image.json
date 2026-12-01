@@ -1,0 +1,129 @@
+{
+ "name": "LEGO · test harness image (без генерации)",
+ "nodes": [
+  {
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "webhookId": "7d2c0000-0000-4000-8000-00000000a1b7",
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "lego-std-test-image",
+    "responseMode": "lastNode",
+    "responseData": "firstEntryJson",
+    "options": {}
+   },
+   "id": "42751e5c-a436-4be9-8e5c-9464f19b17ed",
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Input",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "9e740b93-e355-4ac3-9371-c878af44db43",
+       "name": "mode",
+       "value": "={{ $json.body.input.mode }}",
+       "type": "string"
+      },
+      {
+       "id": "79fdd1b6-b173-4a3c-af71-1a9bcf6109f1",
+       "name": "ratio",
+       "value": "={{ $json.body.input.ratio }}",
+       "type": "string"
+      },
+      {
+       "id": "74b0f080-9bcb-4165-876a-1fc0ab19a5b7",
+       "name": "row_id",
+       "value": "test_0",
+       "type": "string"
+      },
+      {
+       "id": "79fc5bd7-74f3-4178-9540-d33fbca43e6c",
+       "name": "image_url",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "830067ca-0fef-42ba-8ab8-802e78718382",
+       "name": "text",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "f9855570-a773-4f80-bfb7-436dff1777e2",
+       "name": "prompts_table",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "67036274-23ea-4db6-acf2-7a4b64b78b3e",
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "name": "Run module",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "PvoCzJjWUY2e4ccv",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "762f7e75-84da-409c-8ab4-520ce346e26b",
+   "position": [
+    480,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Input",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Input": {
+   "main": [
+    [
+     {
+      "node": "Run module",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "executionTimeout": 600,
+  "callerPolicy": "workflowsFromSameOwner"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "name": "LEGO · test harness text.luna6",
+ "nodes": [
+  {
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "webhookId": "7d2c0000-0000-4000-8000-00000000a1b5",
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "lego-std-test-luna6",
+    "responseMode": "lastNode",
+    "responseData": "firstEntryJson",
+    "options": {}
+   },
+   "id": "a3e15290-a824-4886-9447-6e22b60915c9",
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Input",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "f86a9f28-9bcb-4560-be55-7e861bbb5197",
+       "name": "row",
+       "value": "={{ $json.body.row }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "ecac93e6-5c55-4feb-8cb6-c56e79772bc1",
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "name": "Run module",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "5dOvUkfzzD3mSOkR",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "3ef14740-7c3e-40e0-b393-551dabef6dd0",
+   "position": [
+    480,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Input",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Input": {
+   "main": [
+    [
+     {
+      "node": "Run module",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "executionTimeout": 1500,
+  "callerPolicy": "workflowsFromSameOwner"
+ }
+}

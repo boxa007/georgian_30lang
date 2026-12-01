@@ -1,0 +1,463 @@
+{
+ "id": "hUxpu7FlNQ5vJlEW",
+ "name": "LEGO · cta.da",
+ "description": null,
+ "active": true,
+ "activeVersionId": "a02bd740-e689-438c-bb34-f653a231c7b8",
+ "createdAt": "2026-12-01T10:42:59.993Z",
+ "updatedAt": "2026-12-01T10:42:59.993Z",
+ "isArchived": false,
+ "versionId": "a02bd740-e689-438c-bb34-f653a231c7b8",
+ "versionCounter": 1,
+ "sourceWorkflowId": null,
+ "triggerCount": 0,
+ "nodes": [
+  {
+   "name": "Start",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "position": [
+    -200,
+    0
+   ],
+   "parameters": {
+    "inputSource": "passthrough"
+   },
+   "id": "82f49f78-99b2-4858-8f95-537f617ac151"
+  },
+  {
+   "name": "CTA In",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    100,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// LEGO cta.da вход: {story, lang, mode:'da'}. Без внешних записей.\nconst j = $input.first().json || {};\nconst story = j.story || j.body?.story;\nif (!story || typeof story !== 'object') throw new Error('cta.da: нет входа {story}');\nconst langRaw = String(j.lang || j.body?.lang || '').trim();\nif (!langRaw) throw new Error('cta.da: нет входа lang');\nconst mode = String(j.mode || 'da').trim().toLowerCase();\nif (mode !== 'da') throw new Error('cta.da: mode должен быть da, пришло ' + mode);\nconst _NAMES = { rus:'ru', russian:'ru', 'русский':'ru', eng:'en', english:'en', 'английский':'en', ge:'ka', geo:'ka', kat:'ka', georgian:'ka', 'грузинский':'ka', 'ქართული':'ka', ua:'uk', ukr:'uk', ukrainian:'uk', 'украинский':'uk', 'українська':'uk',\n  pol:'pl', polish:'pl', polski:'pl', 'польский':'pl', esp:'es', spanish:'es', 'español':'es', espanol:'es', 'испанский':'es', ger:'de', german:'de', deutsch:'de', 'немецкий':'de', fre:'fr', french:'fr', francais:'fr', 'французский':'fr',\n  ita:'it', italian:'it', italiano:'it', por:'pt', portuguese:'pt', 'português':'pt', portugues:'pt', rom:'ro', romanian:'ro', 'română':'ro', tur:'tr', turkish:'tr', arm:'hy', armenian:'hy', 'армянский':'hy', 'հայերեն':'hy',\n  kaz:'kk', kazakh:'kk', 'казахский':'kk', bel:'be', belarusian:'be', bul:'bg', bulgarian:'bg', srp:'sr', serbian:'sr', aze:'az', azerbaijani:'az', uzb:'uz', uzbek:'uz', heb:'he', hebrew:'he', ara:'ar', arabic:'ar', gre:'el', greek:'el',\n  hun:'hu', hungarian:'hu', hungerian:'hu', magyar:'hu' };\nconst _PREFIX = [['russ','ru'],['русс','ru'],['rus','ru'],['engl','en'],['англ','en'],['georg','ka'],['груз','ka'],['ქართ','ka'],['ukr','uk'],['укр','uk'],['pol','pl'],['поль','pl'],['span','es'],['espa','es'],['испа','es'],\n  ['germ','de'],['deut','de'],['неме','de'],['fren','fr'],['fran','fr'],['фран','fr'],['ital','it'],['итал','it'],['port','pt'],['порт','pt'],['rom','ro'],['rum','ro'],['рум','ro'],['turk','tr'],['tür','tr'],['тур','tr'],\n  ['arm','hy'],['арм','hy'],['հայ','hy'],['kaz','kk'],['каз','kk'],['bulg','bg'],['болг','bg'],['serb','sr'],['серб','sr'],['azer','az'],['азер','az'],['uzb','uz'],['узб','uz'],['czech','cs'],['чеш','cs'],['dutch','nl'],\n  ['hung','hu'],['венг','hu'],['greek','el'],['греч','el'],['hebr','he'],['иврит','he'],['arab','ar'],['араб','ar'],['finn','fi'],['swed','sv'],['lith','lt'],['latv','lv'],['eston','et'],['croat','hr'],['slovak','sk'],['slovene','sl'],['alban','sq']];\nconst langKey = (raw) => { const s = String(raw || '').trim().toLowerCase(); if (!s) return ''; if (_NAMES[s]) return _NAMES[s]; if (/^[a-z]{2}$/.test(s)) return s; for (const [p, k] of _PREFIX) if (s.startsWith(p)) return k; return ''; };\nconst key = langKey(langRaw) || langRaw.toLowerCase().slice(0, 2);\nconst NAMES = {\"ge\": \"Georgian\", \"gr\": \"Greek\", \"cz\": \"Czech\", \"se\": \"Swedish\", \"dk\": \"Danish\", \"ee\": \"Estonian\", \"am\": \"Armenian\", \"by\": \"Belarusian\", \"kz\": \"Kazakh\", \"ru\": \"Russian\", \"russian\": \"Russian\", \"en\": \"English\", \"english\": \"English\", \"uk\": \"Ukrainian\", \"ukrainian\": \"Ukrainian\", \"ua\": \"Ukrainian\", \"pl\": \"Polish\", \"polish\": \"Polish\", \"es\": \"Spanish\", \"spanish\": \"Spanish\", \"pt\": \"Portuguese\", \"portuguese\": \"Portuguese\", \"it\": \"Italian\", \"italian\": \"Italian\", \"de\": \"German\", \"german\": \"German\", \"germany\": \"German\", \"fr\": \"French\", \"french\": \"French\", \"france\": \"French\", \"ro\": \"Romanian\", \"romanian\": \"Romanian\", \"romunian\": \"Romanian\", \"tr\": \"Turkish\", \"turkish\": \"Turkish\", \"cs\": \"Czech\", \"czech\": \"Czech\", \"bg\": \"Bulgarian\", \"bulgarian\": \"Bulgarian\", \"hu\": \"Hungarian\", \"hungarian\": \"Hungarian\", \"hungerian\": \"Hungarian\", \"ka\": \"Georgian\", \"georgian\": \"Georgian\", \"hy\": \"Armenian\", \"armenian\": \"Armenian\", \"sr\": \"Serbian\", \"serbian\": \"Serbian\", \"el\": \"Greek\", \"greek\": \"Greek\", \"nl\": \"Dutch\", \"dutch\": \"Dutch\", \"sk\": \"Slovak\", \"slovak\": \"Slovak\", \"hr\": \"Croatian\", \"croatian\": \"Croatian\", \"lt\": \"Lithuanian\", \"lv\": \"Latvian\", \"et\": \"Estonian\", \"fi\": \"Finnish\", \"sv\": \"Swedish\", \"da\": \"Danish\", \"no\": \"Norwegian\", \"kk\": \"Kazakh\", \"az\": \"Azerbaijani\", \"uz\": \"Uzbek\", \"he\": \"Hebrew\", \"ar\": \"Arabic\", \"be\": \"Belarusian\"};\nconst language = NAMES[langRaw.toLowerCase()] || NAMES[key] || langRaw;\n// Запасные пакеты «Да» (из Code in JavaScript2 генератора 4parts MjMH0; без подстановки имени героя: «историю Анна» ломало падеж)\nconst T = {\n  ru: { p1: [\n      '❤️ Спасибо, что дочитали эту часть истории.\\n\\nПродолжение ждёт вас в первом комментарии. 👇\\nЕсли комментарий не появился сразу, нажмите «Показать все комментарии».\\nЕсли хотите узнать, что было дальше, поставьте лайк и напишите «Да».',\n      '❤️ Спасибо, что остались до самого напряжённого момента.\\n\\nПродолжение уже в первом комментарии. 👇\\nЕсли его не видно, нажмите «Показать все комментарии».\\nХотите финал — поставьте лайк и напишите «Да».'],\n    p2: '❤️ Спасибо, что дочитали! Если готовы узнать финал, поставьте лайк и напишите «Да» 👇' },\n  en: { p1: [\n      '❤️ Thank you for staying with this story this far.\\n\\nThe continuation is waiting in the first comment. 👇\\nIf it does not appear right away, tap \"Show all comments.\"\\nIf you want to know what happened next, leave a like and write \"Yes\" below.',\n      '❤️ Thank you for reading up to this moment.\\n\\nThe rest is already in the first comment. 👇\\nIf you cannot see it, tap \"Show all comments.\"\\nWant the ending? Leave a like and write \"Yes\".'],\n    p2: '❤️ Thank you for reading! If you are ready for the ending, leave a like and write \"Yes\" 👇' },\n  pl: { p1: ['❤️ Dziękuję, że dotarłeś aż do tego momentu.\\n\\nDalszy ciąg czeka w pierwszym komentarzu. 👇\\nJeśli nie pojawił się od razu, kliknij „Pokaż wszystkie komentarze\".\\nJeśli chcesz poznać ciąg dalszy, zostaw lajka i napisz „Tak\".'],\n    p2: '❤️ Dziękuję za przeczytanie! Jeśli chcesz poznać zakończenie, zostaw lajka i napisz „Tak\" 👇' },\n  uk: { p1: ['❤️ Дякую, що дочитали до цього моменту.\\n\\nПродовження чекає в першому коментарі. 👇\\nЯкщо коментар не з\\'явився одразу, натисніть «Показати всі коментарі».\\nЯкщо хочете дізнатися, що було далі, поставте лайк і напишіть «Так».'],\n    p2: '❤️ Дякую, що дочитали! Якщо готові дізнатися фінал, поставте лайк і напишіть «Так» 👇' },\n  es: { p1: ['❤️ Gracias por acompañar esta historia hasta aquí.\\n\\nLa continuación te espera en el primer comentario. 👇\\nSi no aparece de inmediato, toca \"Ver todos los comentarios\".\\nSi quieres saber qué pasó después, deja un like y escribe \"Sí\".'],\n    p2: '❤️ ¡Gracias por leer! Si quieres conocer el final, deja un like y escribe \"Sí\" 👇' }\n};\nconst pick = (arr) => arr[Math.floor(Math.random() * arr.length)];\nconst pack = T[key];\nconst seed1 = pick(T.ru.p1), seed2 = T.ru.p2;\nreturn [{ json: { t0: Date.now(), story, lang_raw: langRaw, lang_key: key, language, need_llm: !pack,\n  cta_part1: pack ? pick(pack.p1) : '', cta_part2: pack ? pack.p2 : '', source: pack ? 'dict' : 'pending_llm', seed1, seed2 } }];\n"
+   },
+   "id": "c31c6ed5-03b5-4849-a386-d5e294e3a819"
+  },
+  {
+   "name": "Need LLM?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    400,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "n1",
+       "leftValue": "={{ $json.need_llm }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "aae0d856-7cb7-4172-8ea7-1727551d0f99"
+  },
+  {
+   "name": "Da Input",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    700,
+    200
+   ],
+   "parameters": {
+    "jsCode": "// запрос перевода шаблона «Да» на язык истории (только для языков вне словаря)\nconst a = $('CTA In').first().json;\nconst SYS = 'You adapt two short social-media call-to-action blocks into the target language. Output ONLY a JSON object {\"cta_part1\":\"...\",\"cta_part2\":\"...\"} with no markdown and no comments.\\nRules:\\n- Translate naturally into the target language, as a native editor would write it, not word by word.\\n- Keep every emoji exactly as many times and in the same places (❤️ at the start, 👇 where it is).\\n- Keep the line structure of cta_part1 exactly: 5 lines with one empty line after the first line.\\n- Keep all four meaning steps of cta_part1: thanks; where the continuation is (first comment); what to do if the comment is not visible (tap \"Show all comments\" - use the real Facebook UI wording of the target language); ask to leave a like and write the confirmation word. The word «Да» (Yes) must become the natural short word for Yes in the target language, in quotation marks of that language.\\n- cta_part2 is one line, same idea (ready for the ending: like and write Yes), ends with 👇.\\n- No links, no hashtags, no foreign scripts, no explanations.';\nconst user = 'Target language: ' + a.language + '\\n\\ncta_part1 (Russian template):\\n' + a.seed1 + '\\n\\ncta_part2 (Russian template):\\n' + a.seed2;\nreturn [{ json: { body: { model: 'gpt-5.6-luna', max_output_tokens: 3000, input: [ { role: 'system', content: SYS }, { role: 'user', content: user } ] } } }];\n"
+   },
+   "id": "96f6b208-5807-4ea4-9327-d5646065ab6c"
+  },
+  {
+   "name": "Da AI",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 3000,
+   "onError": "continueRegularOutput",
+   "position": [
+    1000,
+    200
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/responses",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "openAiApi",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "timeout": 120000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "1b599534-51d8-41f8-9b6d-1f5891230b90"
+  },
+  {
+   "name": "CTA Out",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1300,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// LEGO cta.da выход: {ok, mode, lang, cta_part1, cta_part2, comment_tail, part3_label, meta}\nconst a = $('CTA In').first().json;\nconst story = a.story;\nconst CJK = /[\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af]/;\nfunction textOf(r) { try { return (r.output || []).filter(o => o.type === 'message').map(o => (o.content || []).map(c => c.text || '').join('')).join('\\n'); } catch (e) { return ''; } }\nconst ensureArrow = (t) => {\n  t = String(t || '').trim();\n  if (t.includes('👇')) return t;\n  const lines = t.split('\\n'); const idx = lines.findIndex((l, i) => i > 0 && l.trim().length > 0);\n  if (idx > 0) { lines[idx] = lines[idx].trimEnd() + ' 👇'; return lines.join('\\n'); }\n  return t + ' 👇';\n};\nlet c1 = a.cta_part1, c2 = a.cta_part2, source = a.source, model = null, tokens = 0, warn = null, daPresent = true;\nif (a.need_llm) {\n  let ai = null; try { ai = $('Da AI').first().json; } catch (e) {}\n  let ok = false;\n  if (ai && !ai.error) {\n    tokens = (ai.usage && ai.usage.total_tokens) || 0; model = ai.model || 'gpt-5.6-luna';\n    let t = textOf(ai).replace(/^```[a-z]*\\n?/i, '').replace(/```$/, '').trim();\n    let o = null; try { o = JSON.parse(t); } catch (e) { const m = t.match(/\\{[\\s\\S]*\\}/); if (m) { try { o = JSON.parse(m[0]); } catch (e2) {} } }\n    if (o && typeof o.cta_part1 === 'string' && typeof o.cta_part2 === 'string') {\n      const x1 = o.cta_part1.replace(/\\r\\n?/g, '\\n').trim(), x2 = o.cta_part2.replace(/\\r\\n?/g, '\\n').trim();\n      const cjkLang = /^(chinese|japanese|korean)/i.test(a.language);\n      const bad = [];\n      if (x1.split('\\n').filter(s => s.trim()).length < 3) bad.push('cta1_lines');\n      if (!x1.includes('👇') || !x1.includes('❤')) bad.push('cta1_emoji');\n      if (!x2.includes('👇')) bad.push('cta2_emoji');\n      if (x1.length > 700 || x2.length > 300 || x2.length < 15) bad.push('len');\n      if (/https?:\\/\\/|www\\./i.test(x1 + x2)) bad.push('url');\n      if (!cjkLang && CJK.test(x1 + x2)) bad.push('cjk');\n      if (!/^(russian|ukrainian|bulgarian|serbian|macedonian|belarusian|kazakh)/i.test(a.language) && /[\\u0400-\\u04FF]/.test(x1 + x2)) bad.push('cyrillic');\n      if (!bad.length) { c1 = x1; c2 = x2; source = 'llm'; ok = true; } else warn = 'llm_invalid: ' + bad.join(',');\n    } else warn = 'llm_unparsable';\n  } else warn = 'llm_failed: ' + String((ai && ai.error && (ai.error.message || JSON.stringify(ai.error))) || 'no response').slice(0, 200);\n  if (!ok) { // запасной вариант: призыв из TEXT-модуля на языке истории, но БЕЗ «Да»\n    c1 = String(story.cta_part1 || '').trim(); c2 = String(story.cta_part2 || '').trim(); source = 'keep_text_cta'; daPresent = false;\n  }\n}\nc1 = ensureArrow(c1); c2 = ensureArrow(c2);\nconst ok = !!c1 && !!c2;\nreturn [{ json: {\n  ok, mode: 'da', lang: a.language,\n  cta_part1: c1, cta_part2: c2, comment_tail: c2, part3_label: String(story.part3_label || ''),\n  meta: { module: 'cta.da', source, da_present: daPresent, model, tokens, duration_s: Math.round((Date.now() - a.t0) / 100) / 10, lang_key: a.lang_key, warning: warn, error: ok ? null : 'пустой призыв' }\n} }];\n"
+   },
+   "id": "93e9b1df-1e39-4445-b88a-31316a3e1781"
+  },
+  {
+   "name": "Sticky LEGO",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -220,
+    -340
+   ],
+   "parameters": {
+    "width": 620,
+    "height": 260,
+    "content": "## LEGO · cta.da\nВход: {story, lang, mode:\"da\"} → выход {ok, mode, lang, cta_part1, cta_part2, comment_tail, part3_label, meta}.\nПризыв «лайк + Да» (логика Code in JavaScript2 / Select CTA «original» из 4parts MjMH0).\nЯзыки ru/en/pl/uk/es — из словаря без LLM; остальные — перевод шаблона через OpenAI (gpt-5.6-luna), при сбое — призыв из TEXT без «Да» (meta.da_present=false).\nНичего не пишет в WP/FB/Baserow."
+   },
+   "id": "ceb3afee-8f32-4884-8fbf-185c6119c295"
+  }
+ ],
+ "connections": {
+  "Start": {
+   "main": [
+    [
+     {
+      "node": "CTA In",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CTA In": {
+   "main": [
+    [
+     {
+      "node": "Need LLM?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Need LLM?": {
+   "main": [
+    [
+     {
+      "node": "Da Input",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "CTA Out",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Da Input": {
+   "main": [
+    [
+     {
+      "node": "Da AI",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Da AI": {
+   "main": [
+    [
+     {
+      "node": "CTA Out",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "nodeGroups": [],
+ "settings": {
+  "executionTimeout": 600,
+  "executionOrder": "v1",
+  "callerPolicy": "workflowsFromSameOwner"
+ },
+ "staticData": null,
+ "pinData": null,
+ "meta": null,
+ "tags": [],
+ "shared": [
+  {
+   "role": "workflow:owner",
+   "workflowId": "hUxpu7FlNQ5vJlEW",
+   "projectId": "pyp5H9EpId9jYjXz",
+   "project": {
+    "id": "pyp5H9EpId9jYjXz",
+    "name": "Admin Admin <svemail2@gmail.com>",
+    "type": "personal",
+    "icon": null,
+    "description": null,
+    "customTelemetryTags": [],
+    "creatorId": "919d5807-9e71-42c2-9a9a-bf43427ffdb1",
+    "createdAt": "2025-05-02T10:02:50.447Z",
+    "updatedAt": "2025-05-02T10:04:24.743Z"
+   },
+   "createdAt": "2026-12-01T10:42:59.993Z",
+   "updatedAt": "2026-12-01T10:42:59.993Z"
+  }
+ ],
+ "activeVersion": {
+  "versionId": "a02bd740-e689-438c-bb34-f653a231c7b8",
+  "workflowId": "hUxpu7FlNQ5vJlEW",
+  "nodes": [
+   {
+    "name": "Start",
+    "type": "n8n-nodes-base.executeWorkflowTrigger",
+    "typeVersion": 1.1,
+    "position": [
+     -200,
+     0
+    ],
+    "parameters": {
+     "inputSource": "passthrough"
+    },
+    "id": "82f49f78-99b2-4858-8f95-537f617ac151"
+   },
+   {
+    "name": "CTA In",
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2,
+    "position": [
+     100,
+     0
+    ],
+    "parameters": {
+     "jsCode": "// LEGO cta.da вход: {story, lang, mode:'da'}. Без внешних записей.\nconst j = $input.first().json || {};\nconst story = j.story || j.body?.story;\nif (!story || typeof story !== 'object') throw new Error('cta.da: нет входа {story}');\nconst langRaw = String(j.lang || j.body?.lang || '').trim();\nif (!langRaw) throw new Error('cta.da: нет входа lang');\nconst mode = String(j.mode || 'da').trim().toLowerCase();\nif (mode !== 'da') throw new Error('cta.da: mode должен быть da, пришло ' + mode);\nconst _NAMES = { rus:'ru', russian:'ru', 'русский':'ru', eng:'en', english:'en', 'английский':'en', ge:'ka', geo:'ka', kat:'ka', georgian:'ka', 'грузинский':'ka', 'ქართული':'ka', ua:'uk', ukr:'uk', ukrainian:'uk', 'украинский':'uk', 'українська':'uk',\n  pol:'pl', polish:'pl', polski:'pl', 'польский':'pl', esp:'es', spanish:'es', 'español':'es', espanol:'es', 'испанский':'es', ger:'de', german:'de', deutsch:'de', 'немецкий':'de', fre:'fr', french:'fr', francais:'fr', 'французский':'fr',\n  ita:'it', italian:'it', italiano:'it', por:'pt', portuguese:'pt', 'português':'pt', portugues:'pt', rom:'ro', romanian:'ro', 'română':'ro', tur:'tr', turkish:'tr', arm:'hy', armenian:'hy', 'армянский':'hy', 'հայերեն':'hy',\n  kaz:'kk', kazakh:'kk', 'казахский':'kk', bel:'be', belarusian:'be', bul:'bg', bulgarian:'bg', srp:'sr', serbian:'sr', aze:'az', azerbaijani:'az', uzb:'uz', uzbek:'uz', heb:'he', hebrew:'he', ara:'ar', arabic:'ar', gre:'el', greek:'el',\n  hun:'hu', hungarian:'hu', hungerian:'hu', magyar:'hu' };\nconst _PREFIX = [['russ','ru'],['русс','ru'],['rus','ru'],['engl','en'],['англ','en'],['georg','ka'],['груз','ka'],['ქართ','ka'],['ukr','uk'],['укр','uk'],['pol','pl'],['поль','pl'],['span','es'],['espa','es'],['испа','es'],\n  ['germ','de'],['deut','de'],['неме','de'],['fren','fr'],['fran','fr'],['фран','fr'],['ital','it'],['итал','it'],['port','pt'],['порт','pt'],['rom','ro'],['rum','ro'],['рум','ro'],['turk','tr'],['tür','tr'],['тур','tr'],\n  ['arm','hy'],['арм','hy'],['հայ','hy'],['kaz','kk'],['каз','kk'],['bulg','bg'],['болг','bg'],['serb','sr'],['серб','sr'],['azer','az'],['азер','az'],['uzb','uz'],['узб','uz'],['czech','cs'],['чеш','cs'],['dutch','nl'],\n  ['hung','hu'],['венг','hu'],['greek','el'],['греч','el'],['hebr','he'],['иврит','he'],['arab','ar'],['араб','ar'],['finn','fi'],['swed','sv'],['lith','lt'],['latv','lv'],['eston','et'],['croat','hr'],['slovak','sk'],['slovene','sl'],['alban','sq']];\nconst langKey = (raw) => { const s = String(raw || '').trim().toLowerCase(); if (!s) return ''; if (_NAMES[s]) return _NAMES[s]; if (/^[a-z]{2}$/.test(s)) return s; for (const [p, k] of _PREFIX) if (s.startsWith(p)) return k; return ''; };\nconst key = langKey(langRaw) || langRaw.toLowerCase().slice(0, 2);\nconst NAMES = {\"ge\": \"Georgian\", \"gr\": \"Greek\", \"cz\": \"Czech\", \"se\": \"Swedish\", \"dk\": \"Danish\", \"ee\": \"Estonian\", \"am\": \"Armenian\", \"by\": \"Belarusian\", \"kz\": \"Kazakh\", \"ru\": \"Russian\", \"russian\": \"Russian\", \"en\": \"English\", \"english\": \"English\", \"uk\": \"Ukrainian\", \"ukrainian\": \"Ukrainian\", \"ua\": \"Ukrainian\", \"pl\": \"Polish\", \"polish\": \"Polish\", \"es\": \"Spanish\", \"spanish\": \"Spanish\", \"pt\": \"Portuguese\", \"portuguese\": \"Portuguese\", \"it\": \"Italian\", \"italian\": \"Italian\", \"de\": \"German\", \"german\": \"German\", \"germany\": \"German\", \"fr\": \"French\", \"french\": \"French\", \"france\": \"French\", \"ro\": \"Romanian\", \"romanian\": \"Romanian\", \"romunian\": \"Romanian\", \"tr\": \"Turkish\", \"turkish\": \"Turkish\", \"cs\": \"Czech\", \"czech\": \"Czech\", \"bg\": \"Bulgarian\", \"bulgarian\": \"Bulgarian\", \"hu\": \"Hungarian\", \"hungarian\": \"Hungarian\", \"hungerian\": \"Hungarian\", \"ka\": \"Georgian\", \"georgian\": \"Georgian\", \"hy\": \"Armenian\", \"armenian\": \"Armenian\", \"sr\": \"Serbian\", \"serbian\": \"Serbian\", \"el\": \"Greek\", \"greek\": \"Greek\", \"nl\": \"Dutch\", \"dutch\": \"Dutch\", \"sk\": \"Slovak\", \"slovak\": \"Slovak\", \"hr\": \"Croatian\", \"croatian\": \"Croatian\", \"lt\": \"Lithuanian\", \"lv\": \"Latvian\", \"et\": \"Estonian\", \"fi\": \"Finnish\", \"sv\": \"Swedish\", \"da\": \"Danish\", \"no\": \"Norwegian\", \"kk\": \"Kazakh\", \"az\": \"Azerbaijani\", \"uz\": \"Uzbek\", \"he\": \"Hebrew\", \"ar\": \"Arabic\", \"be\": \"Belarusian\"};\nconst language = NAMES[langRaw.toLowerCase()] || NAMES[key] || langRaw;\n// Запасные пакеты «Да» (из Code in JavaScript2 генератора 4parts MjMH0; без подстановки имени героя: «историю Анна» ломало падеж)\nconst T = {\n  ru: { p1: [\n      '❤️ Спасибо, что дочитали эту часть истории.\\n\\nПродолжение ждёт вас в первом комментарии. 👇\\nЕсли комментарий не появился сразу, нажмите «Показать все комментарии».\\nЕсли хотите узнать, что было дальше, поставьте лайк и напишите «Да».',\n      '❤️ Спасибо, что остались до самого напряжённого момента.\\n\\nПродолжение уже в первом комментарии. 👇\\nЕсли его не видно, нажмите «Показать все комментарии».\\nХотите финал — поставьте лайк и напишите «Да».'],\n    p2: '❤️ Спасибо, что дочитали! Если готовы узнать финал, поставьте лайк и напишите «Да» 👇' },\n  en: { p1: [\n      '❤️ Thank you for staying with this story this far.\\n\\nThe continuation is waiting in the first comment. 👇\\nIf it does not appear right away, tap \"Show all comments.\"\\nIf you want to know what happened next, leave a like and write \"Yes\" below.',\n      '❤️ Thank you for reading up to this moment.\\n\\nThe rest is already in the first comment. 👇\\nIf you cannot see it, tap \"Show all comments.\"\\nWant the ending? Leave a like and write \"Yes\".'],\n    p2: '❤️ Thank you for reading! If you are ready for the ending, leave a like and write \"Yes\" 👇' },\n  pl: { p1: ['❤️ Dziękuję, że dotarłeś aż do tego momentu.\\n\\nDalszy ciąg czeka w pierwszym komentarzu. 👇\\nJeśli nie pojawił się od razu, kliknij „Pokaż wszystkie komentarze\".\\nJeśli chcesz poznać ciąg dalszy, zostaw lajka i napisz „Tak\".'],\n    p2: '❤️ Dziękuję za przeczytanie! Jeśli chcesz poznać zakończenie, zostaw lajka i napisz „Tak\" 👇' },\n  uk: { p1: ['❤️ Дякую, що дочитали до цього моменту.\\n\\nПродовження чекає в першому коментарі. 👇\\nЯкщо коментар не з\\'явився одразу, натисніть «Показати всі коментарі».\\nЯкщо хочете дізнатися, що було далі, поставте лайк і напишіть «Так».'],\n    p2: '❤️ Дякую, що дочитали! Якщо готові дізнатися фінал, поставте лайк і напишіть «Так» 👇' },\n  es: { p1: ['❤️ Gracias por acompañar esta historia hasta aquí.\\n\\nLa continuación te espera en el primer comentario. 👇\\nSi no aparece de inmediato, toca \"Ver todos los comentarios\".\\nSi quieres saber qué pasó después, deja un like y escribe \"Sí\".'],\n    p2: '❤️ ¡Gracias por leer! Si quieres conocer el final, deja un like y escribe \"Sí\" 👇' }\n};\nconst pick = (arr) => arr[Math.floor(Math.random() * arr.length)];\nconst pack = T[key];\nconst seed1 = pick(T.ru.p1), seed2 = T.ru.p2;\nreturn [{ json: { t0: Date.now(), story, lang_raw: langRaw, lang_key: key, language, need_llm: !pack,\n  cta_part1: pack ? pick(pack.p1) : '', cta_part2: pack ? pack.p2 : '', source: pack ? 'dict' : 'pending_llm', seed1, seed2 } }];\n"
+    },
+    "id": "c31c6ed5-03b5-4849-a386-d5e294e3a819"
+   },
+   {
+    "name": "Need LLM?",
+    "type": "n8n-nodes-base.if",
+    "typeVersion": 2.2,
+    "position": [
+     400,
+     0
+    ],
+    "parameters": {
+     "conditions": {
+      "options": {
+       "caseSensitive": true,
+       "leftValue": "",
+       "typeValidation": "loose"
+      },
+      "conditions": [
+       {
+        "id": "n1",
+        "leftValue": "={{ $json.need_llm }}",
+        "rightValue": true,
+        "operator": {
+         "type": "boolean",
+         "operation": "true",
+         "singleValue": true
+        }
+       }
+      ],
+      "combinator": "and"
+     },
+     "looseTypeValidation": true,
+     "options": {}
+    },
+    "id": "aae0d856-7cb7-4172-8ea7-1727551d0f99"
+   },
+   {
+    "name": "Da Input",
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2,
+    "position": [
+     700,
+     200
+    ],
+    "parameters": {
+     "jsCode": "// запрос перевода шаблона «Да» на язык истории (только для языков вне словаря)\nconst a = $('CTA In').first().json;\nconst SYS = 'You adapt two short social-media call-to-action blocks into the target language. Output ONLY a JSON object {\"cta_part1\":\"...\",\"cta_part2\":\"...\"} with no markdown and no comments.\\nRules:\\n- Translate naturally into the target language, as a native editor would write it, not word by word.\\n- Keep every emoji exactly as many times and in the same places (❤️ at the start, 👇 where it is).\\n- Keep the line structure of cta_part1 exactly: 5 lines with one empty line after the first line.\\n- Keep all four meaning steps of cta_part1: thanks; where the continuation is (first comment); what to do if the comment is not visible (tap \"Show all comments\" - use the real Facebook UI wording of the target language); ask to leave a like and write the confirmation word. The word «Да» (Yes) must become the natural short word for Yes in the target language, in quotation marks of that language.\\n- cta_part2 is one line, same idea (ready for the ending: like and write Yes), ends with 👇.\\n- No links, no hashtags, no foreign scripts, no explanations.';\nconst user = 'Target language: ' + a.language + '\\n\\ncta_part1 (Russian template):\\n' + a.seed1 + '\\n\\ncta_part2 (Russian template):\\n' + a.seed2;\nreturn [{ json: { body: { model: 'gpt-5.6-luna', max_output_tokens: 3000, input: [ { role: 'system', content: SYS }, { role: 'user', content: user } ] } } }];\n"
+    },
+    "id": "96f6b208-5807-4ea4-9327-d5646065ab6c"
+   },
+   {
+    "name": "Da AI",
+    "type": "n8n-nodes-base.httpRequest",
+    "typeVersion": 4.2,
+    "retryOnFail": true,
+    "maxTries": 2,
+    "waitBetweenTries": 3000,
+    "onError": "continueRegularOutput",
+    "position": [
+     1000,
+     200
+    ],
+    "parameters": {
+     "method": "POST",
+     "url": "https://api.openai.com/v1/responses",
+     "authentication": "predefinedCredentialType",
+     "nodeCredentialType": "openAiApi",
+     "sendBody": true,
+     "specifyBody": "json",
+     "jsonBody": "={{ JSON.stringify($json.body) }}",
+     "options": {
+      "timeout": 120000
+     }
+    },
+    "credentials": {
+     "openAiApi": {
+      "id": "LxJl5BNYD3w1oDoL",
+      "name": "Sergey_api"
+     }
+    },
+    "id": "1b599534-51d8-41f8-9b6d-1f5891230b90"
+   },
+   {
+    "name": "CTA Out",
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2,
+    "position": [
+     1300,
+     0
+    ],
+    "parameters": {
+     "jsCode": "// LEGO cta.da выход: {ok, mode, lang, cta_part1, cta_part2, comment_tail, part3_label, meta}\nconst a = $('CTA In').first().json;\nconst story = a.story;\nconst CJK = /[\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af]/;\nfunction textOf(r) { try { return (r.output || []).filter(o => o.type === 'message').map(o => (o.content || []).map(c => c.text || '').join('')).join('\\n'); } catch (e) { return ''; } }\nconst ensureArrow = (t) => {\n  t = String(t || '').trim();\n  if (t.includes('👇')) return t;\n  const lines = t.split('\\n'); const idx = lines.findIndex((l, i) => i > 0 && l.trim().length > 0);\n  if (idx > 0) { lines[idx] = lines[idx].trimEnd() + ' 👇'; return lines.join('\\n'); }\n  return t + ' 👇';\n};\nlet c1 = a.cta_part1, c2 = a.cta_part2, source = a.source, model = null, tokens = 0, warn = null, daPresent = true;\nif (a.need_llm) {\n  let ai = null; try { ai = $('Da AI').first().json; } catch (e) {}\n  let ok = false;\n  if (ai && !ai.error) {\n    tokens = (ai.usage && ai.usage.total_tokens) || 0; model = ai.model || 'gpt-5.6-luna';\n    let t = textOf(ai).replace(/^```[a-z]*\\n?/i, '').replace(/```$/, '').trim();\n    let o = null; try { o = JSON.parse(t); } catch (e) { const m = t.match(/\\{[\\s\\S]*\\}/); if (m) { try { o = JSON.parse(m[0]); } catch (e2) {} } }\n    if (o && typeof o.cta_part1 === 'string' && typeof o.cta_part2 === 'string') {\n      const x1 = o.cta_part1.replace(/\\r\\n?/g, '\\n').trim(), x2 = o.cta_part2.replace(/\\r\\n?/g, '\\n').trim();\n      const cjkLang = /^(chinese|japanese|korean)/i.test(a.language);\n      const bad = [];\n      if (x1.split('\\n').filter(s => s.trim()).length < 3) bad.push('cta1_lines');\n      if (!x1.includes('👇') || !x1.includes('❤')) bad.push('cta1_emoji');\n      if (!x2.includes('👇')) bad.push('cta2_emoji');\n      if (x1.length > 700 || x2.length > 300 || x2.length < 15) bad.push('len');\n      if (/https?:\\/\\/|www\\./i.test(x1 + x2)) bad.push('url');\n      if (!cjkLang && CJK.test(x1 + x2)) bad.push('cjk');\n      if (!/^(russian|ukrainian|bulgarian|serbian|macedonian|belarusian|kazakh)/i.test(a.language) && /[\\u0400-\\u04FF]/.test(x1 + x2)) bad.push('cyrillic');\n      if (!bad.length) { c1 = x1; c2 = x2; source = 'llm'; ok = true; } else warn = 'llm_invalid: ' + bad.join(',');\n    } else warn = 'llm_unparsable';\n  } else warn = 'llm_failed: ' + String((ai && ai.error && (ai.error.message || JSON.stringify(ai.error))) || 'no response').slice(0, 200);\n  if (!ok) { // запасной вариант: призыв из TEXT-модуля на языке истории, но БЕЗ «Да»\n    c1 = String(story.cta_part1 || '').trim(); c2 = String(story.cta_part2 || '').trim(); source = 'keep_text_cta'; daPresent = false;\n  }\n}\nc1 = ensureArrow(c1); c2 = ensureArrow(c2);\nconst ok = !!c1 && !!c2;\nreturn [{ json: {\n  ok, mode: 'da', lang: a.language,\n  cta_part1: c1, cta_part2: c2, comment_tail: c2, part3_label: String(story.part3_label || ''),\n  meta: { module: 'cta.da', source, da_present: daPresent, model, tokens, duration_s: Math.round((Date.now() - a.t0) / 100) / 10, lang_key: a.lang_key, warning: warn, error: ok ? null : 'пустой призыв' }\n} }];\n"
+    },
+    "id": "93e9b1df-1e39-4445-b88a-31316a3e1781"
+   },
+   {
+    "name": "Sticky LEGO",
+    "type": "n8n-nodes-base.stickyNote",
+    "typeVersion": 1,
+    "position": [
+     -220,
+     -340
+    ],
+    "parameters": {
+     "width": 620,
+     "height": 260,
+     "content": "## LEGO · cta.da\nВход: {story, lang, mode:\"da\"} → выход {ok, mode, lang, cta_part1, cta_part2, comment_tail, part3_label, meta}.\nПризыв «лайк + Да» (логика Code in JavaScript2 / Select CTA «original» из 4parts MjMH0).\nЯзыки ru/en/pl/uk/es — из словаря без LLM; остальные — перевод шаблона через OpenAI (gpt-5.6-luna), при сбое — призыв из TEXT без «Да» (meta.da_present=false).\nНичего не пишет в WP/FB/Baserow."
+    },
+    "id": "ceb3afee-8f32-4884-8fbf-185c6119c295"
+   }
+  ],
+  "connections": {
+   "Start": {
+    "main": [
+     [
+      {
+       "node": "CTA In",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "CTA In": {
+    "main": [
+     [
+      {
+       "node": "Need LLM?",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "Need LLM?": {
+    "main": [
+     [
+      {
+       "node": "Da Input",
+       "type": "main",
+       "index": 0
+      }
+     ],
+     [
+      {
+       "node": "CTA Out",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "Da Input": {
+    "main": [
+     [
+      {
+       "node": "Da AI",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   },
+   "Da AI": {
+    "main": [
+     [
+      {
+       "node": "CTA Out",
+       "type": "main",
+       "index": 0
+      }
+     ]
+    ]
+   }
+  },
+  "nodeGroups": [],
+  "authors": "Admin Admin",
+  "name": null,
+  "description": null,
+  "autosaved": false,
+  "createdAt": "2026-12-01T10:42:59.993Z",
+  "updatedAt": "2026-12-01T10:42:59.993Z",
+  "workflowPublishHistory": [
+   {
+    "id": 11222,
+    "workflowId": "hUxpu7FlNQ5vJlEW",
+    "versionId": "a02bd740-e689-438c-bb34-f653a231c7b8",
+    "event": "activated",
+    "userId": "919d5807-9e71-42c2-9a9a-bf43427ffdb1",
+    "createdAt": "2026-12-01T10:43:01.237Z"
+   }
+  ]
+ }
+}

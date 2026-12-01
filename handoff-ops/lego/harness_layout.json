@@ -1,0 +1,123 @@
+{
+ "name": "LEGO · test harness layout",
+ "nodes": [
+  {
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "webhookId": "7d2c0000-0000-4000-8000-00000000a1b6",
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "lego-std-test-layout",
+    "responseMode": "lastNode",
+    "responseData": "firstEntryJson",
+    "options": {}
+   },
+   "id": "a11aa6d7-2171-450f-8ef8-b2f373afc18b",
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Input",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "99940f9a-3697-4175-b712-e2b3b4cab6b5",
+       "name": "story",
+       "value": "={{ $json.body.input.story }}",
+       "type": "object"
+      },
+      {
+       "id": "85cb87c5-b657-49d6-aeb7-e8e02146e5c4",
+       "name": "cta",
+       "value": "={{ $json.body.input.cta }}",
+       "type": "object"
+      },
+      {
+       "id": "b073021f-d2cb-490f-8a72-64a14b0099e1",
+       "name": "lang",
+       "value": "={{ $json.body.input.lang }}",
+       "type": "string"
+      },
+      {
+       "id": "03a2d6c6-dd92-4a37-a58c-e1bc8e65c61a",
+       "name": "part4_url",
+       "value": "={{ $json.body.input.part4_url }}",
+       "type": "string"
+      },
+      {
+       "id": "d96cbeff-c290-4638-b790-653fd0cad6f4",
+       "name": "part13_url",
+       "value": "={{ $json.body.input.part13_url }}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "3c1aa078-ddc0-4137-9e29-afc541ccf73b",
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "name": "Run module",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "oYfcY9kK92NdGxOz",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "36a9994d-f3ec-4dde-9624-73c016f852ac",
+   "position": [
+    480,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Input",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Input": {
+   "main": [
+    [
+     {
+      "node": "Run module",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "executionTimeout": 600,
+  "callerPolicy": "workflowsFromSameOwner"
+ }
+}

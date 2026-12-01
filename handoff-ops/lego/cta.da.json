@@ -1,0 +1,1420 @@
+{
+ "name": "LEGO · cta.da [std]",
+ "nodes": [
+  {
+   "name": "Start",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "parameters": {
+    "inputSource": "passthrough"
+   },
+   "id": "daa34c17-d71c-47bb-abb3-e2bde8c7d8d1",
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "In",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "35b8ac06-1796-409a-ad96-9daa48e7dfe3",
+       "name": "story",
+       "value": "={{ $json.story }}",
+       "type": "object"
+      },
+      {
+       "id": "11379ce1-7061-4fa5-8ff3-368b62076c4b",
+       "name": "lang_raw",
+       "value": "={{ String($json.lang||'').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "e3cf6707-a596-4132-bf4f-e620c40c9392",
+       "name": "lang_l",
+       "value": "={{ String($json.lang||'').trim().toLowerCase() }}",
+       "type": "string"
+      },
+      {
+       "id": "b3cfdea4-a23f-4cd8-bd8e-43605a8f3144",
+       "name": "mode",
+       "value": "={{ String($json.mode||'da').trim().toLowerCase() }}",
+       "type": "string"
+      },
+      {
+       "id": "3bc028aa-6649-4a18-89fe-a7c1f7b0ec89",
+       "name": "t0",
+       "value": "={{ $now.toMillis() }}",
+       "type": "number"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "becb58fe-83f9-4870-a99c-d428f45105c3",
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "name": "Input OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "a6289a5c-e48c-4ef7-acbd-68e774824373",
+       "leftValue": "={{ typeof $json.story }}",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       },
+       "rightValue": "object"
+      },
+      {
+       "id": "30464457-762d-4004-8c44-284112a0b74d",
+       "leftValue": "={{ $json.lang_raw }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "301b4705-d786-4bdc-bda2-3e19fbf83409",
+       "leftValue": "={{ $json.mode }}",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       },
+       "rightValue": "da"
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "826a740c-f726-4110-8f85-c9efe72ec375",
+   "position": [
+    480,
+    0
+   ]
+  },
+  {
+   "name": "CTA Fail",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "5df4854a-5e87-4aa7-bd2a-bcdd0b72c2d5",
+       "name": "ok",
+       "value": "={{ false }}",
+       "type": "boolean"
+      },
+      {
+       "id": "7a99960d-3c78-41d6-8393-2c3da01dd0c7",
+       "name": "mode",
+       "value": "da",
+       "type": "string"
+      },
+      {
+       "id": "b37dd681-6c9f-494c-9648-c8e4502b1ad7",
+       "name": "meta",
+       "value": "={{ { module:'cta.da', error:'нужны story, lang и mode=da', duration_s:null } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "e116712e-b92c-4f1a-91ce-4500443c02f4",
+   "position": [
+    720,
+    0
+   ]
+  },
+  {
+   "name": "Language",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "fdbe4b35-4e07-4d81-a8c3-5d7133221ebe",
+          "leftValue": "={{ $json.lang_l }}",
+          "operator": {
+           "type": "string",
+           "operation": "regex"
+          },
+          "rightValue": "^(ru|rus|russian|русский|русс.*)$"
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "ru"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "a57bf289-b384-4c09-91bc-8dbd6ee08e99",
+          "leftValue": "={{ $json.lang_l }}",
+          "operator": {
+           "type": "string",
+           "operation": "regex"
+          },
+          "rightValue": "^(en|eng|english|английский|англ.*)$"
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "en"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "40cbc0cc-7286-4ecc-b77c-a85215680477",
+          "leftValue": "={{ $json.lang_l }}",
+          "operator": {
+           "type": "string",
+           "operation": "regex"
+          },
+          "rightValue": "^(pl|pol|polish|polski|поль.*)$"
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "pl"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "88d4befd-0329-476c-a868-ff8ec1238ff7",
+          "leftValue": "={{ $json.lang_l }}",
+          "operator": {
+           "type": "string",
+           "operation": "regex"
+          },
+          "rightValue": "^(uk|ua|ukr|ukrainian|украинский|українська|укр.*)$"
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "uk"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": false,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "e1ddde46-c213-4774-8a13-3d3d4928f149",
+          "leftValue": "={{ $json.lang_l }}",
+          "operator": {
+           "type": "string",
+           "operation": "regex"
+          },
+          "rightValue": "^(es|esp|spanish|español|espanol|испанский|испа.*)$"
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "es"
+      }
+     ]
+    },
+    "looseTypeValidation": true,
+    "options": {
+     "fallbackOutput": "extra"
+    }
+   },
+   "id": "09d9a401-9233-40be-b57a-bdd98a90d65a",
+   "position": [
+    960,
+    0
+   ]
+  },
+  {
+   "name": "Dict ru",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "9839efa9-3371-4130-8b0b-428583498343",
+       "name": "lang_key",
+       "value": "ru",
+       "type": "string"
+      },
+      {
+       "id": "4ff514cc-e514-4960-ad12-8c076e158cc1",
+       "name": "language",
+       "value": "Russian",
+       "type": "string"
+      },
+      {
+       "id": "413fe2e7-70d1-4ec2-9584-34f9a8047dd0",
+       "name": "cta_part1",
+       "value": "={{ [\"❤️ Спасибо, что дочитали эту часть истории.\\n\\nПродолжение ждёт вас в первом комментарии. 👇\\nЕсли комментарий не появился сразу, нажмите «Показать все комментарии».\\nЕсли хотите узнать, что было дальше, поставьте лайк и напишите «Да».\", \"❤️ Спасибо, что остались до самого напряжённого момента.\\n\\nПродолжение уже в первом комментарии. 👇\\nЕсли его не видно, нажмите «Показать все комментарии».\\nХотите финал — поставьте лайк и напишите «Да».\"][ $now.toMillis() % 2 ] }}",
+       "type": "string"
+      },
+      {
+       "id": "1af79a53-c053-45c0-b3a2-248d57700793",
+       "name": "cta_part2",
+       "value": "=❤️ Спасибо, что дочитали! Если готовы узнать финал, поставьте лайк и напишите «Да» 👇",
+       "type": "string"
+      },
+      {
+       "id": "c730ccbc-dcfa-40cb-aabd-84a083e9065a",
+       "name": "source",
+       "value": "dict",
+       "type": "string"
+      },
+      {
+       "id": "036b0cd9-2444-4494-8b81-75513c227c92",
+       "name": "da_present",
+       "value": "={{ true }}",
+       "type": "boolean"
+      },
+      {
+       "id": "ec66c3a9-9c55-4823-b7f7-18ece8b37544",
+       "name": "warning",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "a6013a7e-0fe6-40e9-90b1-0fa6156b0f7b",
+   "position": [
+    1200,
+    0
+   ]
+  },
+  {
+   "name": "Dict en",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "71bb1ae8-5852-422a-93a1-dc4349e7af30",
+       "name": "lang_key",
+       "value": "en",
+       "type": "string"
+      },
+      {
+       "id": "5471b79a-e02e-4c6e-9235-c3f8d4002c01",
+       "name": "language",
+       "value": "English",
+       "type": "string"
+      },
+      {
+       "id": "963dafd7-6257-457d-8b3d-f6ea2286b4a1",
+       "name": "cta_part1",
+       "value": "={{ [\"❤️ Thank you for staying with this story this far.\\n\\nThe continuation is waiting in the first comment. 👇\\nIf it does not appear right away, tap \\\"Show all comments.\\\"\\nIf you want to know what happened next, leave a like and write \\\"Yes\\\" below.\", \"❤️ Thank you for reading up to this moment.\\n\\nThe rest is already in the first comment. 👇\\nIf you cannot see it, tap \\\"Show all comments.\\\"\\nWant the ending? Leave a like and write \\\"Yes\\\".\"][ $now.toMillis() % 2 ] }}",
+       "type": "string"
+      },
+      {
+       "id": "1c36b54d-2389-4cc1-ba0d-d053c65ab174",
+       "name": "cta_part2",
+       "value": "=❤️ Thank you for reading! If you are ready for the ending, leave a like and write \"Yes\" 👇",
+       "type": "string"
+      },
+      {
+       "id": "588a13f2-9daa-410e-bbfd-72728bbc1150",
+       "name": "source",
+       "value": "dict",
+       "type": "string"
+      },
+      {
+       "id": "aaebc18f-19fd-450c-90d5-fc01b7a3f080",
+       "name": "da_present",
+       "value": "={{ true }}",
+       "type": "boolean"
+      },
+      {
+       "id": "0c52f19c-012e-4ea8-9c6b-511a3e668f8e",
+       "name": "warning",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "760195e2-64a7-43b6-8532-cf6dc71d96b7",
+   "position": [
+    1440,
+    0
+   ]
+  },
+  {
+   "name": "Dict pl",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a950b633-c888-4911-bedb-8689c174989c",
+       "name": "lang_key",
+       "value": "pl",
+       "type": "string"
+      },
+      {
+       "id": "b340c30c-dd7d-4339-9103-4d0d7790f65f",
+       "name": "language",
+       "value": "Polish",
+       "type": "string"
+      },
+      {
+       "id": "695d554e-d0ff-47c0-8183-e9fbb30e2620",
+       "name": "cta_part1",
+       "value": "=❤️ Dziękuję, że dotarłeś aż do tego momentu.\n\nDalszy ciąg czeka w pierwszym komentarzu. 👇\nJeśli nie pojawił się od razu, kliknij „Pokaż wszystkie komentarze\".\nJeśli chcesz poznać ciąg dalszy, zostaw lajka i napisz „Tak\".",
+       "type": "string"
+      },
+      {
+       "id": "280984c5-61b3-4e4b-957d-75b6570d1b3f",
+       "name": "cta_part2",
+       "value": "=❤️ Dziękuję za przeczytanie! Jeśli chcesz poznać zakończenie, zostaw lajka i napisz „Tak\" 👇",
+       "type": "string"
+      },
+      {
+       "id": "5556ccde-ac57-4348-905d-c5b9cc5b84e1",
+       "name": "source",
+       "value": "dict",
+       "type": "string"
+      },
+      {
+       "id": "cd3d66cd-2792-46d8-8fd6-51de942fc72b",
+       "name": "da_present",
+       "value": "={{ true }}",
+       "type": "boolean"
+      },
+      {
+       "id": "46168b67-c57b-4d8b-84fa-7b6df8a3ab50",
+       "name": "warning",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "1ea06d94-dbca-4ed9-9bb0-0706cad71e40",
+   "position": [
+    1680,
+    0
+   ]
+  },
+  {
+   "name": "Dict uk",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "3173fd10-b66a-4b8a-bf7b-6c2a5a799e38",
+       "name": "lang_key",
+       "value": "uk",
+       "type": "string"
+      },
+      {
+       "id": "5e6b6a4d-a079-4f96-a9a2-cb6867364191",
+       "name": "language",
+       "value": "Ukrainian",
+       "type": "string"
+      },
+      {
+       "id": "39294204-6323-4b65-b11c-57a5c242c534",
+       "name": "cta_part1",
+       "value": "=❤️ Дякую, що дочитали до цього моменту.\n\nПродовження чекає в першому коментарі. 👇\nЯкщо коментар не з'явився одразу, натисніть «Показати всі коментарі».\nЯкщо хочете дізнатися, що було далі, поставте лайк і напишіть «Так».",
+       "type": "string"
+      },
+      {
+       "id": "a7599c92-d797-4503-9767-58bb3aef4259",
+       "name": "cta_part2",
+       "value": "=❤️ Дякую, що дочитали! Якщо готові дізнатися фінал, поставте лайк і напишіть «Так» 👇",
+       "type": "string"
+      },
+      {
+       "id": "b0b0a971-8c9e-4635-8370-a15c41de53d3",
+       "name": "source",
+       "value": "dict",
+       "type": "string"
+      },
+      {
+       "id": "d95e0eb2-f679-44b9-8db8-edef75f9e8b3",
+       "name": "da_present",
+       "value": "={{ true }}",
+       "type": "boolean"
+      },
+      {
+       "id": "19231a40-e58c-4ade-b14d-de8c9f6b273a",
+       "name": "warning",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "8933e37a-ade6-4f66-b1a0-4f8e116242f7",
+   "position": [
+    1920,
+    0
+   ]
+  },
+  {
+   "name": "Dict es",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "ca629cd6-1339-400e-9ed2-3c4827ebd6f1",
+       "name": "lang_key",
+       "value": "es",
+       "type": "string"
+      },
+      {
+       "id": "e4524967-2521-4edc-93ac-dd20fc693374",
+       "name": "language",
+       "value": "Spanish",
+       "type": "string"
+      },
+      {
+       "id": "02d1996d-4def-4926-bfe3-84533d38dcfa",
+       "name": "cta_part1",
+       "value": "=❤️ Gracias por acompañar esta historia hasta aquí.\n\nLa continuación te espera en el primer comentario. 👇\nSi no aparece de inmediato, toca \"Ver todos los comentarios\".\nSi quieres saber qué pasó después, deja un like y escribe \"Sí\".",
+       "type": "string"
+      },
+      {
+       "id": "807b4fff-9401-4e51-a017-747746047953",
+       "name": "cta_part2",
+       "value": "=❤️ ¡Gracias por leer! Si quieres conocer el final, deja un like y escribe \"Sí\" 👇",
+       "type": "string"
+      },
+      {
+       "id": "2b2fd286-cdcc-4cac-a93f-8b213869318d",
+       "name": "source",
+       "value": "dict",
+       "type": "string"
+      },
+      {
+       "id": "212a0f98-ad57-42b6-8518-3022173b69d9",
+       "name": "da_present",
+       "value": "={{ true }}",
+       "type": "boolean"
+      },
+      {
+       "id": "9130cbe4-eb86-4d01-a32c-2d3802339a53",
+       "name": "warning",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "b037b91c-f8a1-487e-92e9-f7cc5a597e9e",
+   "position": [
+    2160,
+    0
+   ]
+  },
+  {
+   "name": "Prep LLM",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "617007f8-a73c-49cb-9f74-cd2f69d3e3f2",
+       "name": "lang_key",
+       "value": "={{ $json.lang_l.slice(0,2) }}",
+       "type": "string"
+      },
+      {
+       "id": "21944ae9-8fab-4354-b17a-1594507717d9",
+       "name": "language",
+       "value": "={{ ({\"ge\": \"Georgian\", \"gr\": \"Greek\", \"cz\": \"Czech\", \"se\": \"Swedish\", \"dk\": \"Danish\", \"ee\": \"Estonian\", \"am\": \"Armenian\", \"by\": \"Belarusian\", \"kz\": \"Kazakh\", \"pt\": \"Portuguese\", \"portuguese\": \"Portuguese\", \"it\": \"Italian\", \"italian\": \"Italian\", \"de\": \"German\", \"german\": \"German\", \"germany\": \"German\", \"fr\": \"French\", \"french\": \"French\", \"france\": \"French\", \"ro\": \"Romanian\", \"romanian\": \"Romanian\", \"romunian\": \"Romanian\", \"tr\": \"Turkish\", \"turkish\": \"Turkish\", \"cs\": \"Czech\", \"czech\": \"Czech\", \"bg\": \"Bulgarian\", \"bulgarian\": \"Bulgarian\", \"hu\": \"Hungarian\", \"hungarian\": \"Hungarian\", \"hungerian\": \"Hungarian\", \"ka\": \"Georgian\", \"georgian\": \"Georgian\", \"hy\": \"Armenian\", \"armenian\": \"Armenian\", \"sr\": \"Serbian\", \"serbian\": \"Serbian\", \"el\": \"Greek\", \"greek\": \"Greek\", \"nl\": \"Dutch\", \"dutch\": \"Dutch\", \"sk\": \"Slovak\", \"slovak\": \"Slovak\", \"hr\": \"Croatian\", \"croatian\": \"Croatian\", \"lt\": \"Lithuanian\", \"lv\": \"Latvian\", \"et\": \"Estonian\", \"fi\": \"Finnish\", \"sv\": \"Swedish\", \"da\": \"Danish\", \"no\": \"Norwegian\", \"kk\": \"Kazakh\", \"az\": \"Azerbaijani\", \"uz\": \"Uzbek\", \"he\": \"Hebrew\", \"ar\": \"Arabic\", \"be\": \"Belarusian\"})[$json.lang_l] || $json.lang_raw }}",
+       "type": "string"
+      },
+      {
+       "id": "8a251529-8f5d-4075-89d5-b1aabd375ed9",
+       "name": "seed1",
+       "value": "=❤️ Спасибо, что дочитали эту часть истории.\n\nПродолжение ждёт вас в первом комментарии. 👇\nЕсли комментарий не появился сразу, нажмите «Показать все комментарии».\nЕсли хотите узнать, что было дальше, поставьте лайк и напишите «Да».",
+       "type": "string"
+      },
+      {
+       "id": "3793c602-5bab-40cd-935b-352ed2c03bb3",
+       "name": "seed2",
+       "value": "=❤️ Спасибо, что дочитали! Если готовы узнать финал, поставьте лайк и напишите «Да» 👇",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "5824f061-f3cb-4a37-a67d-cfdec791835a",
+   "position": [
+    2400,
+    0
+   ]
+  },
+  {
+   "name": "Da AI",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "gpt-5.6-luna",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "You adapt two short social-media call-to-action blocks into the target language. Output ONLY a JSON object {\"cta_part1\":\"...\",\"cta_part2\":\"...\"} with no markdown and no comments.\nRules:\n- Translate naturally into the target language, as a native editor would write it, not word by word.\n- Keep every emoji exactly as many times and in the same places (❤️ at the start, 👇 where it is).\n- Keep the line structure of cta_part1 exactly: 5 lines with one empty line after the first line.\n- Keep all four meaning steps of cta_part1: thanks; where the continuation is (first comment); what to do if the comment is not visible (tap \"Show all comments\" - use the real Facebook UI wording of the target language); ask to leave a like and write the confirmation word. The word «Да» (Yes) must become the natural short word for Yes in the target language, in quotation marks of that language.\n- cta_part2 is one line, same idea (ready for the ending: like and write Yes), ends with 👇.\n- No links, no hashtags, no foreign scripts, no explanations."
+      },
+      {
+       "content": "=Target language: {{ $json.language }}\n\ncta_part1 (Russian template):\n{{ $json.seed1 }}\n\ncta_part2 (Russian template):\n{{ $json.seed2 }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": 3000,
+     "textFormat": {
+      "textOptions": {
+       "type": "json_schema",
+       "name": "cta_da",
+       "schema": "{\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"cta_part1\", \"cta_part2\"], \"properties\": {\"cta_part1\": {\"type\": \"string\"}, \"cta_part2\": {\"type\": \"string\"}}}",
+       "strict": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "70e310c8-2b2b-4cb6-b878-4714456b1757",
+   "position": [
+    2640,
+    0
+   ]
+  },
+  {
+   "name": "Parse AI",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "4944286d-39aa-4727-b769-48a2ab877acb",
+       "name": "x1",
+       "value": "={{ (()=>{const t=($json.output||[]).find(o=>o.type==='message').content.find(c=>c.type==='output_text').text;return typeof t==='string'?JSON.parse(t):t})().cta_part1.replace(/\\r\\n?/g,'\\n').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "5e020deb-f21e-4ac4-b84c-db1d6858f2b4",
+       "name": "x2",
+       "value": "={{ (()=>{const t=($json.output||[]).find(o=>o.type==='message').content.find(c=>c.type==='output_text').text;return typeof t==='string'?JSON.parse(t):t})().cta_part2.replace(/\\r\\n?/g,'\\n').trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "a5063785-21a7-4645-aed5-963191867ad5",
+       "name": "tokens",
+       "value": "={{ $json.usage?.total_tokens || 0 }}",
+       "type": "number"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "onError": "continueErrorOutput",
+   "id": "df8200c1-83b9-4dd7-906a-42530e95ac26",
+   "position": [
+    2880,
+    0
+   ]
+  },
+  {
+   "name": "LLM format OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "7db6a732-517c-46e0-a964-acc90df6e152",
+       "leftValue": "={{ $json.x1 }}",
+       "operator": {
+        "type": "string",
+        "operation": "contains"
+       },
+       "rightValue": "👇"
+      },
+      {
+       "id": "489ba759-6583-4cc4-a894-b2f89d467740",
+       "leftValue": "={{ $json.x1 }}",
+       "operator": {
+        "type": "string",
+        "operation": "contains"
+       },
+       "rightValue": "❤"
+      },
+      {
+       "id": "eefa9812-7a92-4618-a8f1-fb3e2b7eff49",
+       "leftValue": "={{ $json.x2 }}",
+       "operator": {
+        "type": "string",
+        "operation": "contains"
+       },
+       "rightValue": "👇"
+      },
+      {
+       "id": "90eb73ff-0053-4f1a-9b17-dadf10abd97b",
+       "leftValue": "={{ $json.x1.split('\\n').filter(s=>s.trim()).length }}",
+       "operator": {
+        "type": "number",
+        "operation": "gte"
+       },
+       "rightValue": 3
+      },
+      {
+       "id": "9dd5d6d7-c86d-410a-802e-bb0f9979850f",
+       "leftValue": "={{ $json.x1.length }}",
+       "operator": {
+        "type": "number",
+        "operation": "lte"
+       },
+       "rightValue": 700
+      },
+      {
+       "id": "1c7e3e10-70fe-49f4-892e-c17c5257d10d",
+       "leftValue": "={{ $json.x2.length }}",
+       "operator": {
+        "type": "number",
+        "operation": "lte"
+       },
+       "rightValue": 300
+      },
+      {
+       "id": "43103fd4-d0d6-4ac3-b234-4b7397e01cb4",
+       "leftValue": "={{ $json.x2.length }}",
+       "operator": {
+        "type": "number",
+        "operation": "gte"
+       },
+       "rightValue": 15
+      },
+      {
+       "id": "394e661c-d494-47c6-b0f3-57b2ac23a1aa",
+       "leftValue": "={{ $json.x1+' '+$json.x2 }}",
+       "operator": {
+        "type": "string",
+        "operation": "notRegex"
+       },
+       "rightValue": "https?:\\/\\/|www\\."
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "0013ed8d-a67a-4dcf-9263-4bbe33053d7a",
+   "position": [
+    3120,
+    0
+   ]
+  },
+  {
+   "name": "Cyrillic OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "acf680f9-e700-4942-888e-e94ceb277d01",
+       "leftValue": "={{ $('Prep LLM').first().json.language }}",
+       "operator": {
+        "type": "string",
+        "operation": "regex"
+       },
+       "rightValue": "^(Russian|Ukrainian|Bulgarian|Serbian|Macedonian|Belarusian|Kazakh)"
+      },
+      {
+       "id": "f6dbffb1-1937-4df1-bb84-88833c033084",
+       "leftValue": "={{ $json.x1+' '+$json.x2 }}",
+       "operator": {
+        "type": "string",
+        "operation": "notRegex"
+       },
+       "rightValue": "[\\u0400-\\u04FF]"
+      }
+     ],
+     "combinator": "or"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "322a7c3e-f766-48ec-841a-638bcb51bde4",
+   "position": [
+    3360,
+    0
+   ]
+  },
+  {
+   "name": "CJK OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "562ca3f9-e10f-47aa-a7ec-cfffb3b0dc8a",
+       "leftValue": "={{ $('Prep LLM').first().json.language }}",
+       "operator": {
+        "type": "string",
+        "operation": "regex"
+       },
+       "rightValue": "^(Chinese|Japanese|Korean)"
+      },
+      {
+       "id": "27655770-afd0-47d7-a5ca-4ffaff2c7990",
+       "leftValue": "={{ $json.x1+' '+$json.x2 }}",
+       "operator": {
+        "type": "string",
+        "operation": "notRegex"
+       },
+       "rightValue": "[\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af]"
+      }
+     ],
+     "combinator": "or"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "85ac2b29-0240-41ac-bc1f-42abf9fec3be",
+   "position": [
+    3600,
+    0
+   ]
+  },
+  {
+   "name": "Use LLM",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "b0402a96-9078-48ab-85da-34f609ad43ec",
+       "name": "lang_key",
+       "value": "={{ $('Prep LLM').first().json.lang_key }}",
+       "type": "string"
+      },
+      {
+       "id": "e821ce39-4cea-4827-b5cc-70ea277d3b20",
+       "name": "language",
+       "value": "={{ $('Prep LLM').first().json.language }}",
+       "type": "string"
+      },
+      {
+       "id": "9650e52b-ebac-4f41-a9f8-2e4c3808f2e8",
+       "name": "cta_part1",
+       "value": "={{ $json.x1 }}",
+       "type": "string"
+      },
+      {
+       "id": "56fdeb63-24e5-4430-96d9-ff9611487ee3",
+       "name": "cta_part2",
+       "value": "={{ $json.x2 }}",
+       "type": "string"
+      },
+      {
+       "id": "f4b5fc60-17f2-47b0-b8ef-09da7ea6cbe2",
+       "name": "source",
+       "value": "llm",
+       "type": "string"
+      },
+      {
+       "id": "0724a928-c5c7-4b3f-b082-4e3d71fca3eb",
+       "name": "da_present",
+       "value": "={{ true }}",
+       "type": "boolean"
+      },
+      {
+       "id": "94254c82-28a2-48ef-a733-12c17b421069",
+       "name": "warning",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "863d80c4-5f2a-4dfb-beaf-2af483d3cc64",
+   "position": [
+    3840,
+    0
+   ]
+  },
+  {
+   "name": "Keep text CTA",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "4b03a125-9883-4db7-80a9-d4145e73453f",
+       "name": "lang_key",
+       "value": "={{ $('Prep LLM').first().json.lang_key }}",
+       "type": "string"
+      },
+      {
+       "id": "e401b9fa-ca6c-44d1-bfb1-5b57f28c8c35",
+       "name": "language",
+       "value": "={{ $('Prep LLM').first().json.language }}",
+       "type": "string"
+      },
+      {
+       "id": "305b1f47-870e-4cda-9b5e-e7ce489f534c",
+       "name": "cta_part1",
+       "value": "={{ String($(\"In\").first().json.story.cta_part1||\"\").trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "bbb03bec-8d93-45aa-a72a-c528f85ad4b0",
+       "name": "cta_part2",
+       "value": "={{ String($(\"In\").first().json.story.cta_part2||\"\").trim() }}",
+       "type": "string"
+      },
+      {
+       "id": "dfe8377c-f239-4c1c-8af0-26ede7bc1572",
+       "name": "source",
+       "value": "keep_text_cta",
+       "type": "string"
+      },
+      {
+       "id": "424291c6-7bfd-4830-b76e-21619ca8ccb5",
+       "name": "da_present",
+       "value": "={{ false }}",
+       "type": "boolean"
+      },
+      {
+       "id": "86b20b04-b73a-4009-89e1-bf89a4348ec2",
+       "name": "warning",
+       "value": "llm_invalid_or_failed",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "b4977395-3e70-4e0c-b856-0d112f104f4d",
+   "position": [
+    4080,
+    0
+   ]
+  },
+  {
+   "name": "CTA Out",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "2713ef2d-051e-49f5-8759-5c3ecd71e2bd",
+       "name": "c1",
+       "value": "={{ $json.cta_part1.includes('👇') ? $json.cta_part1.trim() : $json.cta_part1.trim()+' 👇' }}",
+       "type": "string"
+      },
+      {
+       "id": "1dc5e105-9def-4a7d-a783-dec502df1a1b",
+       "name": "c2",
+       "value": "={{ $json.cta_part2.includes('👇') ? $json.cta_part2.trim() : $json.cta_part2.trim()+' 👇' }}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "b2f2b15d-26be-4d0e-acd3-369376a29f39",
+   "position": [
+    4320,
+    0
+   ]
+  },
+  {
+   "name": "Result",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "09c874df-92f0-490b-a920-ec6d8674a862",
+       "name": "ok",
+       "value": "={{ !!$json.c1 && !!$json.c2 }}",
+       "type": "boolean"
+      },
+      {
+       "id": "19a2ac4f-d48b-49c9-b6fa-68af9987e6f8",
+       "name": "mode",
+       "value": "da",
+       "type": "string"
+      },
+      {
+       "id": "3d17873c-211a-46d6-976d-980bf093578e",
+       "name": "lang",
+       "value": "={{ $json.language }}",
+       "type": "string"
+      },
+      {
+       "id": "44cc1e68-3a8a-4da8-ba84-c54430132442",
+       "name": "cta_part1",
+       "value": "={{ $json.c1 }}",
+       "type": "string"
+      },
+      {
+       "id": "b82a4d34-3587-475d-94e1-69e46069b313",
+       "name": "cta_part2",
+       "value": "={{ $json.c2 }}",
+       "type": "string"
+      },
+      {
+       "id": "4bd5356e-cd35-4b04-a6cc-eced4fe1b77b",
+       "name": "comment_tail",
+       "value": "={{ $json.c2 }}",
+       "type": "string"
+      },
+      {
+       "id": "f729b26f-8c8e-4c61-8696-b1ad22e48003",
+       "name": "part3_label",
+       "value": "={{ String($('In').first().json.story.part3_label||'') }}",
+       "type": "string"
+      },
+      {
+       "id": "7e493ac7-823f-41c3-9feb-d67f2c373d97",
+       "name": "meta",
+       "value": "={{ { module:'cta.da', source:$json.source, da_present:$json.da_present, model:$json.source==='llm'?'gpt-5.6-luna':null, duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, lang_key:$json.lang_key, warning:$json.warning||null, error:($json.c1&&$json.c2)?null:'пустой призыв' } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "d92b0835-fc5b-4de0-a098-c57d23cd4772",
+   "position": [
+    4560,
+    0
+   ]
+  },
+  {
+   "name": "Sticky",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "parameters": {
+    "content": "LEGO cta.da [std]: только стандартные ноды (Set/IF/Switch/OpenAI), Code и HTTP нет.\nВход {story, lang, mode:\"da\"}; выход {ok,mode,lang,cta_part1,cta_part2,comment_tail,part3_label,meta}.",
+    "width": 480,
+    "height": 200
+   },
+   "id": "dedeaefd-5cca-4baf-b62f-e347af8a4283",
+   "position": [
+    4800,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Start": {
+   "main": [
+    [
+     {
+      "node": "In",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "In": {
+   "main": [
+    [
+     {
+      "node": "Input OK?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Input OK?": {
+   "main": [
+    [
+     {
+      "node": "Language",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "CTA Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Language": {
+   "main": [
+    [
+     {
+      "node": "Dict ru",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Dict en",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Dict pl",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Dict uk",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Dict es",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Prep LLM",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dict ru": {
+   "main": [
+    [
+     {
+      "node": "CTA Out",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dict en": {
+   "main": [
+    [
+     {
+      "node": "CTA Out",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dict pl": {
+   "main": [
+    [
+     {
+      "node": "CTA Out",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dict uk": {
+   "main": [
+    [
+     {
+      "node": "CTA Out",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dict es": {
+   "main": [
+    [
+     {
+      "node": "CTA Out",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prep LLM": {
+   "main": [
+    [
+     {
+      "node": "Da AI",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Da AI": {
+   "main": [
+    [
+     {
+      "node": "Parse AI",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Keep text CTA",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse AI": {
+   "main": [
+    [
+     {
+      "node": "LLM format OK?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Keep text CTA",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "LLM format OK?": {
+   "main": [
+    [
+     {
+      "node": "Cyrillic OK?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Keep text CTA",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cyrillic OK?": {
+   "main": [
+    [
+     {
+      "node": "CJK OK?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Keep text CTA",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CJK OK?": {
+   "main": [
+    [
+     {
+      "node": "Use LLM",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Keep text CTA",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Use LLM": {
+   "main": [
+    [
+     {
+      "node": "CTA Out",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Keep text CTA": {
+   "main": [
+    [
+     {
+      "node": "CTA Out",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "CTA Out": {
+   "main": [
+    [
+     {
+      "node": "Result",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "executionTimeout": 600,
+  "callerPolicy": "workflowsFromSameOwner"
+ }
+}

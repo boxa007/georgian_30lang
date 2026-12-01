@@ -1,0 +1,111 @@
+{
+ "name": "LEGO · test harness cta.discussion",
+ "nodes": [
+  {
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "webhookId": "7d2c0000-0000-4000-8000-00000000a1b4",
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "lego-std-test-disc",
+    "responseMode": "lastNode",
+    "responseData": "firstEntryJson",
+    "options": {}
+   },
+   "id": "5c3c35fd-8dc3-46ea-afe6-90be74c2c35f",
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Input",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "912a57d8-f0c6-407e-8f73-f620e0a3a87b",
+       "name": "story",
+       "value": "={{ $json.body.input.story }}",
+       "type": "object"
+      },
+      {
+       "id": "2bee3300-7ab4-4d66-8117-f2c9bb6314bf",
+       "name": "lang",
+       "value": "={{ $json.body.input.lang }}",
+       "type": "string"
+      },
+      {
+       "id": "4dd8188b-9a34-479f-b4ce-3fd14f07ea8d",
+       "name": "mode",
+       "value": "={{ $json.body.input.mode }}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "230b12e1-91ac-4287-964d-57fc3bb1ac7d",
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "name": "Run module",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "source": "database",
+    "workflowId": {
+     "__rl": true,
+     "value": "NXOqiNRiP77BTH1z",
+     "mode": "id"
+    },
+    "mode": "once",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   },
+   "id": "ff4944fe-d534-42a9-ae53-d817b77225a9",
+   "position": [
+    480,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Input",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Input": {
+   "main": [
+    [
+     {
+      "node": "Run module",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "executionTimeout": 600,
+  "callerPolicy": "workflowsFromSameOwner"
+ }
+}
