@@ -135,6 +135,15 @@
     "updatedAt": "2026-12-01T15:30:59.584Z",
     "active": true,
     "nodes": 40
+   },
+   {
+    "n": 2,
+    "sha": "e2cc9d7de31a",
+    "ts": "2026-12-02 18:13:06",
+    "msg": "состояние после правок соседней сессии (02.12): dispatcher_pass Call worker, прочее",
+    "updatedAt": "2026-12-02T14:33:27.853Z",
+    "active": true,
+    "nodes": 40
    }
   ],
   "dispatcher_tick": [
@@ -166,6 +175,141 @@
     "ts": "2026-12-01 16:44:29",
     "msg": "первый снимок: все LEGO-части",
     "rows": 8
+   },
+   {
+    "n": 2,
+    "sha": "c3085e448cd3",
+    "ts": "2026-12-02 18:13:09",
+    "msg": "состояние после правок соседней сессии (02.12): dispatcher_pass Call worker, прочее",
+    "rows": 9
+   },
+   {
+    "n": 3,
+    "sha": "8fb789cdb682",
+    "ts": "2026-12-02 18:20:30",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "rows": 11
+   }
+  ],
+  "kw4.worker": [
+   {
+    "n": 1,
+    "sha": "6311a2242980",
+    "ts": "2026-12-02 18:20:23",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-02T14:15:58.354Z",
+    "active": true,
+    "nodes": 34
+   }
+  ],
+  "kw4.status": [
+   {
+    "n": 1,
+    "sha": "b2a21d907fdd",
+    "ts": "2026-12-02 18:20:24",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-02T14:56:35.924Z",
+    "active": true,
+    "nodes": 6
+   }
+  ],
+  "kw4.publish_wp": [
+   {
+    "n": 1,
+    "sha": "7da73e91b3b9",
+    "ts": "2026-12-02 18:20:24",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-02T13:57:19.418Z",
+    "active": true,
+    "nodes": 15
+   }
+  ],
+  "kw4.publish_plan": [
+   {
+    "n": 1,
+    "sha": "763dd3b5da18",
+    "ts": "2026-12-02 18:20:24",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-02T14:02:26.941Z",
+    "active": true,
+    "nodes": 5
+   }
+  ],
+  "kw4.image_crop": [
+   {
+    "n": 1,
+    "sha": "e94968c9bf92",
+    "ts": "2026-12-02 18:20:24",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-02T12:32:47.128Z",
+    "active": true,
+    "nodes": 11
+   }
+  ],
+  "kw4.image": [
+   {
+    "n": 1,
+    "sha": "6042e5b8cf6e",
+    "ts": "2026-12-02 18:20:25",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-02T12:09:16.070Z",
+    "active": true,
+    "nodes": 6
+   }
+  ],
+  "kw4.layout": [
+   {
+    "n": 1,
+    "sha": "48b5928688e3",
+    "ts": "2026-12-02 18:20:25",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-02T09:37:24.762Z",
+    "active": true,
+    "nodes": 5
+   }
+  ],
+  "kw4.cta_da": [
+   {
+    "n": 1,
+    "sha": "525d20c9cb44",
+    "ts": "2026-12-02 18:20:25",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-02T15:37:24.172Z",
+    "active": true,
+    "nodes": 7
+   }
+  ],
+  "kw4.cta_disc": [
+   {
+    "n": 1,
+    "sha": "64d95490e30b",
+    "ts": "2026-12-02 18:20:26",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-01T10:43:00.703Z",
+    "active": true,
+    "nodes": 11
+   }
+  ],
+  "kw4.text_v56": [
+   {
+    "n": 1,
+    "sha": "2aa3c5561366",
+    "ts": "2026-12-02 18:20:26",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-01T10:24:22.501Z",
+    "active": true,
+    "nodes": 28
+   }
+  ],
+  "kw4.text_luna6": [
+   {
+    "n": 1,
+    "sha": "91948b0c0746",
+    "ts": "2026-12-02 18:20:26",
+    "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "updatedAt": "2026-12-01T10:24:24.316Z",
+    "active": true,
+    "nodes": 52
    }
   ]
  },
