@@ -1,9 +1,16 @@
 <?php
 /**
  * Plugin Name: FB Comment CTA
- * Description: At the end of part 4 of a story shows an editorial request to comment on Facebook, with 3 ready-made comments unique to each visitor (generated centrally in n8n). Counts views and clicks per call-to-action variant.
- * Version: 1.2.0
+ * Description: At the end of part 4 of a story shows an editorial request in the language of the article: with a Facebook post link — 3 ready-made comments to copy; with only a Facebook page link — a request to like the page. All texts (heading, appeal, buttons) come from the central API in the article's language.
+ * Version: 1.3.0
  * Update URI: https://github.com/boxa007/georgian_30lang
+ *
+ * Changelog
+ * 1.3.0 — The block speaks the language of each article (several languages on one site are fine): heading, appeal,
+ *         buttons and hints come ready from the API (cta-get, v:2); the site setting is now only a fallback language
+ *         for when the API does not answer (or «do not show»). Facebook post link -> 3 comments to copy;
+ *         only a Facebook page link -> request to open the page and like it, no comments. Appeal text is unique per article.
+ * 1.2.0 — Facebook links stored per article (fbc_fb_page / fbc_fb_post); no link -> no block.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class FB_Comment_CTA {
-	const VERSION    = '1.2.0';
+	const VERSION    = '1.3.0';
 	const VAR_OPT    = 'fbc_variants';
 	const REPO       = 'boxa007/georgian_30lang';
 	const TAG_PREFIX = 'fbc-v';
@@ -91,7 +98,7 @@ class FB_Comment_CTA {
 			'site'    => wp_parse_url( home_url(), PHP_URL_HOST ),
 			'url'     => home_url(),
 			'v'       => self::VERSION,
-			'lang'    => $s['lang'],
+			'lang'    => 'off' === $s['lang'] ? 'ru' : $s['lang'],
 			'refresh' => $by_hook ? '1' : '0',
 		), $s['api'] . '/cta-variants' );
 		$res = wp_remote_get( $url, array( 'timeout' => 20 ) );
@@ -190,7 +197,7 @@ class FB_Comment_CTA {
 		$out = array(
 			'enabled'    => empty( $in['enabled'] ) ? '0' : '1',
 			'only_admin' => empty( $in['only_admin'] ) ? '0' : '1',
-			'lang'       => isset( $in['lang'], self::langs()[ $in['lang'] ] ) ? $in['lang'] : 'ru',
+			'lang'       => isset( $in['lang'] ) && ( 'off' === $in['lang'] || isset( self::langs()[ $in['lang'] ] ) ) ? $in['lang'] : 'ru',
 			'avatar'     => esc_url_raw( isset( $in['avatar'] ) ? trim( $in['avatar'] ) : '' ),
 			'api'        => esc_url_raw( isset( $in['api'] ) && trim( $in['api'] ) ? untrailingslashit( trim( $in['api'] ) ) : 'https://kuts.air2.top/webhook' ),
 			'counts'     => empty( $in['counts'] ) ? '0' : '1',
@@ -228,17 +235,18 @@ class FB_Comment_CTA {
 		?>
 		<div class="wrap">
 			<h1>FB Comment CTA <small style="font-weight:normal">v<?php echo esc_html( self::VERSION ); ?></small></h1>
-			<p>Блок выводится только в статьях, где n8n записал ссылку на страницу или публикацию Facebook (поля fbc_fb_page / fbc_fb_post). Блок «Обращение от редакции» с 3 готовыми комментариями выводится в конце каждой ЧАСТИ 4, перед ссылкой «Читать историю с первой части». В любое другое место можно поставить шорткод <code>[fb_comment_cta]</code>.</p>
+			<p>Блок выводится только в статьях, где n8n записал ссылку на страницу или публикацию Facebook (поля fbc_fb_page / fbc_fb_post), в конце каждой ЧАСТИ 4, перед ссылкой «Читать историю с первой части». Есть ссылка на публикацию — «Обращение от редакции» с 3 готовыми комментариями; есть только ссылка на страницу — просьба перейти на страницу и поставить лайк (без комментариев). Все тексты — на языке статьи. В любое другое место можно поставить шорткод <code>[fb_comment_cta]</code>.</p>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'fbc' ); ?>
 				<table class="form-table">
 					<tr><th>Включено</th><td><label><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[enabled]" value="1" <?php checked( $s['enabled'], '1' ); ?>> показывать блок</label></td></tr>
 					<tr><th>Тестовый режим</th><td><label><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[only_admin]" value="1" <?php checked( $s['only_admin'], '1' ); ?>> показывать только администраторам (или по ссылке с <code>?fbcta=1</code>)</label></td></tr>
-					<tr><th>Язык блока</th><td><select name="<?php echo esc_attr( $n ); ?>[lang]">
+					<tr><th>Запасной язык</th><td><select name="<?php echo esc_attr( $n ); ?>[lang]">
 						<?php foreach ( self::langs() as $code => $label ) : ?>
 							<option value="<?php echo esc_attr( $code ); ?>" <?php selected( $s['lang'], $code ); ?>><?php echo esc_html( $label ); ?></option>
 						<?php endforeach; ?>
-					</select><p class="description">Язык надписей, призыва и готовых комментариев.</p></td></tr>
+						<option value="off" <?php selected( $s['lang'], 'off' ); ?>>— не показывать блок, если API недоступен —</option>
+					</select><p class="description">Язык блока на каждой странице = язык статьи: заголовок, призыв, кнопки и комментарии приходят из API уже на нужном языке (на одном сайте может быть много языков). Эта настройка нужна только когда API не ответил.</p></td></tr>
 					<tr><th>Аватар</th><td><input type="url" class="regular-text" name="<?php echo esc_attr( $n ); ?>[avatar]" value="<?php echo esc_attr( $s['avatar'] ); ?>" placeholder="(по умолчанию — общий аватар редакции)"></td></tr>
 					<tr><th>Счётчики</th><td><label><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[counts]" value="1" <?php checked( $s['counts'], '1' ); ?>> показывать строку с лайками и комментариями</label><br>
 						лайки <input type="text" size="8" name="<?php echo esc_attr( $n ); ?>[likes]" value="<?php echo esc_attr( $s['likes'] ); ?>"> &nbsp; комментарии <input type="text" size="8" name="<?php echo esc_attr( $n ); ?>[comments]" value="<?php echo esc_attr( $s['comments'] ); ?>">
@@ -322,57 +330,56 @@ class FB_Comment_CTA {
 	private function block( $content, $move = false ) {
 		$this->printed = true;
 		$s    = $this->settings();
-		$t    = self::texts( $s['lang'] );
+		$fb   = 'off' === $s['lang'] ? 'ru' : $s['lang']; // fallback language: used only when the API does not answer
+		$t    = self::texts( $fb );
 		$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( strip_shortcodes( $content ) ) ) );
 		if ( function_exists( 'mb_substr' ) && mb_strlen( $text ) > 6000 ) {
 			$text = mb_substr( $text, -6000 ); // the ending is what readers react to
 		}
 		$mine = array();
 		foreach ( $this->variants() as $v ) {
-			if ( $v['lang'] === $s['lang'] ) {
+			if ( $v['lang'] === $fb ) {
 				$mine[] = array( 'nr' => $v['nr'], 'title' => $v['title'], 'body' => $v['body'] );
 			}
 		}
-		if ( ! $mine ) {
-			foreach ( $this->variants() as $v ) {
-				if ( 'ru' === $v['lang'] ) {
-					$mine[] = array( 'nr' => $v['nr'], 'title' => $v['title'], 'body' => $v['body'] );
-				}
-			}
-		}
-		$data = array(
-			'variants' => $mine,
-			'api'    => $s['api'],
-			'url'    => get_permalink(),
-			'site'   => wp_parse_url( home_url(), PHP_URL_HOST ),
-			'lang'   => $s['lang'],
-			'title'  => get_the_title(),
-			'text'   => $text,
-			'fbPost' => $this->links( get_queried_object_id() )['post'],
-			'fbPage' => $this->links( get_queried_object_id() )['page'],
-			't'      => $t,
+		$links = $this->links( get_queried_object_id() );
+		$data  = array(
+			'v'        => 2,
+			'ver'      => self::VERSION,
+			'variants' => $mine, // fallback appeal texts (fallback language), used only without an API answer
+			'api'      => $s['api'],
+			'url'      => get_permalink(),
+			'site'     => wp_parse_url( home_url(), PHP_URL_HOST ),
+			'lang'     => $fb,
+			'fallback' => 'off' === $s['lang'] ? '' : $fb,
+			'title'    => get_the_title(),
+			'text'     => $text,
+			'fbPost'   => $links['post'],
+			'fbPage'   => $links['page'],
+			't'        => $t,
 		);
 		$avatar = $s['avatar'] ? $s['avatar'] : plugins_url( 'assets/avatar.jpg', __FILE__ );
 		$copy   = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 3h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H8zM3 8a1 1 0 0 1 1 1v9a2 2 0 0 0 2 2h9a1 1 0 1 1 0 2H6a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/></svg>';
+		/* Every visible text is filled by JS from the API answer, in the language of the article. */
 		ob_start();
 		?>
 		<div class="fbcta" data-fbcta="<?php echo esc_attr( wp_json_encode( $data ) ); ?>"<?php echo $move ? ' data-move="1"' : ''; ?> hidden>
 			<div class="fbcta-head">
 				<img class="fbcta-avatar" src="<?php echo esc_url( $avatar ); ?>" alt="" width="88" height="88" loading="lazy">
-				<div><div class="fbcta-title"></div><div class="fbcta-sub"><?php echo esc_html( $t['from'] ); ?></div></div>
+				<div><div class="fbcta-title"></div><div class="fbcta-sub"></div></div>
 			</div>
 			<p class="fbcta-body"></p>
 			<hr class="fbcta-hr">
-			<div class="fbcta-q"><?php echo esc_html( $t['q'] ); ?></div>
-			<div class="fbcta-hint"><?php echo $copy; // phpcs:ignore ?> <?php echo esc_html( $t['hint'] ); ?></div>
-			<div class="fbcta-or"><?php echo esc_html( $t['or'] ); ?></div>
+			<div class="fbcta-q"></div>
+			<div class="fbcta-hint"><?php echo $copy; // phpcs:ignore ?> <span class="fbcta-hint-t"></span></div>
+			<div class="fbcta-or"></div>
 			<div class="fbcta-list"></div>
-			<div class="fbcta-fb"><span class="fbcta-f">f</span> <?php echo esc_html( $t['disc'] ); ?></div>
+			<div class="fbcta-fb"><span class="fbcta-f">f</span> <span class="fbcta-disc"></span></div>
 			<?php if ( '1' === $s['counts'] ) : $seed = (string) get_permalink(); ?>
-			<div class="fbcta-counts"><span>👍💗 <?php echo esc_html( number_format_i18n( self::pick( $s['likes'], $seed . '#l' ) ) ); ?></span><span>💬 <?php echo esc_html( number_format_i18n( self::pick( $s['comments'], $seed . '#c' ) ) . ' ' . $t['cmts'] ); ?></span></div>
+			<div class="fbcta-counts"><span>👍💗 <?php echo esc_html( number_format_i18n( self::pick( $s['likes'], $seed . '#l' ) ) ); ?></span><span>💬 <?php echo esc_html( number_format_i18n( self::pick( $s['comments'], $seed . '#c' ) ) ); ?> <span class="fbcta-cmts"></span></span></div>
 			<?php endif; ?>
-			<a class="fbcta-btn" href="#" target="_blank" rel="noopener nofollow">💬 <?php echo esc_html( $t['btn'] ); ?></a>
-			<div class="fbcta-foot"><?php echo esc_html( $t['foot'] ); ?></div>
+			<a class="fbcta-btn" href="#" target="_blank" rel="noopener nofollow"></a>
+			<div class="fbcta-foot"></div>
 		</div>
 		<?php
 		return ob_get_clean();
@@ -403,7 +410,25 @@ class FB_Comment_CTA {
 			'bg' => array( 'nocomm' => 'Отидете във Facebook, харесайте публикацията и оставете своя коментар — мнението ви е много важно за нас!', 'cmts' => 'коментара', 'from' => 'Обръщение от редакцията', 'q' => 'Кое мнение ви е по-близо?', 'hint' => 'Можете да копирате тези варианти 👇', 'or' => 'Или напишете своето мнение във Facebook. Много ни е важно какво мислите!', 'disc' => 'Обсъждане във Facebook', 'btn' => 'Кажете мнението си', 'foot' => 'За вас — няколко секунди, за нас — огромна помощ! 💗', 'copied' => 'Копирано! Поставете го в коментар във Facebook', 'copy' => 'Копирай' ),
 			'tr' => array( 'nocomm' => 'Facebook\'a geçin, gönderiyi beğenin ve yorumunuzu bırakın — fikriniz bizim için çok önemli!', 'cmts' => 'yorum', 'from' => 'Editörden bir not', 'q' => 'Hangi görüş size daha yakın?', 'hint' => 'Bu seçenekleri kopyalayabilirsiniz 👇', 'or' => 'Ya da kendi görüşünüzü Facebook\'ta yazın. Ne düşündüğünüzü bilmek bizim için çok önemli!', 'disc' => 'Facebook\'ta tartışma', 'btn' => 'Görüşünü paylaş', 'foot' => 'Sizin için birkaç saniye, bizim için büyük bir yardım! 💗', 'copied' => 'Kopyalandı! Facebook yorumuna yapıştırın', 'copy' => 'Kopyala' ),
 		);
-		return isset( $all[ $lang ] ) ? $all[ $lang ] : $all['ru'];
+		/* Page mode (only a Facebook page link): ask to like the page. */
+		$page = array(
+			'bg' => array( 'p_title' => '💗 Останете с нас във Facebook!', 'p_body' => 'Благодарим Ви, че прочетохте историята докрай! Харесайте страницата ни във Facebook, за да не пропускате нови истории — така много помагате на малкия ни редакционен екип.', 'p_btn' => 'Отворете страницата ни във Facebook', 'p_hint' => 'Натиснете „Харесвам“ на страницата — отнема само секунда', 'p_disc' => 'Нашата страница във Facebook' ),
+			'cs' => array( 'p_title' => '💗 Zůstaňte s námi na Facebooku!', 'p_body' => 'Děkujeme, že jste si příběh přečetli až do konce! Dejte naší stránce na Facebooku „To se mi líbí“, ať vám neuniknou nové příběhy — naší malé redakci tím moc pomůžete.', 'p_btn' => 'Otevřít naši stránku na Facebooku', 'p_hint' => 'Klikněte na stránce na „To se mi líbí“ — zabere to jen chvilku', 'p_disc' => 'Naše stránka na Facebooku' ),
+			'de' => array( 'p_title' => '💗 Bleiben Sie mit uns auf Facebook!', 'p_body' => 'Vielen Dank, dass Sie die Geschichte bis zum Ende gelesen haben! Liken Sie unsere Facebook-Seite, damit Sie keine neuen Geschichten verpassen – das hilft unserem kleinen Redaktionsteam sehr.', 'p_btn' => 'Unsere Facebook-Seite öffnen', 'p_hint' => 'Drücken Sie auf der Seite auf «Gefällt mir» – das dauert nur eine Sekunde', 'p_disc' => 'Unsere Seite auf Facebook' ),
+			'en' => array( 'p_title' => '💗 Stay with us on Facebook!', 'p_body' => 'Thank you for reading the story to the end! Like our Facebook page so you don’t miss new stories — it helps our small editorial team a lot.', 'p_btn' => 'Open our Facebook page', 'p_hint' => 'Press «Like» on the page — it takes just a second', 'p_disc' => 'Our page on Facebook' ),
+			'es' => array( 'p_title' => '💗 ¡Síganos en Facebook!', 'p_body' => '¡Gracias por leer la historia hasta el final! Dé «Me gusta» a nuestra página de Facebook para no perderse nuevas historias; será de gran ayuda para nuestro pequeño equipo editorial.', 'p_btn' => 'Visite nuestra página de Facebook', 'p_hint' => 'Pulse «Me gusta» en la página; solo le llevará un segundo', 'p_disc' => 'Nuestra página en Facebook' ),
+			'fr' => array( 'p_title' => '💗 Restons en contact sur Facebook !', 'p_body' => 'Merci d’avoir lu cette histoire jusqu’au bout ! Aimez notre page Facebook pour ne manquer aucune nouvelle histoire : cela aide beaucoup notre petite équipe éditoriale.', 'p_btn' => 'Visiter notre page Facebook', 'p_hint' => 'Cliquez sur « J’aime » sur la page — cela ne prend qu’une seconde', 'p_disc' => 'Notre page Facebook' ),
+			'hu' => array( 'p_title' => '💗 Maradjon velünk a Facebookon!', 'p_body' => 'Köszönjük, hogy végigolvasta a történetet! Lájkolja Facebook-oldalunkat, hogy ne maradjon le az új történetekről — ezzel rengeteget segít kis szerkesztőségünknek.', 'p_btn' => 'Facebook-oldalunk megnyitása', 'p_hint' => 'Kattintson a „Tetszik” gombra az oldalon — csak egy pillanat!', 'p_disc' => 'Facebook-oldalunk' ),
+			'it' => array( 'p_title' => '💗 Resti con noi su Facebook!', 'p_body' => 'Grazie per aver letto la storia fino alla fine! Metta «Mi piace» alla nostra pagina Facebook per non perdere le prossime storie: sarà di grande aiuto per il nostro piccolo team editoriale.', 'p_btn' => 'Visiti la nostra pagina Facebook', 'p_hint' => 'Metta «Mi piace» alla pagina: ci vuole solo un secondo', 'p_disc' => 'La nostra pagina Facebook' ),
+			'pl' => array( 'p_title' => '💗 Zostań z nami na Facebooku!', 'p_body' => 'Dziękujemy, że przeczytali Państwo historię do końca! Polubcie naszą stronę na Facebooku, by nie przegapić nowych opowieści — to wielkie wsparcie dla naszego małego zespołu redakcyjnego.', 'p_btn' => 'Otwórz naszą stronę na Facebooku', 'p_hint' => 'Kliknij „Lubię to” na stronie — to tylko chwila', 'p_disc' => 'Nasza strona na Facebooku' ),
+			'pt' => array( 'p_title' => '💗 Acompanhe-nos no Facebook!', 'p_body' => 'Obrigado por ler a história até o fim! Curta nossa página no Facebook para não perder novas histórias — isso ajuda muito nossa pequena equipe editorial.', 'p_btn' => 'Acesse nossa página no Facebook', 'p_hint' => 'Toque em «Curtir» na página — leva só um segundo', 'p_disc' => 'Nossa página no Facebook' ),
+			'ro' => array( 'p_title' => '💗 Rămâneți alături de noi pe Facebook!', 'p_body' => 'Vă mulțumim că ați citit povestea până la capăt! Dați like paginii noastre de Facebook, ca să nu ratați poveștile noi — ajută mult mica noastră echipă editorială.', 'p_btn' => 'Deschideți pagina noastră de Facebook', 'p_hint' => 'Apăsați „Îmi place” pe pagină — durează doar o secundă', 'p_disc' => 'Pagina noastră de Facebook' ),
+			'ru' => array( 'p_title' => '💗 Оставайтесь с нами в Facebook!', 'p_body' => 'Спасибо, что дочитали историю до конца! Подпишитесь на нашу страницу в Facebook, чтобы не пропускать новые истории, — это очень помогает нашей небольшой редакции.', 'p_btn' => 'Открыть страницу в Facebook', 'p_hint' => 'Нажмите «Нравится» на странице — это займёт всего секунду', 'p_disc' => 'Наша страница в Facebook' ),
+			'tr' => array( 'p_title' => '💗 Facebook\'ta bizimle kalın!', 'p_body' => 'Hikâyeyi sonuna kadar okuduğunuz için teşekkür ederiz! Yeni hikâyeleri kaçırmamak için Facebook sayfamızı beğenin — bu, küçük editör ekibimize büyük destek olur.', 'p_btn' => 'Facebook sayfamızı açın', 'p_hint' => 'Sayfada «Beğen»e basın — yalnızca bir saniyenizi alır', 'p_disc' => 'Facebook sayfamız' ),
+			'uk' => array( 'p_title' => '💗 Залишайтеся з нами у Facebook!', 'p_body' => 'Дякуємо, що дочитали історію до кінця! Підпишіться на нашу сторінку у Facebook, щоб не пропускати нові історії, — це дуже допомагає нашій невеликій редакції.', 'p_btn' => 'Відкрити нашу сторінку у Facebook', 'p_hint' => 'Натисніть «Подобається» на сторінці — це лише мить', 'p_disc' => 'Наша сторінка у Facebook' ),
+		);
+		$l = isset( $all[ $lang ] ) ? $lang : 'ru';
+		return array_merge( $all[ $l ], $page[ $l ] );
 	}
 
 	/* ---------- GitHub updater ---------- */

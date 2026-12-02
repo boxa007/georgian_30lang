@@ -25,3 +25,6 @@
 .fbcta-btn:hover{background:#166fe0}
 .fbcta-foot{text-align:center;font-weight:700;font-size:15px}
 @media (max-width:480px){.fbcta{padding:18px 14px 14px}.fbcta-avatar{width:64px;height:64px;flex-basis:64px}.fbcta-title{font-size:17px}}
+.fbcta-title,.fbcta-body,.fbcta-or,.fbcta-text,.fbcta-btn,.fbcta-foot,.fbcta-q,.fbcta-hint{overflow-wrap:anywhere;word-break:normal}
+.fbcta-page .fbcta-or{font-size:15px;font-weight:600;color:#1877f2;margin-bottom:12px}
+.fbcta-page .fbcta-body{margin-bottom:14px!important}
