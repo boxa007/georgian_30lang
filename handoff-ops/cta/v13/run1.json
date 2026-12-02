@@ -1,0 +1,506 @@
+[
+ {
+  "key": "test/ru-comments",
+  "t1": 2.6,
+  "t2": 0.32,
+  "mode": "comments",
+  "lang": "ru",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 1861,
+   "out": 170
+  },
+  "cost": 0.0002711,
+  "title": "💗 Чью сторону вы выбрали бы?",
+  "body": "Спасибо, что дочитали историю до конца. Как вы относитесь к поступку Марианы и долгому обману Алехандро? Напишите в комментариях к нашему посту в Facebook, чью сторону вы принимаете: ваше мнение помогает нашей небольшой редакции продолжать публиковать бесплатные истории.",
+  "n_comments": 3,
+  "comments": [
+   "Я на стороне Марианы: после всего пережитого она заслужила сама решать, что делать дальше.",
+   "В этой истории у каждого своя правда, но доверие после такого восстановить очень трудно.",
+   "Алехандро тоже жил с горем и страхом; мне жаль, что его ошибки свели на нет всё хорошее."
+  ],
+  "set_id": "58936",
+  "ui_btn": "Высказать своё мнение",
+  "ui_keys": [
+   "body",
+   "btn",
+   "cmts",
+   "copied",
+   "copy",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "nocomm",
+   "or",
+   "q",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 3
+ },
+ {
+  "key": "test/ru-page",
+  "t1": 1.97,
+  "t2": 1.04,
+  "mode": "page",
+  "lang": "ru",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 1703,
+   "out": 94
+  },
+  "cost": 0.0002173,
+  "title": "💗 Спасибо, что были рядом с Марианой",
+  "body": "Спасибо, что дочитали историю Марианы — о горе, доверии и праве начать заново. Откройте нашу страницу в Facebook и нажмите «Нравится», чтобы не пропускать новые истории: ваша поддержка помогает нашей небольшой редакции и дальше публиковать их бесплатно.",
+  "n_comments": 0,
+  "comments": [],
+  "set_id": 0,
+  "ui_btn": "Открыть страницу в Facebook",
+  "ui_keys": [
+   "body",
+   "btn",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 0
+ },
+ {
+  "key": "test/uk-comments",
+  "t1": 4.24,
+  "t2": 0.41,
+  "mode": "comments",
+  "lang": "uk",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 2197,
+   "out": 208
+  },
+  "cost": 0.0003237,
+  "title": "💗 Кому належить право сказати «ні»",
+  "body": "Дякуємо, що дочитали історію про батька, сина й межі, які буває непросто відстояти. Напишіть у коментарях до нашого допису у Facebook, чию сторону ви підтримуєте: ваша думка допомагає нашій маленькій редакції й далі публікувати безкоштовні історії.",
+  "n_comments": 3,
+  "comments": [
+   "Я на боці батька: його будинок не мав ставати заставою без дозволу.",
+   "У таких ситуаціях усім варто було поговорити раніше й чесно.",
+   "Ігоря можна зрозуміти: він намагався допомогти родині, хоч і перейшов межу."
+  ],
+  "set_id": "58942",
+  "ui_btn": "Висловити свою думку",
+  "ui_keys": [
+   "body",
+   "btn",
+   "cmts",
+   "copied",
+   "copy",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "nocomm",
+   "or",
+   "q",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 3
+ },
+ {
+  "key": "test/uk-page",
+  "t1": 2.71,
+  "t2": 0.36,
+  "mode": "page",
+  "lang": "uk",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 2039,
+   "out": 114
+  },
+  "cost": 0.0002609,
+  "title": "💗 Дякуємо, що були з нами",
+  "body": "Дякуємо, що дочитали історію про батька, сина й будинок біля озера до кінця. Завітайте на нашу сторінку у Facebook і натисніть «Подобається», щоб не пропускати нові історії: ваша підтримка допомагає нашій маленькій редакції й надалі публікувати їх безкоштовно.",
+  "n_comments": 0,
+  "comments": [],
+  "set_id": 0,
+  "ui_btn": "Відкрити нашу сторінку у Facebook",
+  "ui_keys": [
+   "body",
+   "btn",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 0
+ },
+ {
+  "key": "test/en-comments",
+  "t1": 3.0,
+  "t2": 0.52,
+  "mode": "comments",
+  "lang": "en",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 1541,
+   "out": 130
+  },
+  "cost": 0.0002191,
+  "title": "💗 Where Should Marina Draw the Line?",
+  "body": "Thank you for reading Marina’s story to the end. Whose side are you on in her conflict with Andriy and Galina? Share your thoughts in our Facebook post’s comments; your perspective helps our small editorial team keep publishing free stories.",
+  "n_comments": 3,
+  "comments": [
+   "I’m with Marina; refusing to hand over her home was a boundary, not cruelty.",
+   "This story shows how trust and family can become tangled with money and fear.",
+   "Andriy is clearly wrong, but Marina could have shown Galina more compassion sooner."
+  ],
+  "set_id": "58948",
+  "ui_btn": "Share your opinion",
+  "ui_keys": [
+   "body",
+   "btn",
+   "cmts",
+   "copied",
+   "copy",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "nocomm",
+   "or",
+   "q",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 3
+ },
+ {
+  "key": "test/en-page",
+  "t1": 2.02,
+  "t2": 0.56,
+  "mode": "page",
+  "lang": "en",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 1383,
+   "out": 79
+  },
+  "cost": 0.00017779999999999998,
+  "title": "💗 Thank You for Standing with Marina",
+  "body": "Thank you for reading Marina’s story to the end and sharing in her struggle to protect her home and her boundaries. Please visit our Facebook page and press Like to follow us, so you won’t miss new stories—it helps our small editorial team keep publishing free stories.",
+  "n_comments": 0,
+  "comments": [],
+  "set_id": 0,
+  "ui_btn": "Open our Facebook page",
+  "ui_keys": [
+   "body",
+   "btn",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 0
+ },
+ {
+  "key": "test/ka-comments",
+  "t1": 3.85,
+  "t2": 0.59,
+  "mode": "comments",
+  "lang": "ka",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 2181,
+   "out": 203
+  },
+  "cost": 0.00031959999999999996,
+  "title": "💗 სიმართლე, დანაკარგი და ცარიელი სკამი",
+  "body": "მადლობა, რომ ბოლომდე წაიკითხეთ ჯულიანისა და მისი ოჯახის მძიმე ამბავი. თქვენ ვის მხარეს ხართ ამ ისტორიაში? გაგვიზიარეთ აზრი ჩვენს ფეისბუქპოსტზე — თქვენი გამოხმაურება ჩვენს პატარა სარედაქციო გუნდს უფასო ისტორიების გამოქვეყნებაში ეხმარება.",
+  "n_comments": 3,
+  "comments": [
+   "ჯულიანის მხარეს ვარ — სიმართლე უნდა ეთქვა, თუნდაც ეს მისთვის ძალიან მტკივნეული ყოფილიყო.",
+   "ასეთ ამბებში სწრაფი განაჩენი რთულია; მთავარია, ბავშვები უსაფრთხოდ იყვნენ და ფაქტები გამოიკვლიონ.",
+   "ნიკასაც უნდა მოუსმინონ. შეიძლება ცუდად მოიქცა, მაგრამ ყველაფრის მხოლოდ ერთი მხრიდან შეფასება არ შეიძლება."
+  ],
+  "set_id": "58954",
+  "ui_btn": "გაგვიზიარეთ თქვენი აზრი",
+  "ui_keys": [
+   "body",
+   "btn",
+   "cmts",
+   "copied",
+   "copy",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "nocomm",
+   "or",
+   "q",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 3
+ },
+ {
+  "key": "test/ka-page",
+  "t1": 2.55,
+  "t2": 1.04,
+  "mode": "page",
+  "lang": "ka",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 2023,
+   "out": 129
+  },
+  "cost": 0.0002668,
+  "title": "💗 ელენესთვის დატოვებული ადგილი",
+  "body": "მადლობა, რომ ბოლომდე წაიკითხეთ ჯულიანისა და პატარა ამარას ამბავი — იმაზე, როგორ შეიძლება სიმართლემ ძველი ტკივილის კარი გააღოს. გთხოვთ, ეწვიოთ ჩვენს Facebook-გვერდს და დააჭიროთ „მოწონებას“, რომ ახალი ისტორიები არ გამოგრჩეთ; თქვენი მხარდაჭერა ჩვენს პატარა სარედაქციო გუნდს უფასო ისტორიების გამოქვეყნებაში ეხმარება.",
+  "n_comments": 0,
+  "comments": [],
+  "set_id": 0,
+  "ui_btn": "გახსენით ჩვენი Facebook-გვერდი",
+  "ui_keys": [
+   "body",
+   "btn",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 0
+ },
+ {
+  "key": "test/hu-comments",
+  "t1": 3.23,
+  "t2": 0.43,
+  "mode": "comments",
+  "lang": "hu",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 2184,
+   "out": 199
+  },
+  "cost": 0.0003179,
+  "title": "💗 Clara vagy a családja oldalán állsz?",
+  "body": "Köszönjük, hogy velünk tartottál Clara és a családja fájdalmas konfliktusában. Te kinek az oldalán állsz? Írd meg a Facebook-posztunk alatt; a véleményed segít kis szerkesztőségünknek továbbra is ingyenes történeteket megjelentetni.",
+  "n_comments": 3,
+  "comments": [
+   "Clara mellett vagyok: senkinek sem kellene a családja szégyenét cipelnie.",
+   "Nehéz helyzet, és szerintem mindenkinek időre van szüksége, hogy szembenézzen a történtekkel.",
+   "Clara szülei hibáztak, de a nyilvános számonkérés helyett előbb négyszemközt kellett volna tisztázniuk."
+  ],
+  "set_id": "58960",
+  "ui_btn": "Elmondom a véleményem",
+  "ui_keys": [
+   "body",
+   "btn",
+   "cmts",
+   "copied",
+   "copy",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "nocomm",
+   "or",
+   "q",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 3
+ },
+ {
+  "key": "test/hu-page",
+  "t1": 2.72,
+  "t2": 0.28,
+  "mode": "page",
+  "lang": "hu",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 2026,
+   "out": 128
+  },
+  "cost": 0.0002666,
+  "title": "💗 Clara története velünk marad",
+  "body": "Köszönjük, hogy végigolvastátok Clara történetét, és vele tartottatok a családi igazság nehéz dilemmájában. Nyissátok meg Facebook-oldalunkat, és nyomjatok a Tetszik gombra, hogy ne maradjatok le új történeteinkről — ezzel kis szerkesztőségünknek segítetek, hogy továbbra is ingyenes történeteket adhassunk közre.",
+  "n_comments": 0,
+  "comments": [],
+  "set_id": 0,
+  "ui_btn": "Facebook-oldalunk megnyitása",
+  "ui_keys": [
+   "body",
+   "btn",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 0
+ },
+ {
+  "key": "test/pl-comments",
+  "t1": 3.43,
+  "t2": 0.41,
+  "mode": "comments",
+  "lang": "pl",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 2109,
+   "out": 212
+  },
+  "cost": 0.0003169,
+  "title": "💗 Czy Elena zasłużyła na drugą szansę?",
+  "body": "Dziękujemy, że dotrwaliście z nami do końca historii Eleny i rodzinnych tajemnic. Po czyjej stronie jesteście — Eleny czy Beatrycze? Napiszcie na Facebooku; Wasze opinie pomagają naszej małej redakcji publikować bezpłatne historie.",
+  "n_comments": 3,
+  "comments": [
+   "Jestem po stronie Eleny. Po tym, co ją spotkało, zasłużyła na spokój i własne decyzje.",
+   "W takich rodzinnych sprawach prawda i czas są ważne, ale zaufanie trudno odbudować.",
+   "Beatrycze ponosi winę, ale nie skreślałbym jej na zawsze, jeśli naprawdę weźmie odpowiedzialność."
+  ],
+  "set_id": "58966",
+  "ui_btn": "Wyraź swoją opinię",
+  "ui_keys": [
+   "body",
+   "btn",
+   "cmts",
+   "copied",
+   "copy",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "nocomm",
+   "or",
+   "q",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 3
+ },
+ {
+  "key": "test/pl-page",
+  "t1": 2.36,
+  "t2": 0.87,
+  "mode": "page",
+  "lang": "pl",
+  "src": {
+   "texts": "llm",
+   "ui": "db"
+  },
+  "usage": {
+   "in": 1951,
+   "out": 109
+  },
+  "cost": 0.0002496,
+  "title": "💗 Dziękujemy, że jesteście z nami",
+  "body": "Dziękujemy, że dotrwaliście do końca historii Eleny i jej walki o bezpieczny dom dla syna. Zajrzyjcie na naszą stronę na Facebooku i kliknijcie Lubię to, by nie przegapić nowych opowieści — to pomaga naszej małej redakcji publikować je bezpłatnie.",
+  "n_comments": 0,
+  "comments": [],
+  "set_id": 0,
+  "ui_btn": "Otwórz naszą stronę na Facebooku",
+  "ui_keys": [
+   "body",
+   "btn",
+   "disc",
+   "foot",
+   "from",
+   "hint",
+   "title"
+  ],
+  "second_same_texts": true,
+  "second_src": {
+   "texts": "db",
+   "ui": "db"
+  },
+  "second_n": 0
+ }
+]

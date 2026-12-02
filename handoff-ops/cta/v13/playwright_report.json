@@ -1,0 +1,170 @@
+[
+ {
+  "case": "ru-comments",
+  "vp": "mob",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Чью сторону вы выбрали бы?",
+  "btn": "💬 Высказать своё мнение",
+  "lang": "ru"
+ },
+ {
+  "case": "ru-comments",
+  "vp": "desk",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Чью сторону вы выбрали бы?",
+  "btn": "💬 Высказать своё мнение",
+  "lang": "ru"
+ },
+ {
+  "case": "ru-page",
+  "vp": "mob",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Спасибо, что были рядом с Марианой",
+  "btn": "👍 Открыть страницу в Facebook",
+  "lang": "ru"
+ },
+ {
+  "case": "ru-page",
+  "vp": "desk",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Спасибо, что были рядом с Марианой",
+  "btn": "👍 Открыть страницу в Facebook",
+  "lang": "ru"
+ },
+ {
+  "case": "ka-comments",
+  "vp": "mob",
+  "ok": true,
+  "errs": [],
+  "title": "💗 სიმართლე, დანაკარგი და ცარიელი სკამი",
+  "btn": "💬 გაგვიზიარეთ თქვენი აზრი",
+  "lang": "ka"
+ },
+ {
+  "case": "ka-comments",
+  "vp": "desk",
+  "ok": true,
+  "errs": [],
+  "title": "💗 სიმართლე, დანაკარგი და ცარიელი სკამი",
+  "btn": "💬 გაგვიზიარეთ თქვენი აზრი",
+  "lang": "ka"
+ },
+ {
+  "case": "ka-page",
+  "vp": "mob",
+  "ok": true,
+  "errs": [],
+  "title": "💗 ელენესთვის დატოვებული ადგილი",
+  "btn": "👍 გახსენით ჩვენი Facebook-გვერდი",
+  "lang": "ka"
+ },
+ {
+  "case": "ka-page",
+  "vp": "desk",
+  "ok": true,
+  "errs": [],
+  "title": "💗 ელენესთვის დატოვებული ადგილი",
+  "btn": "👍 გახსენით ჩვენი Facebook-გვერდი",
+  "lang": "ka"
+ },
+ {
+  "case": "hu-comments",
+  "vp": "mob",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Clara vagy a családja oldalán állsz?",
+  "btn": "💬 Elmondom a véleményem",
+  "lang": "hu"
+ },
+ {
+  "case": "hu-comments",
+  "vp": "desk",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Clara vagy a családja oldalán állsz?",
+  "btn": "💬 Elmondom a véleményem",
+  "lang": "hu"
+ },
+ {
+  "case": "hu-page",
+  "vp": "mob",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Clara története velünk marad",
+  "btn": "👍 Facebook-oldalunk megnyitása",
+  "lang": "hu"
+ },
+ {
+  "case": "hu-page",
+  "vp": "desk",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Clara története velünk marad",
+  "btn": "👍 Facebook-oldalunk megnyitása",
+  "lang": "hu"
+ },
+ {
+  "case": "fallback-ru-api500-comments",
+  "vp": "mob",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Дорогие читатели!",
+  "btn": "💬 Высказать своё мнение",
+  "lang": "ru"
+ },
+ {
+  "case": "fallback-ru-api500-comments",
+  "vp": "desk",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Дорогие читатели!",
+  "btn": "💬 Высказать своё мнение",
+  "lang": "ru"
+ },
+ {
+  "case": "fallback-hu-api500-page",
+  "vp": "mob",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Maradjon velünk a Facebookon!",
+  "btn": "👍 Facebook-oldalunk megnyitása",
+  "lang": "hu"
+ },
+ {
+  "case": "fallback-hu-api500-page",
+  "vp": "desk",
+  "ok": true,
+  "errs": [],
+  "title": "💗 Maradjon velünk a Facebookon!",
+  "btn": "👍 Facebook-oldalunk megnyitása",
+  "lang": "hu"
+ },
+ {
+  "case": "fallback-off-api500",
+  "vp": "mob",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "case": "fallback-off-api500",
+  "vp": "desk",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "case": "mode-none",
+  "vp": "mob",
+  "ok": true,
+  "errs": []
+ },
+ {
+  "case": "mode-none",
+  "vp": "desk",
+  "ok": true,
+  "errs": []
+ }
+]

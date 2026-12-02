@@ -1,0 +1,167 @@
+{
+ "v1 comments": {
+  "t": 1.04,
+  "r": {
+   "ok": true,
+   "set_id": "58938",
+   "nr": 3,
+   "title": "",
+   "body": "",
+   "comments": [
+    "Я на стороне Даниэля: сказать правду о собственном отце требует огромной смелости.",
+    "Помогать близкому важно, но помощь не должна превращаться в долг на всю жизнь.",
+    "Серхио стоило разобраться в делах фонда раньше, а не ждать, пока всё вскроется."
+   ],
+   "fb_post_url": "https://www.facebook.com/testpage/posts/1000",
+   "fb_page_url": "https://www.facebook.com/testpage"
+  }
+ },
+ "v1 page (hu article, site ru)": {
+  "t": 0.36,
+  "r": {
+   "ok": true,
+   "set_id": 0,
+   "nr": 3,
+   "title": "",
+   "body": "",
+   "comments": [],
+   "fb_post_url": "",
+   "fb_page_url": "https://www.facebook.com/testpage"
+  }
+ },
+ "v1 no links in DB (legacy)": {
+  "t": 2.47,
+  "r": {
+   "ok": true,
+   "set_id": "58972",
+   "nr": 3,
+   "title": "",
+   "body": "",
+   "comments": [
+    "Вика правильно сделала: нельзя годами расплачиваться за чужую ложь и называть это помощью.",
+    "Доверие возвращается не обещаниями, а поступками и временем.",
+    "Глеб всё-таки начал отвечать за свои решения; хорошо, что Вика не захлопнула дверь окончательно."
+   ],
+   "fb_post_url": "",
+   "fb_page_url": ""
+  }
+ },
+ "v2 lang NULL (uk story), hint ru": {
+  "t": 2.96,
+  "r": {
+   "ok": true,
+   "v": 2,
+   "mode": "page",
+   "lang": "uk",
+   "set_id": 0,
+   "nr": 0,
+   "title": "💗 Дякуємо, що були з нами",
+   "body": "Дякуємо, що дочитали історію про батька, сина й межі, які важливо берегти. Відкрийте нашу сторінку у Facebook і натисніть «Подобається», щоб не пропускати нових історій: ваша підтримка допомагає нашій маленькій редакції публікувати їх безкоштовно.",
+   "comments": [],
+   "fb_post_url": "",
+   "fb_page_url": "https://www.facebook.com/testpage",
+   "ui": {
+    "from": "Слово від редакції",
+    "disc": "Наша сторінка у Facebook",
+    "btn": "Відкрити нашу сторінку у Facebook",
+    "hint": "Натисніть «Подобається» на сторінці — це лише мить",
+    "foot": "Кілька секунд для вас — велика допомога для нас! 💗",
+    "title": "💗 Залишайтеся з нами у Facebook!",
+    "body": "Дякуємо, що дочитали історію до кінця! Поставте вподобайку нашій сторінці у Facebook, щоб не пропускати нових історій, — це дуже допомагає нашій маленькій редакції."
+   },
+   "src": {
+    "texts": "llm",
+    "ui": "llm"
+   },
+   "usage": {
+    "in": 2289,
+    "out": 258
+   }
+  }
+ },
+ "v2 no links": {
+  "t": 0.39,
+  "r": {
+   "ok": false,
+   "v": 2,
+   "mode": "none",
+   "error": "no facebook link"
+  }
+ },
+ "v2 links only in WP request (pl story)": {
+  "t": 5.02,
+  "r": {
+   "ok": true,
+   "v": 2,
+   "mode": "comments",
+   "lang": "pl",
+   "set_id": "58978",
+   "nr": 0,
+   "title": "💗 Komu zaufalibyście w tej historii?",
+   "body": "Dziękujemy, że dotrwaliście z nami do końca tej opowieści o Emily, chłopcach i walce o to, by ktoś wreszcie ich wysłuchał. Po czyjej stronie jesteście? Napiszcie w komentarzach pod naszym postem na Facebooku — Wasze opinie pomagają naszej małej redakcji publikować darmowe historie.",
+   "comments": [
+    "Jestem po stronie Emily. Zaufała dzieciom i nie odwróciła wzroku, kiedy najbardziej jej potrzebowały.",
+    "Ta historia przypomina, że warto słuchać dzieci, ale też sprawdzać fakty, zanim osądzi się innych.",
+    "Nathan powinien był wcześniej zauważyć, co dzieje się z synami. Nie można zrzucać całej odpowiedzialności na Emily."
+   ],
+   "fb_post_url": "https://www.facebook.com/testpage/posts/1000",
+   "fb_page_url": "https://www.facebook.com/testpage",
+   "ui": {
+    "from": "Od redakcji",
+    "q": "Która opinia jest Wam bliższa?",
+    "hint": "Możecie skopiować te propozycje 👇",
+    "or": "Albo napiszcie własną opinię na Facebooku. Naprawdę chcemy wiedzieć, co myślicie!",
+    "nocomm": "Przejdźcie na Facebooka, polubcie post i zostawcie komentarz — Wasze zdanie naprawdę ma dla nas znaczenie!",
+    "disc": "Dyskusja na Facebooku",
+    "btn": "Podzielcie się opinią",
+    "foot": "Kilka sekund dla Was, ogromna pomoc dla nas! 💗",
+    "copied": "Skopiowano! Wklejcie tekst w komentarzu na Facebooku",
+    "copy": "Kopiuj",
+    "cmts": "komentarze",
+    "title": "💗 Drodzy Czytelnicy, bardzo potrzebujemy Waszego wsparcia!",
+    "body": "Dziękujemy, że przeczytaliście historię do końca! Podzielcie się opinią w komentarzach na Facebooku — to pomaga naszej małej redakcji nadal publikować darmowe historie."
+   },
+   "src": {
+    "texts": "llm",
+    "ui": "llm"
+   },
+   "usage": {
+    "in": 2415,
+    "out": 513
+   }
+  }
+ },
+ "v2 ru page article #2": {
+  "t": 2.22,
+  "r": {
+   "ok": true,
+   "v": 2,
+   "mode": "page",
+   "lang": "ru",
+   "set_id": 0,
+   "nr": 0,
+   "title": "💗 Спасибо, что были с Викой",
+   "body": "Спасибо, что дочитали историю Вики и её непростого выбора после операции. Загляните на нашу страницу в Facebook и нажмите «Нравится», чтобы не пропускать новые истории: ваша поддержка помогает нашей небольшой редакции и дальше публиковать их бесплатно.",
+   "comments": [],
+   "fb_post_url": "",
+   "fb_page_url": "https://www.facebook.com/testpage",
+   "ui": {
+    "btn": "Открыть страницу в Facebook",
+    "body": "Спасибо, что дочитали историю до конца! Подпишитесь на нашу страницу в Facebook, чтобы не пропускать новые истории, — это очень помогает нашей небольшой редакции.",
+    "disc": "Наша страница в Facebook",
+    "foot": "Пара секунд для вас — огромная помощь для нас! 💗",
+    "from": "Заметка от редакции",
+    "hint": "Нажмите «Нравится» на странице — это займёт всего секунду",
+    "title": "💗 Оставайтесь с нами в Facebook!"
+   },
+   "src": {
+    "texts": "llm",
+    "ui": "db"
+   },
+   "usage": {
+    "in": 1702,
+    "out": 85
+   }
+  }
+ }
+}
