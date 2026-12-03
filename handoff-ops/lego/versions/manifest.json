@@ -144,6 +144,15 @@
     "updatedAt": "2026-12-02T14:33:27.853Z",
     "active": true,
     "nodes": 40
+   },
+   {
+    "n": 3,
+    "sha": "fa2ad0222a77",
+    "ts": "2026-12-03 07:52:59",
+    "msg": "пагинация Fetch rows: Pages all + Merge pages",
+    "updatedAt": "2026-12-03T07:52:58.755Z",
+    "active": true,
+    "nodes": 42
    }
   ],
   "dispatcher_tick": [
@@ -188,6 +197,13 @@
     "sha": "8fb789cdb682",
     "ts": "2026-12-02 18:20:30",
     "msg": "merge: снимок линии kw4 (read-only) + реестр с lego-kw4-v56std/luna6std",
+    "rows": 11
+   },
+   {
+    "n": 4,
+    "sha": "792a08c9448e",
+    "ts": "2026-12-03 07:57:28",
+    "msg": "после теста merge v56std на 974",
     "rows": 11
    }
   ],
