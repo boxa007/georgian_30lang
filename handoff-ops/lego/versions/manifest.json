@@ -171,6 +171,15 @@
     "updatedAt": "2026-12-03T08:14:20.442Z",
     "active": true,
     "nodes": 43
+   },
+   {
+    "n": 5,
+    "sha": "399066096a62",
+    "ts": "2026-12-03 08:16:58",
+    "msg": "dry-done фильтр: dry-строка не берётся повторно в том же job",
+    "updatedAt": "2026-12-03T08:16:57.241Z",
+    "active": true,
+    "nodes": 43
    }
   ],
   "dispatcher_tick": [
