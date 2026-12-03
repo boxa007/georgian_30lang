@@ -4,8 +4,8 @@ sys.path.insert(0,'/home/user/ops')
 import br
 from n8n import req,B
 from pgq import _rm
-def make():
-    src=br.br_get('rows/table/974/4881/?user_field_names=true')
+def make(src_id=4881):
+    src=br.br_get('rows/table/974/%d/?user_field_names=true'%src_id)
     body={'text-orig':src['text-orig'],'lang':[13],'image_url':src['image_url'],'website':[95]}
     p='tmpbw-'+uuid.uuid4().hex[:12]
     wf={'name':'TMP sql brw '+p,'nodes':[

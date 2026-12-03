@@ -180,6 +180,15 @@
     "updatedAt": "2026-12-03T08:16:57.241Z",
     "active": true,
     "nodes": 43
+   },
+   {
+    "n": 6,
+    "sha": "93b7a91e0fb6",
+    "ts": "2026-12-03 09:40:48",
+    "msg": "Call worker: mode each (раньше once: воркер получал пачку и брал только первую строку)",
+    "updatedAt": "2026-12-03T09:40:42.855Z",
+    "active": true,
+    "nodes": 43
    }
   ],
   "dispatcher_tick": [
