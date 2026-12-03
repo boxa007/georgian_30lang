@@ -9,6 +9,15 @@
     "updatedAt": "2026-12-01T13:19:24.515Z",
     "active": true,
     "nodes": 21
+   },
+   {
+    "n": 2,
+    "sha": "7684b430a50f",
+    "ts": "2026-12-03 08:13:19",
+    "msg": "deploy LEGO · cta.da [std]",
+    "updatedAt": "2026-12-03T08:13:18.257Z",
+    "active": true,
+    "nodes": 13
    }
   ],
   "text.v56": [
@@ -153,6 +162,15 @@
     "updatedAt": "2026-12-03T07:52:58.755Z",
     "active": true,
     "nodes": 42
+   },
+   {
+    "n": 4,
+    "sha": "6e698fa97bb3",
+    "ts": "2026-12-03 08:14:21",
+    "msg": "автозакрытие dry-claim: Release dry после Call worker",
+    "updatedAt": "2026-12-03T08:14:20.442Z",
+    "active": true,
+    "nodes": 43
    }
   ],
   "dispatcher_tick": [
