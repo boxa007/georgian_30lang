@@ -21,15 +21,33 @@ def sha(body):
     b=json.loads(json.dumps(body)); 
     for n in b['nodes']: n.pop('position',None)
     return hashlib.sha256(json.dumps(b,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:12]
+
+VCURL='https://kuts.air2.top/webhook/lego-vc-save'
+def _tok():
+    try: return open('/home/user/ops/lego/.vc_token').read().strip()
+    except Exception: return ''
+def push(key,n,entry,wfbody,active):
+    """копия снимка в Postgres (lego_versions) — оттуда её видит страница «Версии» и кнопка отката"""
+    import urllib.request,re
+    body={'token':_tok(),'key':key,'n':n,'sha':entry['sha'],'ts':entry['ts'],'msg':entry.get('msg') or '','nodes':entry.get('nodes') or 0,'active':bool(active),'wf':wfbody}
+    txt=json.dumps(body,ensure_ascii=False)
+    txt=re.sub(r'Basic [A-Za-z0-9+/=]{20,}','Basic REDACTED',txt); txt=re.sub(r'Bearer [A-Za-z0-9._-]{30,}','Bearer REDACTED',txt)
+    r=urllib.request.Request(VCURL,data=txt.encode(),method='POST',headers={'Content-Type':'application/json'})
+    try: return json.loads(urllib.request.urlopen(r,timeout=90).read().decode()).get('ok')
+    except Exception as e: print('  push в БД не удался:',str(e)[:80]); return False
+def pgmax(key):
+    try:
+        import pgq; r=pgq.pg("select coalesce(max(n),0) m from lego_versions where key=$q$%s$q$"%key); return int(r[0]['m'])
+    except Exception: return 0
 def snap_key(key,msg='',force=False):
     wid=ids()[key]; w=req('GET','/api/v1/workflows/'+wid); body=clean(w); h=sha(body)
     m=manifest(); vs=m['versions'].setdefault(key,[])
     if vs and vs[-1]['sha']==h and not force: return None
-    n=(vs[-1]['n']+1) if vs else 1
+    n=max((vs[-1]['n'] if vs else 0),pgmax(key))+1
     os.makedirs(f'{D}/{key}',exist_ok=True)
     json.dump({'workflow':body,'active':w.get('active'),'wf_id':wid,'updatedAt':w.get('updatedAt')},open(f'{D}/{key}/{n:04d}.json','w'),ensure_ascii=False)
     vs.append({'n':n,'sha':h,'ts':time.strftime('%Y-%m-%d %H:%M:%S'),'msg':msg,'updatedAt':w.get('updatedAt'),'active':w.get('active'),'nodes':len(body['nodes'])})
-    save_mf(m); return n
+    save_mf(m); push(key,n,vs[-1],body,w.get('active')); return n
 def snap_registry(msg=''):
     import pgq
     rows=pgq.pg("select * from lego_pipelines order by id")
@@ -77,7 +95,23 @@ def diff(key,a=None,b=None):
             if x!=y: res['изменено'].append(k)
     if json.dumps(A['connections'],sort_keys=True)!=json.dumps(B['connections'],sort_keys=True): res['связи']='изменены'
     return res
+def push_all():
+    m=manifest()['versions']; done=0
+    for key,vs in m.items():
+        if key=='registry': continue
+        have=set()
+        try:
+            import pgq; have={int(r['n']) for r in pgq.pg("select n from lego_versions where key=$q$%s$q$"%key) if r.get('n')}
+        except Exception: pass
+        for v in vs:
+            if v['n'] in have: continue
+            f=f"{D}/{key}/{v['n']:04d}.json"
+            if not os.path.exists(f): continue
+            j=json.load(open(f))
+            if push(key,v['n'],v,j['workflow'],j.get('active')): done+=1
+    return done
 if __name__=='__main__':
+    if len(sys.argv)>1 and sys.argv[1]=='push-all': print('залито версий:',push_all()); sys.exit(0)
     a=sys.argv[1:]; cmd=a[0] if a else 'help'
     if cmd=='snap':
         msg=a[a.index('-m')+1] if '-m' in a else 'snap'

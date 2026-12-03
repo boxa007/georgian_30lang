@@ -72,6 +72,7 @@ def build():
         if n['type'].endswith('.webhook'):
             n['parameters']['path']=PATH; n['webhookId']=PATH+'-'+n['name'].split()[-1].lower(); n.pop('id',None)
         if n['name']=='Read registry': n['parameters']['query']=SQL
+        if n['name']=='Check': n['parameters']['jsCode']=n['parameters']['jsCode'].replace('Path=/webhook/gen-config','Path=/webhook/'+PATH)
         if n['name']=='Build page': n['parameters']['jsCode']='// JS-ИСКЛЮЧЕНИЕ: собирает HTML-страницу из реестров pipelines и lego_pipelines\n'+js
         n['id']=str(uuid.uuid4())
     nodes.append({'id':str(uuid.uuid4()),'name':'Note','type':'n8n-nodes-base.stickyNote','typeVersion':1,'position':[0,400],'parameters':{'content':'LEGO · config: КЛОН живого gen-config (nEzyUmuYCTpZe4PR: вход по паролю/cookie, тот же пароль) с селектором версии v1 / v2_LEGO. Прод-конфигуратор не тронут. Build page — JS-исключение (HTML страницы).'}})
