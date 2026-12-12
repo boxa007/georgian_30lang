@@ -1,0 +1,1446 @@
+{
+ "name": "LEGO · text.luna6.mp [std]",
+ "nodes": [
+  {
+   "name": "Start",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "parameters": {
+    "inputSource": "passthrough"
+   },
+   "id": "7267d4dc-5692-4fbf-8f97-848838b8f207",
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "In",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "74ab6fcb-afb5-4eb4-b76c-e819a97c4a7f",
+       "name": "row",
+       "value": "={{ $json.row }}",
+       "type": "object"
+      },
+      {
+       "id": "33f89f0e-1ba4-43ca-8aaa-769ea6f24896",
+       "name": "lang",
+       "value": "={{ Array.isArray($json.row?.lang) ? ($json.row.lang[0]?.value ?? '') : ($json.row?.lang?.value ?? $json.row?.lang ?? '') }}",
+       "type": "string"
+      },
+      {
+       "id": "8d15b365-e0e2-42f4-a4c3-33a7705c8c8a",
+       "name": "text_original",
+       "value": "={{ $json.row?.['text-orig'] || $json.row?.text_original || '' }}",
+       "type": "string"
+      },
+      {
+       "id": "801d077b-9bda-4be0-ab15-665d639f7f5a",
+       "name": "prompts_table",
+       "value": "={{ $json.row?.prompts_table || 978 }}",
+       "type": "number"
+      },
+      {
+       "id": "8ef0667e-7c4c-4541-9073-f45280102bae",
+       "name": "t0",
+       "value": "={{ $now.toMillis() }}",
+       "type": "number"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "f04849d3-c5ab-4779-9306-f30bbac182d6",
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "name": "Input OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "fcbbb9c6-602a-4573-bc3a-1bef56260147",
+       "leftValue": "={{ $json.text_original }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "c14f0ff3-47a5-4199-9a94-1cd701d6471c",
+       "leftValue": "={{ $json.lang }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "looseTypeValidation": true,
+    "options": {}
+   },
+   "id": "5466c9d0-479a-46eb-abe4-a86afb193d8d",
+   "position": [
+    480,
+    0
+   ]
+  },
+  {
+   "name": "Msg input",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a526b23c-f0da-449e-ad92-43eb5cea97e3",
+       "name": "fail_msg",
+       "value": "text-orig/lang пусты или нет входа {row}",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "b85541bc-584b-4ceb-80ef-5d0626be81fe",
+   "position": [
+    720,
+    0
+   ]
+  },
+  {
+   "name": "Read Prompts",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 3000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "method": "GET",
+    "url": "={{ 'https://kuts.air2.top:8443/api/database/rows/table/' + $json.prompts_table + '/?user_field_names=true&size=200' }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 30000
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "EUNPjcjLBFuPpWEF",
+     "name": "Baserow Token (62.169.31.82)"
+    }
+   },
+   "id": "f89867f3-4cea-486b-a9bb-8fecf38e8d65",
+   "position": [
+    960,
+    0
+   ]
+  },
+  {
+   "name": "S00",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst inn = $('In').first().json; const rows = ($('Read Prompts').first().json.results) || [];\nif (!rows.length) throw new Error('таблица промптов пуста или недоступна');\nconst LABEL = {\"ge\": \"грузинский (ქართული ენა, Georgian) — только грузинским алфавитом (მხედრული)\", \"gr\": \"греческий (ελληνικά, Greek) — только греческим алфавитом\", \"cz\": \"Czech\", \"se\": \"Swedish\", \"dk\": \"Danish\", \"ee\": \"Estonian\", \"am\": \"армянский (հայերեն, Armenian) — только армянским алфавитом\", \"by\": \"белорусский (беларуская мова)\", \"kz\": \"казахский (қазақ тілі)\", \"ru\": \"русский\", \"russian\": \"русский\", \"en\": \"English\", \"english\": \"English\", \"uk\": \"украинский (українська мова)\", \"ukrainian\": \"украинский (українська мова)\", \"ua\": \"украинский (українська мова)\", \"pl\": \"Polish\", \"polish\": \"Polish\", \"es\": \"Spanish\", \"spanish\": \"Spanish\", \"pt\": \"Portuguese\", \"portuguese\": \"Portuguese\", \"it\": \"Italian\", \"italian\": \"Italian\", \"de\": \"German\", \"german\": \"German\", \"germany\": \"German\", \"fr\": \"French\", \"french\": \"French\", \"france\": \"French\", \"ro\": \"Romanian\", \"romanian\": \"Romanian\", \"romunian\": \"Romanian\", \"tr\": \"Turkish\", \"turkish\": \"Turkish\", \"cs\": \"Czech\", \"czech\": \"Czech\", \"bg\": \"болгарский (български език)\", \"bulgarian\": \"болгарский (български език)\", \"hu\": \"венгерский (magyar nyelv, Hungarian)\", \"hungarian\": \"венгерский (magyar nyelv, Hungarian)\", \"hungerian\": \"венгерский (magyar nyelv, Hungarian)\", \"ka\": \"грузинский (ქართული ენა, Georgian) — только грузинским алфавитом (მხედრული)\", \"georgian\": \"грузинский (ქართული ენა, Georgian) — только грузинским алфавитом (მხედრული)\", \"hy\": \"армянский (հայերեն, Armenian) — только армянским алфавитом\", \"armenian\": \"армянский (հայերեն, Armenian) — только армянским алфавитом\", \"sr\": \"сербский (српски језик)\", \"serbian\": \"сербский (српски језик)\", \"el\": \"греческий (ελληνικά, Greek) — только греческим алфавитом\", \"greek\": \"греческий (ελληνικά, Greek) — только греческим алфавитом\", \"nl\": \"Dutch\", \"dutch\": \"Dutch\", \"sk\": \"Slovak\", \"slovak\": \"Slovak\", \"hr\": \"Croatian\", \"croatian\": \"Croatian\", \"lt\": \"Lithuanian\", \"lv\": \"Latvian\", \"et\": \"Estonian\", \"fi\": \"Finnish\", \"sv\": \"Swedish\", \"da\": \"Danish\", \"no\": \"Norwegian\", \"kk\": \"казахский (қазақ тілі)\", \"az\": \"Azerbaijani\", \"uz\": \"Uzbek\", \"he\": \"Hebrew\", \"ar\": \"Arabic\", \"be\": \"белорусский (беларуская мова)\"}; const lang = String(inn.lang || '').toLowerCase(); const label = LABEL[lang] || inn.lang;\nconst off = (v) => ['0','false','нет','no','off','выкл'].includes(String(v === undefined || v === null ? '1' : v).trim().toLowerCase());\nconst prompts = {}; let rules = '';\nfor (const r of rows) { const st = String(r.step || '').trim(); if (!st || off(r.active)) continue; const rl = String(r.lang || '').trim().toLowerCase(); if (rl && rl !== lang && rl !== String(label).toLowerCase()) continue;\n  const rec = { prompt: String(r.prompt || ''), model: r.model, effort: r.effort, lang: rl }; if (st.toUpperCase() === 'RULES') { if (!rules || rl) rules = rec.prompt; } else if (!prompts[st] || rl) prompts[st] = rec; }\nconst ctx = { lang: inn.lang, label, text_original: String(inn.text_original || '').slice(0, 14000), prompts, rules: rules.split('{{ЯЗЫК}}').join(label), usage: { in: 0, out: 0 }, log: [], t0: inn.t0 };\nif (!rules) throw new Error('в таблице нет строки RULES');\nconst req = prep(ctx, '00', 0, {\"effort\": \"medium\", \"max\": 7000}); ctx.prompts_src = Object.keys(prompts).sort().join(',');\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "7eeaf6a4-6325-4a03-b729-48a9326625fb",
+   "position": [
+    1200,
+    0
+   ]
+  },
+  {
+   "name": "AI 00",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "2cd91983-51c9-40e1-9827-268cc2617065",
+   "position": [
+    1440,
+    0
+   ]
+  },
+  {
+   "name": "S01",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S00').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n\nconst o = J(raw); if (!o.parts || o.parts.length !== 4 || !o.conflict) throw new Error('анализ 00: нет conflict или 4 частей'); ctx.osnova = o; ctx.hero_name = String(o.hero_name || (o.characters && o.characters[0] && o.characters[0].name) || '').trim(); ctx.log.push('00 анализ: ' + o.parts.length + ' части в плане');\n\nconst req = prep(ctx, '01', 0, {\"effort\": \"low\", \"max\": 3000});\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "1014fa35-8e7b-4b07-ae64-726692a2b7a4",
+   "position": [
+    1680,
+    0
+   ]
+  },
+  {
+   "name": "AI 01",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "dca102e1-86dc-474f-8eba-8ac00ad76152",
+   "position": [
+    1920,
+    0
+   ]
+  },
+  {
+   "name": "S02",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S01').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n\nconst o = J(raw); let t = String(o.best || (o.variants || [])[0] || '').trim().replace(/^[\"«]|[\"»]$/g, ''); if (t.length < 25) throw new Error('заголовок слишком короткий: ' + t); const bl = badLang(t, ctx.lang); if (bl) throw new Error('заголовок: ' + bl); ctx.title = t; ctx.log.push('01 заголовок: ' + (o.variants || []).length + ' вариантов');\n\nconst req = prep(ctx, '02', 1, {\"effort\": \"medium\", \"max\": 14000});\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "12babbce-4a0c-460e-a0ad-712653cb00ba",
+   "position": [
+    2160,
+    0
+   ]
+  },
+  {
+   "name": "AI 02",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "ddf1ef63-d464-44a4-9ae5-c6addfafe4d3",
+   "position": [
+    2400,
+    0
+   ]
+  },
+  {
+   "name": "S03",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S02').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n\nconst t = clean(raw); if (t.length < 1500) throw new Error('часть 1 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 1: ' + bl); ctx.part1 = t; ctx.log.push('02 часть 1: ' + t.length);\n\nconst req = prep(ctx, '03', 0, {\"effort\": \"low\", \"max\": 10000});\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "5dd315d3-e60d-4679-b308-db76303fc825",
+   "position": [
+    2640,
+    0
+   ]
+  },
+  {
+   "name": "AI 03",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "d52fc7e0-c7c6-49ee-a2d5-cbc26137d2db",
+   "position": [
+    2880,
+    0
+   ]
+  },
+  {
+   "name": "S05",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S03').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n\nconst o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part1.length && startOk(ctx.part1, t) && !badLang(t, ctx.lang)) { ctx.part1 = t; ctx.log.push('03 обрыв части 1 изменён'); } else ctx.log.push('03 правка отклонена (изменено начало/короче/язык) — оставлена прежняя часть 1');\n\nconst req = prep(ctx, '05', 2, {\"effort\": \"medium\", \"max\": 14000});\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "a854738a-971b-4f77-81b9-eb74db966553",
+   "position": [
+    3120,
+    0
+   ]
+  },
+  {
+   "name": "AI 05",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "577ca6f1-959e-4a4f-b776-fa9c9fa74fa7",
+   "position": [
+    3360,
+    0
+   ]
+  },
+  {
+   "name": "S06",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S05').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n\nconst t = clean(raw); if (t.length < 1500) throw new Error('часть 2 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 2: ' + bl); ctx.part2 = t; ctx.log.push('05 часть 2: ' + t.length);\n\nconst req = prep(ctx, '06', 0, {\"effort\": \"low\", \"max\": 10000});\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "6a2ff191-5f84-40c5-98a0-64ec84aec3bf",
+   "position": [
+    3600,
+    0
+   ]
+  },
+  {
+   "name": "AI 06",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "6d7aaba3-76c5-4930-ab42-c2ef34811541",
+   "position": [
+    3840,
+    0
+   ]
+  },
+  {
+   "name": "S10",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S06').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n\nconst o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part2.length && startOk(ctx.part2, t) && !badLang(t, ctx.lang)) { ctx.part2 = t; ctx.log.push('06 обрыв части 2 изменён'); } else ctx.log.push('06 правка отклонена — оставлена прежняя часть 2');\n\nconst req = prep(ctx, '10', 3, {\"effort\": \"medium\", \"max\": 16000});\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "acf99794-99f0-43ed-90d8-343bf4382c2a",
+   "position": [
+    4080,
+    0
+   ]
+  },
+  {
+   "name": "AI 10",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "1b33a67b-1f39-4a4e-b39c-4e4a1ab34229",
+   "position": [
+    4320,
+    0
+   ]
+  },
+  {
+   "name": "S11",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S10').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n\nconst t = clean(raw); if (t.length < 1500) throw new Error('часть 3 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 3: ' + bl); ctx.part3 = t; ctx.log.push('10 часть 3: ' + t.length);\n\nconst req = prep(ctx, '11', 0, {\"effort\": \"low\", \"max\": 12000});\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "11d19331-c7ae-4ae8-945b-4cc0d608b973",
+   "position": [
+    4560,
+    0
+   ]
+  },
+  {
+   "name": "AI 11",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "f89fbdcd-4a83-4085-a209-37405ecba2a7",
+   "position": [
+    4800,
+    0
+   ]
+  },
+  {
+   "name": "S12",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S11').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n\nconst o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part3.length && startOk(ctx.part3, t) && !badLang(t, ctx.lang)) { ctx.part3 = t; ctx.log.push('11 обрыв части 3 изменён'); } else ctx.log.push('11 правка отклонена — оставлена прежняя часть 3');\nconst tz = String(o.teaser || '').trim(); if (tz.length < 15) throw new Error('11: пустой тизер'); ctx.teaser = tz;\n\nconst req = prep(ctx, '12', 4, {\"effort\": \"medium\", \"max\": 18000});\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "e9cbad5f-e51c-4fc3-ae7d-3200d388fff1",
+   "position": [
+    5040,
+    0
+   ]
+  },
+  {
+   "name": "AI 12",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "6db9849b-50e9-4af7-b9c9-5202f1a8c084",
+   "position": [
+    5280,
+    0
+   ]
+  },
+  {
+   "name": "S13",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S12').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n\nconst t = clean(raw); if (t.length < 2500) throw new Error('часть 4 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 4: ' + bl); ctx.part4 = t; ctx.log.push('12 часть 4: ' + t.length);\n\nconst req = prep(ctx, '13', 0, {\"effort\": \"low\", \"max\": 5000});\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "ca3939a4-1592-41a5-bcf6-5d0b6fd582e7",
+   "position": [
+    5520,
+    0
+   ]
+  },
+  {
+   "name": "AI 13",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "4c5e537f-935b-42db-ad68-1a6d6bdc6712",
+   "position": [
+    5760,
+    0
+   ]
+  },
+  {
+   "name": "S14",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S13').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n\nconst o = J(raw); const need = ['part2_label','part3_label','part4_label','final_badge','final_title','final_quote','final_button','final_note']; const miss = need.filter(k => !String(o[k] || '').trim()); if (miss.length) throw new Error('13: нет полей ' + miss.join(',')); ctx.card = {}; for (const k of need) ctx.card[k] = String(o[k]).trim(); ctx.log.push('13 карточка и метки готовы');\n\nconst req = prep(ctx, '14', 0, {\"effort\": \"low\", \"max\": 9000});\nreturn [{ json: { ctx, req } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "847fe1e3-b639-4451-907d-278432a3c314",
+   "position": [
+    6000,
+    0
+   ]
+  },
+  {
+   "name": "AI 14",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 2.1,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueErrorOutput",
+   "parameters": {
+    "modelId": {
+     "__rl": true,
+     "value": "={{ $json.req.model }}",
+     "mode": "id"
+    },
+    "responses": {
+     "values": [
+      {
+       "role": "system",
+       "content": "Выполни задачу строго по инструкции пользователя. Отвечай только тем, что просят."
+      },
+      {
+       "content": "={{ $json.req.prompt }}"
+      }
+     ]
+    },
+    "builtInTools": {},
+    "simplify": false,
+    "options": {
+     "maxTokens": "={{ $json.req.max }}",
+     "reasoning": {
+      "reasoningOptions": {
+       "effort": "={{ $json.req.effort }}"
+      }
+     },
+     "timeout": 420000
+    }
+   },
+   "credentials": {
+    "openAiApi": {
+     "id": "LxJl5BNYD3w1oDoL",
+     "name": "Sergey_api"
+    }
+   },
+   "id": "ba3fff4e-c15f-4e5a-8a01-90cf45976128",
+   "position": [
+    6240,
+    0
+   ]
+  },
+  {
+   "name": "SX",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "parameters": {
+    "jsCode": "// JS-ИСКЛЮЧЕНИЕ: применение точечных правок контроля качества, чистка швов, сборка 17 полей\n\nconst J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };\nconst TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };\nconst addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };\nconst clean = (t) => String(t || '').replace(/\\r/g, '').replace(/^\\s*(ЧАСТЬ|Часть|PART|Part)\\s*\\d+\\s*[:.\\-—]?\\s*$/gm, '').replace(/\\*\\*/g, '').replace(/\\n{3,}/g, '\\n\\n').trim();\nconst CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];\nconst badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;\n  const cyr = cnt(/\\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u) / L.length;\n  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';\n  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';\n  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };\nconst startOk = (orig, neu) => { const n = (s) => String(s).replace(/\\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };\nconst fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);\n  const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';\n  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };\n  for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };\nconst prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);\n  const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;\n  return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };\n\nconst P = $('S14').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\nconst o = J(raw); const issues = Array.isArray(o.issues) ? o.issues : [];\nconst parts = { 1: ctx.part1, 2: ctx.part2, 3: ctx.part3, 4: ctx.part4 }; let applied = 0; const open = [];\nconst paras = (t) => t.split(/\\n+/).filter(x => x.trim());\nfor (const it of issues.slice(0, 12)) { const q = String(it.quote || '').trim(); const f = String(it.fix || '').trim(); const n = Number(it.part) || 0; const tag = (it.type || '?') + ' ч' + n + ': ' + String(it.note || '').slice(0, 100);\n  if (!q || !f || q.length < 15 || !parts[n]) { open.push(tag + ' [нет правки]'); continue; }\n  if (parts[n].split(q).length !== 2) { open.push(tag + ' [цитата не найдена ровно один раз]'); continue; }\n  const ps = paras(parts[n]); if (n < 4 && (((ps[0] || '').includes(q)) || ((ps[ps.length - 1] || '').includes(q)))) { open.push(tag + ' [правка в обрыве запрещена]'); continue; }\n  const r = f.length / q.length; if (r < 0.6 || r > 1.6) { open.push(tag + ' [длина правки]'); continue; }\n  if (badLang(f, ctx.lang)) { open.push(tag + ' [язык правки]'); continue; }\n  parts[n] = parts[n].replace(q, () => f); applied++; }\nconst lint = (t) => { let u = String(t).replace(/(^|\\n)[ \\t]*[—–-][ \\t]*[—–-][ \\t]*/g, '$1— ').replace(/([?!])\\.(?!\\.)/g, '$1').replace(/[ \\t]+([,.!?…])/g, '$1').replace(/ {2,}/g, ' ').replace(/\\n{3,}/g, '\\n\\n'); return u.trim(); };\nconst c = ctx.card;\nconst story = { headline: ctx.title, hero_name: ctx.hero_name, part1: lint(parts[1]), part2: lint(parts[2]), part3: lint(parts[3]), part4: lint(parts[4]), cta_part1: '', cta_part2: '', part2_label: c.part2_label, part3_label: c.part3_label, part4_label: c.part4_label, final_badge: c.final_badge, final_title: c.final_title, final_lead: ctx.teaser, final_quote: c.final_quote, final_button: c.final_button, final_note: c.final_note };\nconst cost = Math.round((ctx.usage.in * 0.1 + ctx.usage.out * 0.5) / 1e4) / 100;\nreturn [{ json: { story, qc: { issues: issues.length, applied, open }, log: ctx.log, usage: ctx.usage, cost_usd: cost, prompts: ctx.prompts_src, lang_key: String(ctx.lang || '') } }];\n"
+   },
+   "onError": "continueErrorOutput",
+   "id": "1800d828-cf97-480f-b188-921cb00e44ac",
+   "position": [
+    6480,
+    0
+   ]
+  },
+  {
+   "name": "Out",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "456d6c69-c28d-4607-901e-3d64faa48b1b",
+       "name": "ok",
+       "value": "={{ !!$json.story.headline && !!$json.story.part1 && !!$json.story.part2 && !!$json.story.part3 && !!$json.story.part4 }}",
+       "type": "boolean"
+      },
+      {
+       "id": "374639e8-4c17-4c65-9d41-3c35bd86393b",
+       "name": "story",
+       "value": "={{ $json.story }}",
+       "type": "object"
+      },
+      {
+       "id": "3ab137bf-3d0e-4cc7-b351-c4d067a26f6d",
+       "name": "meta",
+       "value": "={{ { module:'text.luna6.mp', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:null, lang_key:$json.lang_key, steps:$json.log, qc:$json.qc, usage:$json.usage, cost_usd:$json.cost_usd, prompts:$json.prompts } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "d5a09d8d-a6a6-4322-a344-0fa9e15c06fe",
+   "position": [
+    6720,
+    0
+   ]
+  },
+  {
+   "name": "Fail",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "fd9ebba4-1cd7-4444-b7c1-2b0a4618b74e",
+       "name": "ok",
+       "value": "={{ false }}",
+       "type": "boolean"
+      },
+      {
+       "id": "cb633f58-41b1-4e99-aed1-863b8f417215",
+       "name": "story",
+       "value": "={{ null }}",
+       "type": "object"
+      },
+      {
+       "id": "a29e8e46-aee0-495f-bd9b-701b3d8c3f04",
+       "name": "meta",
+       "value": "={{ { module:'text.luna6.mp', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:String($json.fail_msg || $json.error?.message || $json.error || $json.message || 'неизвестная ошибка').slice(0,800), failed_at:$prevNode.name } }}",
+       "type": "object"
+      }
+     ]
+    },
+    "includeOtherFields": false,
+    "options": {}
+   },
+   "id": "a8cf2a71-8991-4a4e-a005-92b071a15d53",
+   "position": [
+    6960,
+    0
+   ]
+  },
+  {
+   "name": "Sticky",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "parameters": {
+    "content": "LEGO text.luna6.mp [std]: многопромптовая схема. Промпты берутся из таблицы Baserow (по умолчанию 978): шаги 00–14 + RULES, язык = колонка lang (пусто = все). Вход {row}; выход {ok, story{17 полей}, meta{steps, qc, usage, cost_usd}}.\nJS-ИСКЛЮЧЕНИЯ: S00…S14, SX (подстановка токенов, разбор, проверки). HTTP: Read Prompts (Baserow REST).",
+    "width": 480,
+    "height": 200
+   },
+   "id": "3516eea6-e8d4-4cc6-a0c5-0d61fdda22d7",
+   "position": [
+    7200,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Start": {
+   "main": [
+    [
+     {
+      "node": "In",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "In": {
+   "main": [
+    [
+     {
+      "node": "Input OK?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Input OK?": {
+   "main": [
+    [
+     {
+      "node": "Read Prompts",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Msg input",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Msg input": {
+   "main": [
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Prompts": {
+   "main": [
+    [
+     {
+      "node": "S00",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S00": {
+   "main": [
+    [
+     {
+      "node": "AI 00",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 00": {
+   "main": [
+    [
+     {
+      "node": "S01",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S01": {
+   "main": [
+    [
+     {
+      "node": "AI 01",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 01": {
+   "main": [
+    [
+     {
+      "node": "S02",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S02": {
+   "main": [
+    [
+     {
+      "node": "AI 02",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 02": {
+   "main": [
+    [
+     {
+      "node": "S03",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S03": {
+   "main": [
+    [
+     {
+      "node": "AI 03",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 03": {
+   "main": [
+    [
+     {
+      "node": "S05",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S05": {
+   "main": [
+    [
+     {
+      "node": "AI 05",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 05": {
+   "main": [
+    [
+     {
+      "node": "S06",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S06": {
+   "main": [
+    [
+     {
+      "node": "AI 06",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 06": {
+   "main": [
+    [
+     {
+      "node": "S10",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S10": {
+   "main": [
+    [
+     {
+      "node": "AI 10",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 10": {
+   "main": [
+    [
+     {
+      "node": "S11",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S11": {
+   "main": [
+    [
+     {
+      "node": "AI 11",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 11": {
+   "main": [
+    [
+     {
+      "node": "S12",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S12": {
+   "main": [
+    [
+     {
+      "node": "AI 12",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 12": {
+   "main": [
+    [
+     {
+      "node": "S13",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S13": {
+   "main": [
+    [
+     {
+      "node": "AI 13",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 13": {
+   "main": [
+    [
+     {
+      "node": "S14",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "S14": {
+   "main": [
+    [
+     {
+      "node": "AI 14",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI 14": {
+   "main": [
+    [
+     {
+      "node": "SX",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "SX": {
+   "main": [
+    [
+     {
+      "node": "Out",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Fail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "executionTimeout": 1500,
+  "callerPolicy": "workflowsFromSameOwner"
+ }
+}
