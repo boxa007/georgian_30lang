@@ -383,3 +383,5 @@
   - заголовки `luna6_dry.py`, `v17_extract.py`, `disc_unit.py`, `disc_test.py`, `modular/test_lego1.py`, `test_lego2.py`, `fix_nl.py`, `fix_cta2.py`, `send_tg.py`, `watch20.py`.
 - Результаты: `/home/user/ops/live_dry/*/summary.json`.
 - 02.12: `endings_static_check.py`, `endings_test.py` (регрессия концовок), `fix_kw3.py`…`fix_kw5.py`, `modular/CTA_METHODS.md`, `kw5_endings_12.txt`, `kw4_endings_48.txt` (старый, с нарушением R-69 — для сравнения), `modular/build_lego3.py`…`build_lego11.py` (LEGO), `modular/e2e_live.py`, `modular/worker_harness.py`.
+
+| R-85 | Судья по чек-листу разбора ChatGPT (10 критериев 0–10 + 14 правил редактора + штрафы кодом): `mp_eval/judge.py`, модель только gpt-6-luna. Заменяет запрет R-82 «без судей» по прямой просьбе пользователя 12.12. Динамика: i3 ≈5.8, i4 ≈6.9, i6 ≈7.0 (до штрафов), правил 55/56; ориентир ChatGPT: старый метод 7.8, Луна+редактор 7.1 | 12.12 | TC-62 |
