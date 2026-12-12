@@ -7,10 +7,10 @@ PROMPTS_TABLE=978
 STEPS=[  # (шаг, json?, max_tokens, effort по умолчанию, номер части для {{ПЛАН_ЧАСТИ}})
  ('00',True,16000,'medium',0),('01',True,5000,'low',0),('02',False,16000,'medium',1),('03',True,12000,'low',0),('04',True,3000,'low',0),
  ('05',False,16000,'medium',2),('06',True,12000,'low',0),('10',False,18000,'medium',3),('11',True,14000,'low',0),
- ('12',False,20000,'medium',4),('13',True,6000,'low',0),('14',True,12000,'low',0)]
+ ('12',False,20000,'medium',4),('14',True,12000,'low',0),('15',True,26000,'medium',0),('13',True,6000,'low',0)]
 WHY_S='подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать'
 HELP=r"""
-const J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };
+const J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); try { return JSON.parse(t.slice(a, b + 1)); } catch (e1) { let d = 0, q = false, esc = false; for (let i = a; i < t.length; i++) { const ch = t[i]; if (q) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') q = false; continue; } if (ch === '"') q = true; else if (ch === '{') d++; else if (ch === '}') { d--; if (d === 0) return JSON.parse(t.slice(a, i + 1).replace(/[\u0000-\u001f]/g, (c) => c === '\n' ? '\\n' : ' ')); } } throw e1; } };
 const TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };
 const addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };
 const clean = (t) => String(t || '').replace(/\r/g, '').replace(/^\s*(ЧАСТЬ|Часть|PART|Part)\s*\d+\s*[:.\-—]?\s*$/gm, '').replace(/\*\*/g, '').replace(/\n{3,}/g, '\n\n').trim();
@@ -23,7 +23,7 @@ const badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const
 const startOk = (orig, neu) => { const n = (s) => String(s).replace(/\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };
 const fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);
   const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';
-  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan, 'КОНЕЦ_ЧАСТИ1': String(ctx.part1 || '').slice(-900), 'КОНЕЦ_ЧАСТИ2': String(ctx.part2 || '').slice(-900), 'КОНЕЦ_ЧАСТИ3': String(ctx.part3 || '').slice(-900), 'СИД_КАТЕГОРИЯ': (ctx.seed && ctx.seed.cat) || '', 'СИД_ТЕКСТ': (ctx.seed && ctx.seed.text) || '' };
+  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan, 'КОНЕЦ_ЧАСТИ1': String(ctx.part1 || '').slice(-900), 'КОНЕЦ_ЧАСТИ2': String(ctx.part2 || '').slice(-900), 'КОНЕЦ_ЧАСТИ3': String(ctx.part3 || '').slice(-900), 'ЗАМЕЧАНИЯ': ctx.qc_notes || '', 'СИД_КАТЕГОРИЯ': (ctx.seed && ctx.seed.cat) || '', 'СИД_ТЕКСТ': (ctx.seed && ctx.seed.text) || '' };
   for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };
 const SEEDS = [ { cat: 'neutral', w: 20, t: ['Продолжение истории находится в первом комментарии. 👇','Вторая часть уже опубликована в первом комментарии. 👇','Оставшаяся часть истории находится в первом комментарии.','История продолжается в комментариях. 👇','Финальная часть опубликована в первом комментарии.','Остальная часть уже доступна в комментариях.','Продолжение размещено в первом комментарии.','Читайте дальше в комментариях. 👇','История продолжается в первом комментарии.'] },
   { cat: 'emotional', w: 15, t: ['❤️ Признаюсь честно, финал этой истории тронул меня до глубины души.\nПродолжение уже в первом комментарии. 👇','Честно говоря, я еще долго не мог прийти в себя после того, чем всё закончилось.\nПродолжение — в комментариях. 👇','После этого момента невозможно остаться равнодушным…\nПродолжение находится в первом комментарии. 👇','Иногда одна история может изменить взгляд на многие вещи.\nПродолжение находится в комментариях. 👇','После этих событий многое стало совсем другим…\nПродолжение находится в первом комментарии. 👇'] },
@@ -97,24 +97,39 @@ const t = clean(raw); if (t.length < 2500) throw new Error('часть 4 сли�
 '13':r"""
 const o = J(raw); const need = ['part2_label','part3_label','part4_label','final_badge','final_title','final_quote','final_button','final_note']; const miss = need.filter(k => !String(o[k] || '').trim()); if (miss.length) throw new Error('13: нет полей ' + miss.join(',')); ctx.card = {}; for (const k of need) ctx.card[k] = String(o[k]).trim(); ctx.log.push('13 карточка и метки готовы');
 """,
-}
-FINAL=HELP+r"""
-const P = $('S14').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);
+'14':r"""
 const o = J(raw); const issues = Array.isArray(o.issues) ? o.issues : [];
 const parts = { 1: ctx.part1, 2: ctx.part2, 3: ctx.part3, 4: ctx.part4 }; let applied = 0; const open = [];
 const paras = (t) => t.split(/\n+/).filter(x => x.trim());
-for (const it of issues.slice(0, 12)) { const q = String(it.quote || '').trim(); const f = String(it.fix || '').trim(); const n = Number(it.part) || 0; const tag = (it.type || '?') + ' ч' + n + ': ' + String(it.note || '').slice(0, 100);
+for (const it of issues.slice(0, 12)) { const q = String(it.quote || '').trim(); const f = String(it.fix || '').trim(); const n = Number(it.part) || 0; const tag = (it.type || '?') + ' ч' + n + ': ' + String(it.note || '').slice(0, 160);
   if (!q || !f || q.length < 15 || !parts[n]) { open.push(tag + ' [нет правки]'); continue; }
   if (parts[n].split(q).length !== 2) { open.push(tag + ' [цитата не найдена ровно один раз]'); continue; }
   const ps = paras(parts[n]); if (n < 4 && (((ps[0] || '').includes(q)) || ((ps[ps.length - 1] || '').includes(q)))) { open.push(tag + ' [правка в обрыве запрещена]'); continue; }
   const r = f.length / q.length; if (r < 0.6 || r > 1.6) { open.push(tag + ' [длина правки]'); continue; }
   if (badLang(f, ctx.lang)) { open.push(tag + ' [язык правки]'); continue; }
   parts[n] = parts[n].replace(q, () => f); applied++; }
+ctx.part1 = parts[1]; ctx.part2 = parts[2]; ctx.part3 = parts[3]; ctx.part4 = parts[4];
+ctx.qc = { issues: issues.length, applied, open }; ctx.qc_notes = open.length ? open.join('\n') : 'замечаний нет'; ctx.log.push('14 проверка: ' + issues.length + ' замечаний, исправлено ' + applied);
+""",
+'15':r"""
+const o = J(raw); const ch = Array.isArray(o.changes) ? o.changes : []; let done = 0; const rej = [];
+const orig = { 1: ctx.part1, 2: ctx.part2, 3: ctx.part3, 4: ctx.part4 }; const ncmp = (x) => String(x).replace(/\s+/g, ' ').trim();
+for (const c of ch.slice(0, 3)) { const n = Number(c.part) || 0; const t = clean(c.text); const old = orig[n]; if (!old) { rej.push('часть ' + n + ' неизвестна'); continue; }
+  const r = t.length / old.length; if (r < 0.5 || r > 1.3 || t.length < (n === 4 ? 2500 : 1800)) { rej.push('ч' + n + ': длина ' + Math.round(r * 100) + '%'); continue; }
+  if (ncmp(t).slice(0, 160) !== ncmp(old).slice(0, 160)) { rej.push('ч' + n + ': изменено начало (стык)'); continue; }
+  if (n < 4 && !/…\s*$/.test(t)) { rej.push('ч' + n + ': нет «…» в конце'); continue; }
+  if (badLang(t, ctx.lang)) { rej.push('ч' + n + ': язык'); continue; }
+  ctx['part' + n] = t; done++; }
+ctx.edit = { changed: done, rejected: rej, notes: String(o.notes || '').slice(0, 300) }; ctx.log.push('15 редактор: переписано частей ' + done + (rej.length ? ', отклонено: ' + rej.join('; ') : ''));
+""",
+}
+FINAL=HELP+r"""
+const P = $('S13').first().json; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);
+const o = J(raw); const need = ['part2_label','part3_label','part4_label','final_badge','final_title','final_quote','final_button','final_note']; const miss = need.filter(k => !String(o[k] || '').trim()); if (miss.length) throw new Error('13: нет полей ' + miss.join(',')); const c = {}; for (const k of need) c[k] = String(o[k]).trim(); ctx.log.push('13 карточка и метки готовы');
 const lint = (t) => { let u = String(t).replace(/(^|\n)[ \t]*[—–-][ \t]*[—–-][ \t]*/g, '$1— ').replace(/([?!])\.(?!\.)/g, '$1').replace(/[ \t]+([,.!?…])/g, '$1').replace(/ {2,}/g, ' ').replace(/\n{3,}/g, '\n\n'); return u.trim(); };
-const c = ctx.card;
-const story = { headline: ctx.title, hero_name: ctx.hero_name, part1: lint(parts[1]), part2: lint(parts[2]), part3: lint(parts[3]), part4: lint(parts[4]), cta_part1: ctx.cta.cta_part1, cta_part2: ctx.cta.cta_part2, part2_label: c.part2_label, part3_label: c.part3_label, part4_label: c.part4_label, final_badge: c.final_badge, final_title: c.final_title, final_lead: ctx.teaser, final_quote: c.final_quote, final_button: c.final_button, final_note: c.final_note };
+const story = { headline: ctx.title, hero_name: ctx.hero_name, part1: lint(ctx.part1), part2: lint(ctx.part2), part3: lint(ctx.part3), part4: lint(ctx.part4), cta_part1: ctx.cta.cta_part1, cta_part2: ctx.cta.cta_part2, part2_label: c.part2_label, part3_label: c.part3_label, part4_label: c.part4_label, final_badge: c.final_badge, final_title: c.final_title, final_lead: ctx.teaser, final_quote: c.final_quote, final_button: c.final_button, final_note: c.final_note };
 const cost = Math.round((ctx.usage.in * 0.1 + ctx.usage.out * 0.5) / 100) / 10000;
-return [{ json: { story, qc: { issues: issues.length, applied, open }, log: ctx.log, usage: ctx.usage, cost_usd: cost, prompts: ctx.prompts_src, lang_key: String(ctx.lang || ''), debug: { hooks: ctx.hooks, variants: ctx.variants, cliffs: ctx.cliffs } } }];
+return [{ json: { story, qc: Object.assign({}, ctx.qc, { edit: ctx.edit }), log: ctx.log, usage: ctx.usage, cost_usd: cost, prompts: ctx.prompts_src, lang_key: String(ctx.lang || ''), debug: { hooks: ctx.hooks, variants: ctx.variants, cliffs: ctx.cliffs } } }];
 """
 def build():
     w=WF('LEGO · text.luna6.mp [std]',timeout=1500)
