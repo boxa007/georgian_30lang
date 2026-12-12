@@ -5,7 +5,7 @@ import build_luna6 as BL
 LABEL=BL.LABEL
 PROMPTS_TABLE=978
 STEPS=[  # (шаг, json?, max_tokens, effort по умолчанию, номер части для {{ПЛАН_ЧАСТИ}})
- ('00',True,7000,'medium',0),('01',True,3000,'low',0),('02',False,14000,'medium',1),('03',True,10000,'low',0),
+ ('00',True,7000,'medium',0),('01',True,3000,'low',0),('02',False,14000,'medium',1),('03',True,10000,'low',0),('04',True,2500,'low',0),
  ('05',False,14000,'medium',2),('06',True,10000,'low',0),('10',False,16000,'medium',3),('11',True,12000,'low',0),
  ('12',False,18000,'medium',4),('13',True,5000,'low',0),('14',True,9000,'low',0)]
 WHY_S='подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать'
@@ -23,8 +23,13 @@ const badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const
 const startOk = (orig, neu) => { const n = (s) => String(s).replace(/\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };
 const fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);
   const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';
-  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan };
+  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan, 'СИД_КАТЕГОРИЯ': (ctx.seed && ctx.seed.cat) || '', 'СИД_ТЕКСТ': (ctx.seed && ctx.seed.text) || '' };
   for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };
+const SEEDS = [ { cat: 'neutral', w: 20, t: ['Продолжение истории находится в первом комментарии. 👇','Вторая часть уже опубликована в первом комментарии. 👇','Оставшаяся часть истории находится в первом комментарии.','История продолжается в комментариях. 👇','Финальная часть опубликована в первом комментарии.','Остальная часть уже доступна в комментариях.','Продолжение размещено в первом комментарии.','Читайте дальше в комментариях. 👇','История продолжается в первом комментарии.'] },
+  { cat: 'emotional', w: 15, t: ['❤️ Признаюсь честно, финал этой истории тронул меня до глубины души.\nПродолжение уже в первом комментарии. 👇','Честно говоря, я еще долго не мог прийти в себя после того, чем всё закончилось.\nПродолжение — в комментариях. 👇','После этого момента невозможно остаться равнодушным…\nПродолжение находится в первом комментарии. 👇','Иногда одна история может изменить взгляд на многие вещи.\nПродолжение находится в комментариях. 👇','После этих событий многое стало совсем другим…\nПродолжение находится в первом комментарии. 👇'] },
+  { cat: 'gratitude', w: 20, t: ['❤️ Спасибо, что дочитали до этого момента.\nПродолжение уже ждет вас в первом комментарии. 👇','Спасибо, что уделили этой истории свое время.\nПродолжение находится в комментариях. 👇','Спасибо, что остались до самого интересного.\nПродолжение находится в первом комментарии. 👇','Я искренне благодарен каждому, кто дочитывает истории до конца.\nПродолжение уже ниже. 👇','Спасибо, что уделили несколько минут этой истории.\nПродолжение находится в комментариях. 👇','Спасибо за ваше время и интерес к этой истории.\nПродолжение находится в комментариях. 👇'] },
+  { cat: 'intrigue', w: 15, t: ['Именно в этот момент всё пошло совсем не так…\nПродолжение уже в первом комментарии. 👇','То, что произошло дальше, никто не мог предвидеть.\nПродолжение находится в комментариях. 👇','Самое неожиданное произошло сразу после этого…\nПродолжение — в первом комментарии. 👇','Никто не ожидал такого поворота событий.\nПродолжение находится в комментариях. 👇','То, что случилось дальше, невозможно было объяснить сразу.\nПродолжение уже в первом комментарии. 👇'] } ];
+const pickSeed = () => { let r = Math.random() * SEEDS.reduce((a, c) => a + c.w, 0); let ch = SEEDS[0]; for (const c of SEEDS) { if (r < c.w) { ch = c; break; } r -= c.w; } return { cat: ch.cat, text: ch.t[Math.floor(Math.random() * ch.t.length)] }; };
 const prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step]; if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n);
   const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;
   return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };
@@ -66,6 +71,12 @@ const t = clean(raw); if (t.length < 1500) throw new Error('часть 1 сли�
 """,
 '03':r"""
 const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part1.length && startOk(ctx.part1, t) && !badLang(t, ctx.lang)) { ctx.part1 = t; ctx.log.push('03 обрыв части 1 изменён'); } else ctx.log.push('03 правка отклонена (изменено начало/короче/язык) — оставлена прежняя часть 1');
+ctx.seed = pickSeed();
+""",
+'04':r"""
+const o = J(raw); let a = String(o.cta_part1 || '').trim(); let b = String(o.cta_part2 || '').trim(); if (a.length < 10 || b.length < 5) throw new Error('04: пустой указатель');
+if (!/👇|⬇/.test(a)) a += ' 👇'; if (/[?？]/.test(a) || /[«»„“"]/.test(a)) throw new Error('04: в указателе вопрос или кавычки (R-69): ' + a.slice(0, 80)); const w = a.replace(/[\u{1F300}-\u{1FAFF}☀-➿⬆⬇❤️]/gu, ' ').split(/\s+/).filter(Boolean).length; if (w > 45) throw new Error('04: указатель длиннее 45 слов');
+const bl = badLang(a + ' ' + b, ctx.lang); if (bl) throw new Error('04: ' + bl); ctx.cta = { cta_part1: a, cta_part2: b }; ctx.log.push('04 указатель «' + ctx.seed.cat + '»');
 """,
 '05':r"""
 const t = clean(raw); if (t.length < 1500) throw new Error('часть 2 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 2: ' + bl); ctx.part2 = t; ctx.log.push('05 часть 2: ' + t.length);
@@ -101,8 +112,8 @@ for (const it of issues.slice(0, 12)) { const q = String(it.quote || '').trim();
   parts[n] = parts[n].replace(q, () => f); applied++; }
 const lint = (t) => { let u = String(t).replace(/(^|\n)[ \t]*[—–-][ \t]*[—–-][ \t]*/g, '$1— ').replace(/([?!])\.(?!\.)/g, '$1').replace(/[ \t]+([,.!?…])/g, '$1').replace(/ {2,}/g, ' ').replace(/\n{3,}/g, '\n\n'); return u.trim(); };
 const c = ctx.card;
-const story = { headline: ctx.title, hero_name: ctx.hero_name, part1: lint(parts[1]), part2: lint(parts[2]), part3: lint(parts[3]), part4: lint(parts[4]), cta_part1: '', cta_part2: '', part2_label: c.part2_label, part3_label: c.part3_label, part4_label: c.part4_label, final_badge: c.final_badge, final_title: c.final_title, final_lead: ctx.teaser, final_quote: c.final_quote, final_button: c.final_button, final_note: c.final_note };
-const cost = Math.round((ctx.usage.in * 0.1 + ctx.usage.out * 0.5) / 1e4) / 100;
+const story = { headline: ctx.title, hero_name: ctx.hero_name, part1: lint(parts[1]), part2: lint(parts[2]), part3: lint(parts[3]), part4: lint(parts[4]), cta_part1: ctx.cta.cta_part1, cta_part2: ctx.cta.cta_part2, part2_label: c.part2_label, part3_label: c.part3_label, part4_label: c.part4_label, final_badge: c.final_badge, final_title: c.final_title, final_lead: ctx.teaser, final_quote: c.final_quote, final_button: c.final_button, final_note: c.final_note };
+const cost = Math.round((ctx.usage.in * 0.1 + ctx.usage.out * 0.5) / 100) / 10000;
 return [{ json: { story, qc: { issues: issues.length, applied, open }, log: ctx.log, usage: ctx.usage, cost_usd: cost, prompts: ctx.prompts_src, lang_key: String(ctx.lang || '') } }];
 """
 def build():

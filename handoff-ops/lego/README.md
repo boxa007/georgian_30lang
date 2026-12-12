@@ -10,6 +10,7 @@ Code — только там, где стандартной ноды нет; у 
 | cta.discussion [std] | NXOqiNRiP77BTH1z | 6+2 | 2 (Judge, Fit breaks) / 0 | pt, строка 2545: ok, подмена «лайк»-призыва и сжатие переносов — ok |
 | text.v56 [std] | hoSJRUcSr5F1TBvk | 15+2 | 1 (Check Story) / 0 | 2545: ok, 17 полей, 95–123 с |
 | text.luna6 [std] (из живой v20f) | 5dOvUkfzzD3mSOkR | 28+9 | 8 / 0 | см. отчёт |
+| text.luna6.mp [std] (12.12) | nWLY8R9Bca5oPHjk | — | 12 Code (S00…S14, SX) + 1 HTTP (Read Prompts, Baserow) / 0 | промпты из таблицы Baserow 978; ru; 2 живых прогона 974+prykmeta ok |
 | layout [std] | oYfcY9kK92NdGxOz | Assemble Base + Interlink + Backlink | 1 (Fit) / 0 | байт-в-байт с боевым Assemble Base/Build Interlink на 3 наборах (pt, длинный текст с жатием переносов, georgian) |
 | image [std] | PvoCzJjWUY2e4ccv | 0 | 0 / 0 | маршрутизация и валидация (none/remake/textimg/ошибочный режим); ЖИВАЯ генерация не гонялась |
 | publish [std] | DTk6Kl20d4gqW0do | 0 | 4 HTTP (WP×3, Baserow×3 — см. ниже) / по умолчанию dry_run | dry-run проверен: запросы совпадают с боевыми по составу полей, ссылки interlink/backlink встают; ЖИВАЯ запись не гонялась |
