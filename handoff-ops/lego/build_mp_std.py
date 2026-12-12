@@ -5,9 +5,9 @@ import build_luna6 as BL
 LABEL=BL.LABEL
 PROMPTS_TABLE=978
 STEPS=[  # (шаг, json?, max_tokens, effort по умолчанию, номер части для {{ПЛАН_ЧАСТИ}})
- ('00',True,7000,'medium',0),('01',True,3000,'low',0),('02',False,14000,'medium',1),('03',True,10000,'low',0),('04',True,2500,'low',0),
- ('05',False,14000,'medium',2),('06',True,10000,'low',0),('10',False,16000,'medium',3),('11',True,12000,'low',0),
- ('12',False,18000,'medium',4),('13',True,5000,'low',0),('14',True,9000,'low',0)]
+ ('00',True,16000,'medium',0),('01',True,5000,'low',0),('02',False,16000,'medium',1),('03',True,12000,'low',0),('04',True,3000,'low',0),
+ ('05',False,16000,'medium',2),('06',True,12000,'low',0),('10',False,18000,'medium',3),('11',True,14000,'low',0),
+ ('12',False,20000,'medium',4),('13',True,6000,'low',0),('14',True,12000,'low',0)]
 WHY_S='подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать'
 HELP=r"""
 const J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, ''); const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('нет JSON в ответе: ' + t.slice(0, 120)); return JSON.parse(t.slice(a, b + 1)); };
@@ -23,7 +23,7 @@ const badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const
 const startOk = (orig, neu) => { const n = (s) => String(s).replace(/\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };
 const fill = (tpl, ctx, n) => { const R = ctx.rules || ''; let t = String(tpl).split('{{ПРАВИЛА}}').join(R);
   const plan = (ctx.osnova && ctx.osnova.parts && ctx.osnova.parts[n - 1]) ? ('События: ' + ctx.osnova.parts[n - 1].events + '\nОбрыв части (на чём заканчивается): ' + ctx.osnova.parts[n - 1].cliff) : '';
-  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan, 'СИД_КАТЕГОРИЯ': (ctx.seed && ctx.seed.cat) || '', 'СИД_ТЕКСТ': (ctx.seed && ctx.seed.text) || '' };
+  const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': ctx.osnova ? JSON.stringify(ctx.osnova) : '', 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan, 'КОНЕЦ_ЧАСТИ1': String(ctx.part1 || '').slice(-900), 'КОНЕЦ_ЧАСТИ2': String(ctx.part2 || '').slice(-900), 'КОНЕЦ_ЧАСТИ3': String(ctx.part3 || '').slice(-900), 'СИД_КАТЕГОРИЯ': (ctx.seed && ctx.seed.cat) || '', 'СИД_ТЕКСТ': (ctx.seed && ctx.seed.text) || '' };
   for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };
 const SEEDS = [ { cat: 'neutral', w: 20, t: ['Продолжение истории находится в первом комментарии. 👇','Вторая часть уже опубликована в первом комментарии. 👇','Оставшаяся часть истории находится в первом комментарии.','История продолжается в комментариях. 👇','Финальная часть опубликована в первом комментарии.','Остальная часть уже доступна в комментариях.','Продолжение размещено в первом комментарии.','Читайте дальше в комментариях. 👇','История продолжается в первом комментарии.'] },
   { cat: 'emotional', w: 15, t: ['❤️ Признаюсь честно, финал этой истории тронул меня до глубины души.\nПродолжение уже в первом комментарии. 👇','Честно говоря, я еще долго не мог прийти в себя после того, чем всё закончилось.\nПродолжение — в комментариях. 👇','После этого момента невозможно остаться равнодушным…\nПродолжение находится в первом комментарии. 👇','Иногда одна история может изменить взгляд на многие вещи.\nПродолжение находится в комментариях. 👇','После этих событий многое стало совсем другим…\nПродолжение находится в первом комментарии. 👇'] },
@@ -61,10 +61,10 @@ return [{ json: { ctx, req } }];
     return body.replace('__CFG__',json.dumps({'effort':eff,'max':mx})).replace('__LABEL__',json.dumps(LABEL,ensure_ascii=False))
 PARSE={
 '00':r"""
-const o = J(raw); if (!o.parts || o.parts.length !== 4 || !o.conflict) throw new Error('анализ 00: нет conflict или 4 частей'); ctx.osnova = o; ctx.hero_name = String(o.hero_name || (o.characters && o.characters[0] && o.characters[0].name) || '').trim(); ctx.log.push('00 анализ: ' + o.parts.length + ' части в плане');
+const o = J(raw); if (!o.parts || o.parts.length !== 4 || !o.conflict) throw new Error('анализ 00: нет conflict или 4 частей'); ctx.osnova = o; ctx.hooks = o.title_hooks || []; ctx.cliffs = o.parts.map(x => x.cliff); ctx.hero_name = String(o.hero_name || (o.characters && o.characters[0] && o.characters[0].name) || '').trim(); ctx.log.push('00 анализ: ' + o.parts.length + ' части в плане');
 """,
 '01':r"""
-const o = J(raw); let t = String(o.best || (o.variants || [])[0] || '').trim().replace(/^["«]|["»]$/g, ''); if (t.length < 25) throw new Error('заголовок слишком короткий: ' + t); const bl = badLang(t, ctx.lang); if (bl) throw new Error('заголовок: ' + bl); ctx.title = t; ctx.log.push('01 заголовок: ' + (o.variants || []).length + ' вариантов');
+const o = J(raw); let t = String(o.best || (o.variants || [])[0] || '').trim().replace(/^["«]|["»]$/g, ''); if (t.length < 25) throw new Error('заголовок слишком короткий: ' + t); const bl = badLang(t, ctx.lang); if (bl) throw new Error('заголовок: ' + bl); ctx.title = t; ctx.variants = o.variants || []; ctx.log.push('01 заголовок: ' + (o.variants || []).length + ' вариантов');
 """,
 '02':r"""
 const t = clean(raw); if (t.length < 1500) throw new Error('часть 1 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 1: ' + bl); ctx.part1 = t; ctx.log.push('02 часть 1: ' + t.length);
@@ -114,7 +114,7 @@ const lint = (t) => { let u = String(t).replace(/(^|\n)[ \t]*[—–-][ \t]*[—
 const c = ctx.card;
 const story = { headline: ctx.title, hero_name: ctx.hero_name, part1: lint(parts[1]), part2: lint(parts[2]), part3: lint(parts[3]), part4: lint(parts[4]), cta_part1: ctx.cta.cta_part1, cta_part2: ctx.cta.cta_part2, part2_label: c.part2_label, part3_label: c.part3_label, part4_label: c.part4_label, final_badge: c.final_badge, final_title: c.final_title, final_lead: ctx.teaser, final_quote: c.final_quote, final_button: c.final_button, final_note: c.final_note };
 const cost = Math.round((ctx.usage.in * 0.1 + ctx.usage.out * 0.5) / 100) / 10000;
-return [{ json: { story, qc: { issues: issues.length, applied, open }, log: ctx.log, usage: ctx.usage, cost_usd: cost, prompts: ctx.prompts_src, lang_key: String(ctx.lang || '') } }];
+return [{ json: { story, qc: { issues: issues.length, applied, open }, log: ctx.log, usage: ctx.usage, cost_usd: cost, prompts: ctx.prompts_src, lang_key: String(ctx.lang || ''), debug: { hooks: ctx.hooks, variants: ctx.variants, cliffs: ctx.cliffs } } }];
 """
 def build():
     w=WF('LEGO · text.luna6.mp [std]',timeout=1500)
@@ -141,7 +141,7 @@ def build():
     F=['headline','hero_name','part1','part2','part3','part4','cta_part1','cta_part2','part2_label','part3_label','part4_label','final_badge','final_title','final_lead','final_quote','final_button','final_note']
     w.add(setn('Out',[('ok',"={{ !!$json.story.headline && !!$json.story.part1 && !!$json.story.part2 && !!$json.story.part3 && !!$json.story.part4 }}",'boolean'),
       ('story','={{ $json.story }}','object'),
-      ('meta',"={{ { module:'text.luna6.mp', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:null, lang_key:$json.lang_key, steps:$json.log, qc:$json.qc, usage:$json.usage, cost_usd:$json.cost_usd, prompts:$json.prompts } }}",'object')],keep=False))
+      ('meta',"={{ { module:'text.luna6.mp', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:null, lang_key:$json.lang_key, steps:$json.log, qc:$json.qc, usage:$json.usage, cost_usd:$json.cost_usd, prompts:$json.prompts, debug:$json.debug } }}",'object')],keep=False))
     w.add(setn('Fail',[('ok','={{ false }}','boolean'),('story','={{ null }}','object'),
       ('meta',"={{ { module:'text.luna6.mp', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:String($json.fail_msg || $json.error?.message || $json.error || $json.message || 'неизвестная ошибка').slice(0,800), failed_at:$prevNode.name } }}",'object')],keep=False))
     L=w.link
