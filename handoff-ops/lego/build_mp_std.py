@@ -89,7 +89,7 @@ const t = clean(raw); if (t.length < 1500) throw new Error('часть 3 сли�
 """,
 '11':r"""
 const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part3.length && startOk(ctx.part3, t) && !badLang(t, ctx.lang)) { ctx.part3 = t; ctx.log.push('11 обрыв части 3 изменён'); } else ctx.log.push('11 правка отклонена — оставлена прежняя часть 3');
-const tz = String(o.teaser || '').trim(); if (tz.length < 15) throw new Error('11: пустой тизер'); ctx.teaser = tz;
+let tz = String(o.teaser || '').trim(); if (tz.length < 15) { tz = ({russian:'Самое важное только начинается. Что скрывает этот разговор — в финальной части.'})[String(ctx.lang||'').toLowerCase()] || ''; if (!tz) throw new Error('11: пустой тизер'); ctx.log.push('11 тизер пуст — подставлен нейтральный'); } ctx.teaser = tz;
 """,
 '12':r"""
 const t = clean(raw); if (t.length < 2500) throw new Error('часть 4 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 4: ' + bl); ctx.part4 = t; ctx.log.push('12 часть 4: ' + t.length);
