@@ -3,7 +3,7 @@ import sys,json,random,threading
 sys.path.insert(0,'/home/user/ops'); sys.path.insert(0,'/home/user/ops/mp_eval')
 from llm import LLM,text
 import mp_eval as M
-OLD=json.load(open(M.S+'iter_old.json')); NEW=json.load(open(M.S+sys.argv[1]))
+OLD=json.load(open(M.S+(sys.argv[2] if len(sys.argv)>2 else 'iter_old.json'))); NEW=json.load(open(M.S+sys.argv[1]))
 SYS=("Ты строгий редактор вирусных историй для Facebook (воронка: пост → комментарий → сайт, часть 3 → часть 4). Тебе даны ОРИГИНАЛ и две готовые статьи A и B из 4 частей. Выбери, какая лучше РАБОТАЕТ НА ВОРОНКУ, по чек-листу: "
 "заголовок сохраняет триггер оригинала и вирусен без шаблонных реакций; конец части 1 заставляет открыть комментарий; часть 2 даёт новый более сильный вопрос; часть 3 не раскрывает тайну и обрывается на кульминации; часть 4 отвечает и закрывает; логика без «удобных улик»; нет повторов и воды; естественные диалоги. "
 "По каждой группе выбери A, B или tie и дай одну короткую причину с цитатой. Затем общий winner (A или B, ничьей нет) и confidence 1–5.")
