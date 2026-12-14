@@ -6,7 +6,7 @@ from orllm_pf import OR,text
 from br_write import br_call
 import mp_eval as M
 label,model,ids=sys.argv[1],sys.argv[2],[int(x) for x in sys.argv[3].split(',')]
-PRICE={'deepseek/deepseek-v4-flash':(0.09,0.18),'qwen/qwen3.7-flash':(0.03,0.13),'z-ai/glm-5.3-flash':(0.074,0.24)}.get(model,(0.1,0.5))
+PRICE={'deepseek/deepseek-v4-flash':(0.09,0.18),'qwen/qwen3.7-flash':(0.03,0.13),'z-ai/glm-5.3-flash':(0.074,0.24),'openai/gpt-6-luna':(0.1,0.5),'openai/gpt-6-luna-pro':(0.1,0.5),'anthropic/claude-haiku-5.5':(0.1,0.5),'meta/muse-ember':(0.1,0.5)}.get(model,(0.1,0.5))
 r=br_call('GET','rows/table/978/?user_field_names=true&size=200'); rows=r['body']['results'] if 'body' in r else r['results']
 P={};RULES=''
 for x in rows:
@@ -61,13 +61,6 @@ def run(L,rid,out):
         c['p3']=clean(ai('10',3))
         o=J(ai('11')); t=clean(o['text']); c['p3']=t if len(t)>=.85*len(c['p3']) and cyr(t)>.9 else c['p3']; c['teaser']=o.get('teaser','')
         c['p4']=clean(ai('12',4))
-        try:
-            o=J(ai('14')); c['qc']='\n'.join(str(i.get('note')) for i in o.get('issues',[])) or 'замечаний нет'
-            o=J(ai('15'))
-            for ch in o.get('changes',[])[:3]:
-                n=int(ch['part']); t=clean(ch['text']); old=c['p%d'%n]
-                if .5<=len(t)/len(old)<=1.3 and re.sub(r'\s+',' ',t)[:160]==re.sub(r'\s+',' ',old)[:160] and cyr(t)>.9 and (n==4 or t.rstrip().endswith('…')): c['p%d'%n]=t
-        except Exception as e: pass
         for i in (1,2,3,4): assert len(c['p%d'%i])>1500,'короткая часть %d'%i
         out[rid]={'ok':True,'story':{'headline':c['title'],'part1':c['p1'],'part2':c['p2'],'part3':c['p3'],'part4':c['p4'],'final_lead':c.get('teaser',''),'final_title':'','cta_part1':''},'meta':{'cost_usd':round((c['u'][0]*PRICE[0]+c['u'][1]*PRICE[1])/1e6,4),'in':c['u'][0],'out':c['u'][1]},'_wall':round(time.time()-t0,1)}
     except Exception as e: out[rid]={'ok':False,'meta':{'error':str(e)[:300]},'_wall':round(time.time()-t0,1)}
