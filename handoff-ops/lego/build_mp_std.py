@@ -3,6 +3,10 @@ import sys,json,re; sys.path.insert(0,'/home/user/ops/lego'); sys.path.insert(0,
 from lib import *
 import build_luna6 as BL
 LABEL=BL.LABEL
+import os
+PFX=os.environ.get('PFX','')
+MODNAME=os.environ.get('MODNAME','LEGO · text.luna6.mp [std]')
+MODKEY=os.environ.get('MODKEY','text.luna6.mp')
 PROMPTS_TABLE=978
 STEPS=[  # (шаг, json?, max_tokens, effort по умолчанию, номер части для {{ПЛАН_ЧАСТИ}})
  ('00',True,16000,'medium',0),('01',True,5000,'low',0),('02',False,16000,'medium',1),('03',True,12000,'low',0),('04',True,3000,'low',0),
@@ -53,9 +57,13 @@ const inn = $('In').first().json; const rows = ($('Read Prompts').first().json.r
 if (!rows.length) throw new Error('таблица промптов пуста или недоступна');
 const LABEL = __LABEL__; const lang = String(inn.lang || '').toLowerCase(); const label = LABEL[lang] || inn.lang;
 const off = (v) => ['0','false','нет','no','off','выкл'].includes(String(v === undefined || v === null ? '1' : v).trim().toLowerCase());
-const prompts = {}; let rules = '';
+const PFX = __PFX__; const prompts = {}; let rules = ''; const ovr = {}; let rulesOvr = '';
 for (const r of rows) { const st = String(r.step || '').trim(); if (!st || off(r.active)) continue; const rl = String(r.lang || '').trim().toLowerCase(); if (rl && rl !== lang && rl !== String(label).toLowerCase()) continue;
-  const rec = { prompt: String(r.prompt || ''), model: r.model, effort: r.effort, lang: rl }; if (st.toUpperCase() === 'RULES') { if (!rules || rl) rules = rec.prompt; } else if (!prompts[st] || rl) prompts[st] = rec; }
+  const rec = { prompt: String(r.prompt || ''), model: r.model, effort: r.effort, lang: rl };
+  if (PFX && st.toUpperCase() === PFX.toUpperCase() + 'RULES') { rulesOvr = rec.prompt; continue; }
+  if (PFX && st.startsWith(PFX) && /^\d/.test(st.slice(PFX.length))) { ovr[st.slice(PFX.length)] = rec; continue; }
+  if (st.toUpperCase() === 'RULES') { if (!rules || rl) rules = rec.prompt; } else if (!prompts[st] || rl) prompts[st] = rec; }
+Object.assign(prompts, ovr); if (rulesOvr) rules = rulesOvr;
 const ctx = { lang: inn.lang, label, text_original: String(inn.text_original || '').slice(0, 14000), prompts, rules: rules.split('{{ЯЗЫК}}').join(label), usage: { in: 0, out: 0 }, log: [], t0: inn.t0 };
 if (!rules) throw new Error('в таблице нет строки RULES');
 const req = prep(ctx, '00', 0, __CFG__); ctx.prompts_src = Object.keys(prompts).sort().join(',');
@@ -67,7 +75,7 @@ return [{ json: { ctx, req } }];
         body+="\nconst P = %s; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n"%prev
         body+=PARSE[pstep]
         body+="\nconst req = prep(ctx, '%s', %d, __CFG__);\nreturn [{ json: { ctx, req } }];\n"%(step,part)
-    return body.replace('__CFG__',json.dumps({'effort':eff,'max':mx})).replace('__LABEL__',json.dumps(LABEL,ensure_ascii=False))
+    return body.replace('__CFG__',json.dumps({'effort':eff,'max':mx})).replace('__LABEL__',json.dumps(LABEL,ensure_ascii=False)).replace('__PFX__',json.dumps(PFX))
 PARSE={
 '00':r"""
 const o = J(raw); if (!o.parts || o.parts.length !== 4 || !o.conflict) throw new Error('анализ 00: нет conflict или 4 частей'); o.parts.forEach(p => { if (Array.isArray(p.beats)) p.events = p.beats.map(b => String(b.action || '')).join('; '); }); const nb = o.parts.filter(p => Array.isArray(p.beats) && p.beats.length >= 2 && p.beats.every(b => b.action && b.new_fact)).length;  ctx.osnova = o; ctx.hooks = o.title_hooks || []; ctx.cliffs = o.parts.map(x => x.cliff); ctx.hero_name = String(o.hero_name || (o.characters && o.characters[0] && o.characters[0].name) || '').trim(); ctx.log.push('00 анализ: ' + o.parts.length + ' части в плане');
@@ -145,7 +153,7 @@ const cost = Math.round((ctx.usage.in * 0.1 + ctx.usage.out * 0.5) / 100) / 1000
 return [{ json: { story, qc: Object.assign({}, ctx.qc, { edit: ctx.edit }), log: ctx.log, usage: ctx.usage, cost_usd: cost, prompts: ctx.prompts_src, lang_key: String(ctx.lang || ''), debug: { hooks: ctx.hooks, variants: ctx.variants, cliffs: ctx.cliffs } } }];
 """
 def build():
-    w=WF('LEGO · text.luna6.mp [std]',timeout=1500)
+    w=WF(MODNAME,timeout=1500)
     w.add(trigger())
     w.add(setn('In',[('row','={{ $json.row }}','object'),
       ('lang',"={{ Array.isArray($json.row?.lang) ? ($json.row.lang[0]?.value ?? '') : ($json.row?.lang?.value ?? $json.row?.lang ?? '') }}",'string'),
@@ -169,9 +177,9 @@ def build():
     F=['headline','hero_name','part1','part2','part3','part4','cta_part1','cta_part2','part2_label','part3_label','part4_label','final_badge','final_title','final_lead','final_quote','final_button','final_note']
     w.add(setn('Out',[('ok',"={{ !!$json.story.headline && !!$json.story.part1 && !!$json.story.part2 && !!$json.story.part3 && !!$json.story.part4 }}",'boolean'),
       ('story','={{ $json.story }}','object'),
-      ('meta',"={{ { module:'text.luna6.mp', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:null, lang_key:$json.lang_key, steps:$json.log, qc:$json.qc, usage:$json.usage, cost_usd:$json.cost_usd, prompts:$json.prompts, debug:$json.debug } }}",'object')],keep=False))
+      ('meta',"={{ { module:'"+MODKEY+"', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:null, lang_key:$json.lang_key, steps:$json.log, qc:$json.qc, usage:$json.usage, cost_usd:$json.cost_usd, prompts:$json.prompts, debug:$json.debug } }}",'object')],keep=False))
     w.add(setn('Fail',[('ok','={{ false }}','boolean'),('story','={{ null }}','object'),
-      ('meta',"={{ { module:'text.luna6.mp', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:String($json.fail_msg || $json.error?.message || $json.error || $json.message || 'неизвестная ошибка').slice(0,800), failed_at:$prevNode.name } }}",'object')],keep=False))
+      ('meta',"={{ { module:'"+MODKEY+"', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:String($json.fail_msg || $json.error?.message || $json.error || $json.message || 'неизвестная ошибка').slice(0,800), failed_at:$prevNode.name } }}",'object')],keep=False))
     L=w.link
     L('Start','In'); L('In','Input OK?'); L('Input OK?','Read Prompts',0); L('Input OK?','Msg input',1); L('Msg input','Fail')
     L('Read Prompts','S00',0); L('Read Prompts','Fail',1)
@@ -182,4 +190,4 @@ def build():
     w.add(sticky('Sticky','LEGO text.luna6.mp [std]: многопромптовая схема. Промпты берутся из таблицы Baserow (по умолчанию 978): шаги 00–14 + RULES, язык = колонка lang (пусто = все). Вход {row}; выход {ok, story{17 полей}, meta{steps, qc, usage, cost_usd}}.\nJS-ИСКЛЮЧЕНИЯ: S00…S14, SX (подстановка токенов, разбор, проверки). HTTP: Read Prompts (Baserow REST).'))
     return w
 if __name__=='__main__':
-    w=build(); print('nodes',len(w.nodes)); print('deploy ->',deploy(w,key='text.luna6.mp'))
+    w=build(); print('nodes',len(w.nodes)); print('deploy ->',deploy(w,key=MODKEY))
