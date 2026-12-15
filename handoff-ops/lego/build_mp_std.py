@@ -7,7 +7,7 @@ import os
 PFX=os.environ.get('PFX','')
 MODNAME=os.environ.get('MODNAME','LEGO · text.luna6.mp [std]')
 MODKEY=os.environ.get('MODKEY','text.luna6.mp')
-PROMPTS_TABLE=978
+PROMPTS_TABLE=int(os.environ.get('PT','978'))
 STEPS=[  # (шаг, json?, max_tokens, effort по умолчанию, номер части для {{ПЛАН_ЧАСТИ}})
  ('00',True,16000,'medium',0),('01',True,5000,'low',0),('02',False,16000,'medium',1),('03',True,12000,'low',0),('04',True,3000,'low',0),
  ('05',False,16000,'medium',2),('06',True,12000,'low',0),('10',False,18000,'medium',3),('11',True,14000,'low',0),
