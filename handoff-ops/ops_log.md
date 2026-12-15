@@ -571,3 +571,4 @@ LEGO этап 1 готов (TTKMNHIu47XmmTeM, Bi2hWbhhkWGiml4P, gbg0frW7DPmlmYoq
 ## 15.12 — потоки для тестов на Луне
 - Страница lego-config: список «Потоков» 1–10 → 1–20 (бэкап backups/ZrVt6pkyC8fN3ptO_before_par20.json).
 - Тик диспетчера: бюджет потоков на одно задание 12 → 24 (floor(24.0/число running-заданий)); бэкап backups/ahy0jrgeTwPgrbb9_before_cap24.json. Глобальный потолок 40 (в Plan) не менял.
+- Очередь «ничего не генерит» (15.12 11:15): реальный потолок был 5 потоков, а не 10: Config пасса `global_free = 12 − open_total`, а 7 зомби-захватов (lego_claims, pipeline 9 = мой тест lego-kw4-crop, job 47, пауза) занимали лимит. Остановил job 47, освободил 7 захватов (outcome=released_manual), global_free 12 → 30 (бэкап backups/jd0d2ZpPM4DmLMv7_before_gf30.json). После: job 54 держит 10 потоков.
