@@ -1,7 +1,7 @@
 """Оценка текстов Луны 6 V2 по критериям из разбора ChatGPT (код, без моделей-судей).
 Использование: python3 mp_eval.py run <метка> <id_строк через запятую>   — прогнать модуль (без публикации) и оценить
                python3 mp_eval.py rows <файл.json> ...                    — оценить уже готовые story-файлы"""
-import sys,json,re,time,threading,urllib.request
+import os,sys,json,re,time,threading,urllib.request
 S='/tmp/claude-0/-home-user-deepseek/7eb82811-c111-5673-8edd-5872cf099c88/scratchpad/'
 SRC={x['row']['id']:x['row'] for x in json.load(open('/home/user/ops/src_rows.json'))}
 SHABLON=re.compile(r'побледн|замер(?:ла|ли|л)?\b|перестал[аи]? улыба|дрогнул|дрожал[аи]? рук|резко|отодвинул[аи]? стул|перехватило дыхани|кровь отлила|лицо.{0,15}(?:изменилось|окаменело)|окаменел',re.I)
@@ -39,7 +39,7 @@ def metrics(story,src_text=None):
     return m
 def call(rid,lang='russian',out=None,key=None):
     r=dict(SRC[rid]); r['lang']=[{'id':0,'value':lang}]; r['status']=''
-    t=time.time(); req=urllib.request.Request('https://kuts.air2.top/webhook/lego-std-test-mp',data=json.dumps({'row':r}).encode(),headers={'Content-Type':'application/json'},method='POST')
+    t=time.time(); req=urllib.request.Request(os.environ.get('MPURL','https://kuts.air2.top/webhook/lego-std-test-mp'),data=json.dumps({'row':r}).encode(),headers={'Content-Type':'application/json'},method='POST')
     try:
         with urllib.request.urlopen(req,timeout=900) as f: o=json.loads(f.read().decode())
     except Exception as e: o={'ok':False,'meta':{'error':str(e)[:300]}}
