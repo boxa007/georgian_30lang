@@ -572,3 +572,9 @@ LEGO этап 1 готов (TTKMNHIu47XmmTeM, Bi2hWbhhkWGiml4P, gbg0frW7DPmlmYoq
 - Страница lego-config: список «Потоков» 1–10 → 1–20 (бэкап backups/ZrVt6pkyC8fN3ptO_before_par20.json).
 - Тик диспетчера: бюджет потоков на одно задание 12 → 24 (floor(24.0/число running-заданий)); бэкап backups/ahy0jrgeTwPgrbb9_before_cap24.json. Глобальный потолок 40 (в Plan) не менял.
 - Очередь «ничего не генерит» (15.12 11:15): реальный потолок был 5 потоков, а не 10: Config пасса `global_free = 12 − open_total`, а 7 зомби-захватов (lego_claims, pipeline 9 = мой тест lego-kw4-crop, job 47, пауза) занимали лимит. Остановил job 47, освободил 7 захватов (outcome=released_manual), global_free 12 → 30 (бэкап backups/jd0d2ZpPM4DmLMv7_before_gf30.json). После: job 54 держит 10 потоков.
+
+## 15.12 — связка lego-ona-k-nemu-prikosnulas-i-on-konchil (таблица промптов 980)
+- Модуль `text.ona-k-nemu-prikosnulas-i-on-konchil` (07VfGSqNSygmXWB1, активен): сборщик PT=980, без префикса D (базовая схема как 978).
+- lego_pipelines 16 (-da) и 17 (-disc), parallel по умолчанию 10, таблица 974, воркер kw4, dry.
+- Воркер kw4: регэксп записи текстов в dry расширен на `lego-(luna6(mp|-dofamin)|ona-k-nemu)` (бэкап backups/fruS5Zri8i016qPw_before_ona.json).
+- Документ из ChatGPT пока не прочитан (чат закрыт, ждём публичную ссылку/файл).
