@@ -578,3 +578,7 @@ LEGO этап 1 готов (TTKMNHIu47XmmTeM, Bi2hWbhhkWGiml4P, gbg0frW7DPmlmYoq
 - lego_pipelines 16 (-da) и 17 (-disc), parallel по умолчанию 10, таблица 974, воркер kw4, dry.
 - Воркер kw4: регэксп записи текстов в dry расширен на `lego-(luna6(mp|-dofamin)|ona-k-nemu)` (бэкап backups/fruS5Zri8i016qPw_before_ona.json).
 - Документ из ChatGPT пока не прочитан (чат закрыт, ждём публичную ссылку/файл).
+
+## 16.12 — dry пишет тексты во всех стартах воркера kw4
+- Tail Prep воркера kw4: `mpType = true` (было регэкспом по именам). dry для lego-kw4-crop/v56std/luna6std/luna6mp/dofamin/ona-k-nemu записывает тексты в строку и не отправляет на WP. Запись только в 974 (ALLOWED_TABLES). Бэкап backups/fruS5Zri8i016qPw_before_alldry.json.
+- Не тронуто: lego-v56-da / lego-luna6-disc (таблица 123, боевая, другой воркер) и v1 dispatch.
