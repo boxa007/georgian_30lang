@@ -6,6 +6,7 @@ LABEL=BL.LABEL
 import os
 PFX=os.environ.get('PFX','')
 EVAL=os.environ.get('EVAL','')=='1'
+EVT=int(os.environ.get('EVT','8'))
 MODNAME=os.environ.get('MODNAME','LEGO · text.luna6.mp [std]')
 MODKEY=os.environ.get('MODKEY','text.luna6.mp')
 PROMPTS_TABLE=int(os.environ.get('PT','978'))
@@ -52,7 +53,7 @@ const fill = (tpl, ctx, n, step) => { const R = ctx.rules || ''; let t = String(
     return L.join('\n'); })();
   const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': osnFor(ctx.osnova, step), 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan, 'КОНЕЦ_ЧАСТИ1': String(ctx.part1 || '').slice(-900), 'КОНЕЦ_ЧАСТИ2': String(ctx.part2 || '').slice(-900), 'КОНЕЦ_ЧАСТИ3': String(ctx.part3 || '').slice(-900), 'ЗАМЕЧАНИЯ': ctx.qc_notes || '', 'ЧАСТИ_НУМЕРОВАННЫЕ': [1, 2, 3, 4].map(k => 'ЧАСТЬ ' + k + ':\n' + String(ctx['part' + k] || '').split(/\n+/).filter(x => x.trim()).map((x, i) => '[' + k + '.' + (i + 1) + '] ' + x).join('\n')).join('\n\n'), 'НАЧАЛО_ЧАСТИ4': String(ctx.part4 || '').split(/\n+/).filter(x => x.trim()).slice(0, 4).join('\n\n'), 'СИД_КАТЕГОРИЯ': (ctx.seed && ctx.seed.cat) || '', 'СИД_ТЕКСТ': (ctx.seed && ctx.seed.text) || '' };
   if (step === 'J') { const P_ = (k) => String(ctx['part' + k] || '').split(/\n+/).filter(x => x.trim()); const L = []; for (let n = 1; n <= 3; n++) { const a = P_(n), b = P_(n + 1); L.push('=== СТЫК ' + n + '→' + (n + 1) + ' ===\nКОНЕЦ ЧАСТИ ' + n + ' (последние абзацы):\n' + a.slice(-3).join('\n\n') + '\n\nНАЧАЛО ЧАСТИ ' + (n + 1) + ' (первые абзацы, с номерами):\n' + b.slice(0, 3).map((x, i) => (i + 1) + '. ' + x).join('\n\n')); } map['СТЫКИ'] = L.join('\n\n'); map['ГЕРОИ'] = ((ctx.osnova && ctx.osnova.characters) || []).map(c => c.name + ' — ' + c.role + ' (появляется в части ' + (c.enters || 1) + ')').join('; '); map['ЧАСТЬ1_КОРОТКО'] = P_(1).slice(0, 3).join('\n\n'); map['ЧАСТЬ2_КОРОТКО'] = P_(2).slice(0, 2).join('\n\n'); map['ЧАСТЬ3_КОРОТКО'] = P_(3).slice(0, 2).join('\n\n'); }
-  const ev = /^E(\d)b?$/.exec(step || ''); if (ev) { const en = Number(ev[1]); const pt = String(ctx['part' + en] || ''); const ps = pt.split(/\n+/).filter(x => x.trim()); map['НОМЕР_ЧАСТИ'] = en; map['ТЕКУЩАЯ_ЧАСТЬ'] = pt; map['КОНЦОВКА'] = ps.slice(-3).join('\n\n'); map['ПОРОГ'] = 8; map['КОНЕЦ_ПРЕДЫДУЩЕЙ'] = en > 1 ? String(ctx['part' + (en - 1)] || '').slice(-900) : ''; map['ТИЗЕР'] = en === 3 ? String(ctx.teaser || '') : ''; }
+  const ev = /^E(\d)b?$/.exec(step || ''); if (ev) { const en = Number(ev[1]); const pt = String(ctx['part' + en] || ''); const ps = pt.split(/\n+/).filter(x => x.trim()); map['НОМЕР_ЧАСТИ'] = en; map['ТЕКУЩАЯ_ЧАСТЬ'] = pt; map['КОНЦОВКА'] = ps.slice(-3).join('\n\n'); map['ПОРОГ'] = __EVT__; map['КОНЕЦ_ПРЕДЫДУЩЕЙ'] = en > 1 ? String(ctx['part' + (en - 1)] || '').slice(-900) : ''; map['ТИЗЕР'] = en === 3 ? String(ctx.teaser || '') : ''; }
   for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };
 const SEEDS = [ { cat: 'neutral', w: 20, t: ['Продолжение истории находится в первом комментарии. 👇','Вторая часть уже опубликована в первом комментарии. 👇','Оставшаяся часть истории находится в первом комментарии.','История продолжается в комментариях. 👇','Финальная часть опубликована в первом комментарии.','Остальная часть уже доступна в комментариях.','Продолжение размещено в первом комментарии.','Читайте дальше в комментариях. 👇','История продолжается в первом комментарии.'] },
   { cat: 'emotional', w: 15, t: ['❤️ Признаюсь честно, финал этой истории тронул меня до глубины души.\nПродолжение уже в первом комментарии. 👇','Честно говоря, я еще долго не мог прийти в себя после того, чем всё закончилось.\nПродолжение — в комментариях. 👇','После этого момента невозможно остаться равнодушным…\nПродолжение находится в первом комментарии. 👇','Иногда одна история может изменить взгляд на многие вещи.\nПродолжение находится в комментариях. 👇','После этих событий многое стало совсем другим…\nПродолжение находится в первом комментарии. 👇'] },
@@ -61,10 +62,11 @@ const SEEDS = [ { cat: 'neutral', w: 20, t: ['Продолжение истор�
 const pickSeed = () => { let r = Math.random() * SEEDS.reduce((a, c) => a + c.w, 0); let ch = SEEDS[0]; for (const c of SEEDS) { if (r < c.w) { ch = c; break; } r -= c.w; } return { cat: ch.cat, text: ch.t[Math.floor(Math.random() * ch.t.length)] }; };
 const prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step] || (/^E\db?$/.test(step) ? ctx.prompts['E'] : null); if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n, step) + ((ctx.extra && ctx.extra[step]) || '');
   const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;
-  const eb = /^E(\d)b$/.exec(step); if (eb) { const r1 = ((ctx.eval || {})['p' + eb[1]]) || {}; if (typeof r1.before !== 'number' || r1.before >= 8) return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: 'low', max: 300, prompt: 'Ответь ТОЛЬКО этим JSON и ничего больше: {"skip": true}', step }; }
+  const eb = /^E(\d)b$/.exec(step); if (eb) { const r1 = ((ctx.eval || {})['p' + eb[1]]) || {}; if (typeof r1.before !== 'number' || r1.before >= __EVT__) return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: 'low', max: 300, prompt: 'Ответь ТОЛЬКО этим JSON и ничего больше: {"skip": true}', step }; }
   return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };
 """
-HELP=HELP.replace('__OSNVIS__',OSNVIS)
+HELP=HELP.replace('__OSNVIS__',OSNVIS).replace('__EVT__',str(EVT))
+PARSE_SUB=lambda: None
 def s_code(i):
     step,isjson,mx,eff,part=STEPS[i]
     nxt=STEPS[i]
@@ -93,7 +95,7 @@ return [{ json: { ctx, req } }];
         body+="\nconst P = %s; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n"%prev
         body+=PARSE[pstep]
         body+="\nconst req = prep(ctx, '%s', %d, __CFG__);\nreturn [{ json: { ctx, req } }];\n"%(step,part)
-    return body.replace('__CFG__',json.dumps({'effort':eff,'max':mx})).replace('__LABEL__',json.dumps(LABEL,ensure_ascii=False)).replace('__PFX__',json.dumps(PFX))
+    return body.replace('__EVT__',str(EVT)).replace('__CFG__',json.dumps({'effort':eff,'max':mx})).replace('__LABEL__',json.dumps(LABEL,ensure_ascii=False)).replace('__PFX__',json.dumps(PFX))
 PARSE={
 '00':r"""
 const o = J(raw); if (!o.parts || o.parts.length !== 4 || !o.conflict) throw new Error('анализ 00: нет conflict или 4 частей'); o.parts.forEach(p => { if (Array.isArray(p.beats)) p.events = p.beats.map(b => String(b.action || '')).join('; '); }); const nb = o.parts.filter(p => Array.isArray(p.beats) && p.beats.length >= 2 && p.beats.every(b => b.action && b.new_fact)).length;  ctx.osnova = o; ctx.hooks = o.title_hooks || []; ctx.cliffs = o.parts.map(x => x.cliff); ctx.hero_name = String(o.hero_name || (o.characters && o.characters[0] && o.characters[0].name) || '').trim(); ctx.log.push('00 анализ: ' + o.parts.length + ' части в плане');
@@ -170,7 +172,7 @@ if EVAL:
 { const o = J(raw); const n = 1; const pt = String(ctx['part' + n]); const ps = pt.split(/\n+/).filter(x => x.trim()); const sb = Number(o.score_before), sa = Number(o.score_after); ctx.eval = ctx.eval || {};
   const rec = { before: Number.isFinite(sb) ? sb : null, after: Number.isFinite(sa) ? sa : null, reason: String(o.reason || '').slice(0, 300), changed: false };
   const K = Math.min(3, Math.max(1, Number(o.replace_last) || 0)); const ne = clean(o.new_ending || '');
-  if (rec.before !== null && rec.before < 8 && ne && ps.length > K) { let nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
+  if (rec.before !== null && rec.before < __EVT__ && ne && ps.length > K) { let nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
       if (!/(…|\.\.\.|\?\.\.)[»"]?$/.test(m)) m = /\?[»"]?$/.test(m) ? m.replace(/\?([»"]?)$/, '?..$1') : m.replace(/[.!]*([»"]?)$/, '…$1');
       if (m.length >= 0.8 * pt.length && startOk(pt, m) && rec.after !== null && rec.after >= rec.before) { ctx['part' + n] = m; rec.changed = true; if (n === 3) { const tz = String(o.teaser || '').trim(); if (tz.length >= 15) ctx.teaser = tz; } } else rec.rejected = true; } else rec.rejected = true; }
   ctx.eval['p' + n] = rec; ctx.log.push('E' + n + ' концовка части ' + n + ': ' + rec.before + (rec.changed ? ' → переписана, ' + rec.after : rec.rejected ? ' (правка отклонена)' : ' (ок)')); }
@@ -179,7 +181,7 @@ if EVAL:
 { const o = J(raw); const n = 2; const pt = String(ctx['part' + n]); const ps = pt.split(/\n+/).filter(x => x.trim()); const sb = Number(o.score_before), sa = Number(o.score_after); ctx.eval = ctx.eval || {};
   const rec = { before: Number.isFinite(sb) ? sb : null, after: Number.isFinite(sa) ? sa : null, reason: String(o.reason || '').slice(0, 300), changed: false };
   const K = Math.min(3, Math.max(1, Number(o.replace_last) || 0)); const ne = clean(o.new_ending || '');
-  if (rec.before !== null && rec.before < 8 && ne && ps.length > K) { let nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
+  if (rec.before !== null && rec.before < __EVT__ && ne && ps.length > K) { let nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
       if (!/(…|\.\.\.|\?\.\.)[»"]?$/.test(m)) m = /\?[»"]?$/.test(m) ? m.replace(/\?([»"]?)$/, '?..$1') : m.replace(/[.!]*([»"]?)$/, '…$1');
       if (m.length >= 0.8 * pt.length && startOk(pt, m) && rec.after !== null && rec.after >= rec.before) { ctx['part' + n] = m; rec.changed = true; if (n === 3) { const tz = String(o.teaser || '').trim(); if (tz.length >= 15) ctx.teaser = tz; } } else rec.rejected = true; } else rec.rejected = true; }
   ctx.eval['p' + n] = rec; ctx.log.push('E' + n + ' концовка части ' + n + ': ' + rec.before + (rec.changed ? ' → переписана, ' + rec.after : rec.rejected ? ' (правка отклонена)' : ' (ок)')); }
@@ -188,7 +190,7 @@ if EVAL:
 { const o = J(raw); const n = 3; const pt = String(ctx['part' + n]); const ps = pt.split(/\n+/).filter(x => x.trim()); const sb = Number(o.score_before), sa = Number(o.score_after); ctx.eval = ctx.eval || {};
   const rec = { before: Number.isFinite(sb) ? sb : null, after: Number.isFinite(sa) ? sa : null, reason: String(o.reason || '').slice(0, 300), changed: false };
   const K = Math.min(3, Math.max(1, Number(o.replace_last) || 0)); const ne = clean(o.new_ending || '');
-  if (rec.before !== null && rec.before < 8 && ne && ps.length > K) { let nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
+  if (rec.before !== null && rec.before < __EVT__ && ne && ps.length > K) { let nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
       if (!/(…|\.\.\.|\?\.\.)[»"]?$/.test(m)) m = /\?[»"]?$/.test(m) ? m.replace(/\?([»"]?)$/, '?..$1') : m.replace(/[.!]*([»"]?)$/, '…$1');
       if (m.length >= 0.8 * pt.length && startOk(pt, m) && rec.after !== null && rec.after >= rec.before) { ctx['part' + n] = m; rec.changed = true; if (n === 3) { const tz = String(o.teaser || '').trim(); if (tz.length >= 15) ctx.teaser = tz; } } else rec.rejected = true; } else rec.rejected = true; }
   ctx.eval['p' + n] = rec; ctx.log.push('E' + n + ' концовка части ' + n + ': ' + rec.before + (rec.changed ? ' → переписана, ' + rec.after : rec.rejected ? ' (правка отклонена)' : ' (ок)')); }
@@ -198,7 +200,7 @@ if EVAL:
 { const o = J(raw); const n = 1; if (!o.skip && o.score_before !== undefined) { const pt = String(ctx['part' + n]); const ps = pt.split(/\n+/).filter(x => x.trim()); const sb = Number(o.score_before), sa = Number(o.score_after); const rec = ctx.eval['p' + n] || {};
   rec.b2 = Number.isFinite(sb) ? sb : null; rec.c2 = false; rec.reason2 = String(o.reason || '').slice(0, 300);
   const K = Math.min(3, Math.max(1, Number(o.replace_last) || 0)); const ne = clean(o.new_ending || '');
-  if (rec.b2 !== null && rec.b2 < 8 && ne && ps.length > K) { const nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
+  if (rec.b2 !== null && rec.b2 < __EVT__ && ne && ps.length > K) { const nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
       if (!/(…|\.\.\.|\?\.\.)[»"]?$/.test(m)) m = /\?[»"]?$/.test(m) ? m.replace(/\?([»"]?)$/, '?..$1') : m.replace(/[.!]*([»"]?)$/, '…$1');
       if (m.length >= 0.8 * pt.length && startOk(pt, m) && Number.isFinite(sa) && sa >= sb) { ctx['part' + n] = m; rec.c2 = true; rec.a2 = sa; if (n === 3) { const tz = String(o.teaser || '').trim(); if (tz.length >= 15) ctx.teaser = tz; } } } }
   ctx.eval['p' + n] = rec; ctx.log.push('E' + n + 'b вторая попытка: ' + rec.b2 + (rec.c2 ? ' → переписана, ' + rec.a2 : ' (ок/без правки)')); } }
@@ -207,7 +209,7 @@ if EVAL:
 { const o = J(raw); const n = 2; if (!o.skip && o.score_before !== undefined) { const pt = String(ctx['part' + n]); const ps = pt.split(/\n+/).filter(x => x.trim()); const sb = Number(o.score_before), sa = Number(o.score_after); const rec = ctx.eval['p' + n] || {};
   rec.b2 = Number.isFinite(sb) ? sb : null; rec.c2 = false; rec.reason2 = String(o.reason || '').slice(0, 300);
   const K = Math.min(3, Math.max(1, Number(o.replace_last) || 0)); const ne = clean(o.new_ending || '');
-  if (rec.b2 !== null && rec.b2 < 8 && ne && ps.length > K) { const nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
+  if (rec.b2 !== null && rec.b2 < __EVT__ && ne && ps.length > K) { const nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
       if (!/(…|\.\.\.|\?\.\.)[»"]?$/.test(m)) m = /\?[»"]?$/.test(m) ? m.replace(/\?([»"]?)$/, '?..$1') : m.replace(/[.!]*([»"]?)$/, '…$1');
       if (m.length >= 0.8 * pt.length && startOk(pt, m) && Number.isFinite(sa) && sa >= sb) { ctx['part' + n] = m; rec.c2 = true; rec.a2 = sa; if (n === 3) { const tz = String(o.teaser || '').trim(); if (tz.length >= 15) ctx.teaser = tz; } } } }
   ctx.eval['p' + n] = rec; ctx.log.push('E' + n + 'b вторая попытка: ' + rec.b2 + (rec.c2 ? ' → переписана, ' + rec.a2 : ' (ок/без правки)')); } }
@@ -216,7 +218,7 @@ if EVAL:
 { const o = J(raw); const n = 3; if (!o.skip && o.score_before !== undefined) { const pt = String(ctx['part' + n]); const ps = pt.split(/\n+/).filter(x => x.trim()); const sb = Number(o.score_before), sa = Number(o.score_after); const rec = ctx.eval['p' + n] || {};
   rec.b2 = Number.isFinite(sb) ? sb : null; rec.c2 = false; rec.reason2 = String(o.reason || '').slice(0, 300);
   const K = Math.min(3, Math.max(1, Number(o.replace_last) || 0)); const ne = clean(o.new_ending || '');
-  if (rec.b2 !== null && rec.b2 < 8 && ne && ps.length > K) { const nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
+  if (rec.b2 !== null && rec.b2 < __EVT__ && ne && ps.length > K) { const nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 4 && ne.length >= 80 && !badLang(ne, ctx.lang)) { let m = ps.slice(0, ps.length - K).concat(nps).join('\n\n');
       if (!/(…|\.\.\.|\?\.\.)[»"]?$/.test(m)) m = /\?[»"]?$/.test(m) ? m.replace(/\?([»"]?)$/, '?..$1') : m.replace(/[.!]*([»"]?)$/, '…$1');
       if (m.length >= 0.8 * pt.length && startOk(pt, m) && Number.isFinite(sa) && sa >= sb) { ctx['part' + n] = m; rec.c2 = true; rec.a2 = sa; if (n === 3) { const tz = String(o.teaser || '').trim(); if (tz.length >= 15) ctx.teaser = tz; } } } }
   ctx.eval['p' + n] = rec; ctx.log.push('E' + n + 'b вторая попытка: ' + rec.b2 + (rec.c2 ? ' → переписана, ' + rec.a2 : ' (ок/без правки)')); } }

@@ -607,3 +607,4 @@ LEGO этап 1 готов (TTKMNHIu47XmmTeM, Bi2hWbhhkWGiml4P, gbg0frW7DPmlmYoq
 - В строке dry: «… | стыки: 1→2 исправлен, 2→3 ок, 3→4 ок» (worker kw4, бэкап fruS5Zri8i016qPw_before_joinlog.json); в meta.qc.joins.
 - Прогон 10 (job 70, 974, dry): 9 историй, 27 стыков: ок 21, исправлено 6. Эффект на качество слепым Opus не замерен. Оценщик на effort high стал реже переписывать (много концовок сразу 8–9).
 - 5322 снова FAILED: правило «3 timeout за 24 ч → FAILED» от прежних дублей; нужно снять вручную.
+- Порог оценщика концовок 8 → 7 (16.12, по просьбе владельца): в билдере переменная EVT (по умолчанию 8; деплой модуля ona-k-nemu: `EVT=7 PT=980 EVAL=1 JOIN=1 MODKEY=text.ona-k-nemu-prikosnulas-i-on-konchil python3 build_mp_std.py`), бэкап до: build_mp_std_before_thr7.py. Проверка (job 71, 10 историй, dry): из 24 концовок сразу ≥7 — 12, переписано 12.
