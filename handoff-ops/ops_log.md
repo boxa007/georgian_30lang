@@ -612,3 +612,8 @@ LEGO этап 1 готов (TTKMNHIu47XmmTeM, Bi2hWbhhkWGiml4P, gbg0frW7DPmlmYoq
 ## 16.12 — переименование связки
 - Пайплайны 16/17 переименованы: lego-ona-k-nemu-prikosnulas-i-on-konchil-da/-disc → lego-2.8-konec-new-da / lego-2.8-konec-new-disc (lego_pipelines.name). Старые имена в ссылках больше не работают. Модуль (id 07VfGSqNSygmXWB1, ключ text.ona-k-nemu-…) не менялся. Запись текстов в dry в воркере больше не зависит от имени (mpType=true).
 - Воркер kw4 пишет только в таблицы из ALLOWED_TABLES=['974']; запуск на другой таблице (параметр tableId) воркер блокирует.
+
+## 16.12 — dry на любых таблицах (по команде владельца)
+- Воркер kw4 (Tail Prep): запись текстов в dry разрешена для любой таблицы; live по-прежнему только ALLOWED_TABLES=['974']. Бэкап fruS5Zri8i016qPw_before_alltables.json.
+- Пасс диспетчера (Plan): в dry на таблицах кроме 974 берутся только строки с пустым статусом (чтобы не затереть тексты строк в стадиях fbtext/imgready/wpready: на таблице 123 строка 12 стояла в wpready). Бэкап jd0d2ZpPM4DmLMv7_before_alltables.json.
+- Проверка сухим планом: 123 — ready 0 (строка в wpready исключена), 358 — ready 0, 974 — ready 14. Реальной записи в чужие таблицы не делал.
