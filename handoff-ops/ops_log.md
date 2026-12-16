@@ -608,3 +608,7 @@ LEGO этап 1 готов (TTKMNHIu47XmmTeM, Bi2hWbhhkWGiml4P, gbg0frW7DPmlmYoq
 - Прогон 10 (job 70, 974, dry): 9 историй, 27 стыков: ок 21, исправлено 6. Эффект на качество слепым Opus не замерен. Оценщик на effort high стал реже переписывать (много концовок сразу 8–9).
 - 5322 снова FAILED: правило «3 timeout за 24 ч → FAILED» от прежних дублей; нужно снять вручную.
 - Порог оценщика концовок 8 → 7 (16.12, по просьбе владельца): в билдере переменная EVT (по умолчанию 8; деплой модуля ona-k-nemu: `EVT=7 PT=980 EVAL=1 JOIN=1 MODKEY=text.ona-k-nemu-prikosnulas-i-on-konchil python3 build_mp_std.py`), бэкап до: build_mp_std_before_thr7.py. Проверка (job 71, 10 историй, dry): из 24 концовок сразу ≥7 — 12, переписано 12.
+
+## 16.12 — переименование связки
+- Пайплайны 16/17 переименованы: lego-ona-k-nemu-prikosnulas-i-on-konchil-da/-disc → lego-2.8-konec-new-da / lego-2.8-konec-new-disc (lego_pipelines.name). Старые имена в ссылках больше не работают. Модуль (id 07VfGSqNSygmXWB1, ключ text.ona-k-nemu-…) не менялся. Запись текстов в dry в воркере больше не зависит от имени (mpType=true).
+- Воркер kw4 пишет только в таблицы из ALLOWED_TABLES=['974']; запуск на другой таблице (параметр tableId) воркер блокирует.
