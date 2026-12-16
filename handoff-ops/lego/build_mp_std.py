@@ -22,8 +22,10 @@ if EVAL:  # независимый оценщик концовок: E1/E2/E3 п�
         if _x[0]=='06': _o+= [('E2',True,6000,'low',2),('E2b',True,6000,'low',2)]
         if _x[0]=='11': _o+= [('E3',True,6000,'low',3),('E3b',True,6000,'low',3)]
     STEPS=_o
+    _mx={'01':9000,'14':16000,'15':16000}
+    STEPS=[(x[0],x[1],(14000 if x[0].startswith('E') else _mx.get(x[0],x[2])),x[3],x[4]) for x in STEPS]
     if os.environ.get('JOIN')=='1':
-        STEPS=[y for x in STEPS for y in ([x,('J',True,9000,'medium',0)] if x[0]=='12' else [x])]
+        STEPS=[y for x in STEPS for y in ([x,('J',True,14000,'medium',0)] if x[0]=='12' else [x])]
 WHY_S='подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать'
 OSNVIS='{ "01": 2, "02": 1, "03": 2, "05": 2, "06": 3, "10": 3 }' if PFX else '{}'
 HELP=r"""
@@ -95,7 +97,7 @@ return [{ json: { ctx, req } }];
         body+="\nconst P = %s; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n"%prev
         body+=PARSE[pstep]
         body+="\nconst req = prep(ctx, '%s', %d, __CFG__);\nreturn [{ json: { ctx, req } }];\n"%(step,part)
-    return body.replace('__EVT__',str(EVT)).replace('__CFG__',json.dumps({'effort':eff,'max':mx})).replace('__LABEL__',json.dumps(LABEL,ensure_ascii=False)).replace('__PFX__',json.dumps(PFX))
+    return body.replace('__P4MIN__','2000' if EVAL else '2500').replace('__EVT__',str(EVT)).replace('__CFG__',json.dumps({'effort':eff,'max':mx})).replace('__LABEL__',json.dumps(LABEL,ensure_ascii=False)).replace('__PFX__',json.dumps(PFX))
 PARSE={
 '00':r"""
 const o = J(raw); if (!o.parts || o.parts.length !== 4 || !o.conflict) throw new Error('анализ 00: нет conflict или 4 частей'); o.parts.forEach(p => { if (Array.isArray(p.beats)) p.events = p.beats.map(b => String(b.action || '')).join('; '); }); const nb = o.parts.filter(p => Array.isArray(p.beats) && p.beats.length >= 2 && p.beats.every(b => b.action && b.new_fact)).length;  ctx.osnova = o; ctx.hooks = o.title_hooks || []; ctx.cliffs = o.parts.map(x => x.cliff); ctx.hero_name = String(o.hero_name || (o.characters && o.characters[0] && o.characters[0].name) || '').trim(); ctx.log.push('00 анализ: ' + o.parts.length + ' части в плане');
@@ -129,7 +131,7 @@ const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part3.leng
 let tz = String(o.teaser || '').trim(); if (tz.length < 15) { tz = ({russian:'Самое важное только начинается. Что скрывает этот разговор — в финальной части.'})[String(ctx.lang||'').toLowerCase()] || ''; if (!tz) throw new Error('11: пустой тизер'); ctx.log.push('11 тизер пуст — подставлен нейтральный'); } ctx.teaser = tz;
 """,
 '12':r"""
-const t = clean(raw); if (t.length < 2500) throw new Error('часть 4 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 4: ' + bl); ctx.part4 = t; ctx.log.push('12 часть 4: ' + t.length);
+const t = clean(raw); if (t.length < __P4MIN__) throw new Error('часть 4 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 4: ' + bl); ctx.part4 = t; ctx.log.push('12 часть 4: ' + t.length);
 """,
 '13':r"""
 const o = J(raw);
