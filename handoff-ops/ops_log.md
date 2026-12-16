@@ -582,3 +582,9 @@ LEGO этап 1 готов (TTKMNHIu47XmmTeM, Bi2hWbhhkWGiml4P, gbg0frW7DPmlmYoq
 ## 16.12 — dry пишет тексты во всех стартах воркера kw4
 - Tail Prep воркера kw4: `mpType = true` (было регэкспом по именам). dry для lego-kw4-crop/v56std/luna6std/luna6mp/dofamin/ona-k-nemu записывает тексты в строку и не отправляет на WP. Запись только в 974 (ALLOWED_TABLES). Бэкап backups/fruS5Zri8i016qPw_before_alldry.json.
 - Не тронуто: lego-v56-da / lego-luna6-disc (таблица 123, боевая, другой воркер) и v1 dispatch.
+
+## 16.12 — независимый оценщик концовок (связка ona-k-nemu, таблица 980)
+- Билдер: env EVAL=1 добавляет шаги E1/E2/E3 после 03/06/11; промпт — строка `E` таблицы 980 (backups/table980_before_eval.json, билдер до правки backups/build_mp_std_before_eval.py). Один цикл: оценка 0–10 → если <8 переписывает последние 1–3 абзаца (+тизер для ч.3) → проверка начала части/языка/«…», при самооценке after<before правка отклоняется. Оценки до/после — в meta.qc.eval и log.
+- Деплой: `PT=980 EVAL=1 MODKEY=text.ona-k-nemu-prikosnulas-i-on-konchil python3 build_mp_std.py` (модуль 07VfGSqNSygmXWB1). Тест-харнесс lego-std-test-ona (bseSyElcYsr98NuH).
+- Прогон 8 историй: 3 ok, 5 упали (4×502 шлюза >300 с, 1× max_output_tokens). Цена $0.028–0.031 (+≈$0.004). Оценщик переписал 7 из 9 концовок; самооценка after почти всегда 8 (завышена).
+- Слепой Opus, только концовки, 3 истории: с оценщиком 6.44 vs без 6.0; победы 6:2 (1 ничья); у базовой версии 2 разрыва перехода, у оценщика 0. Выборка мала.
