@@ -21,6 +21,8 @@ if EVAL:  # независимый оценщик концовок: E1/E2/E3 п�
         if _x[0]=='06': _o+= [('E2',True,6000,'low',2),('E2b',True,6000,'low',2)]
         if _x[0]=='11': _o+= [('E3',True,6000,'low',3),('E3b',True,6000,'low',3)]
     STEPS=_o
+    if os.environ.get('JOIN')=='1':
+        STEPS=[y for x in STEPS for y in ([x,('J',True,9000,'medium',0)] if x[0]=='12' else [x])]
 WHY_S='подстановка токенов {{…}} в промпт из таблицы, выбор строки по языку, разбор ответа модели и проверки (язык, начало части, длина) — стандартной нодой не сделать'
 OSNVIS='{ "01": 2, "02": 1, "03": 2, "05": 2, "06": 3, "10": 3 }' if PFX else '{}'
 HELP=r"""
@@ -49,6 +51,7 @@ const fill = (tpl, ctx, n, step) => { const R = ctx.rules || ''; let t = String(
     if (n < 4) L.push('ОБРЫВ ЧАСТИ (последний абзац, оканчивается «…»): ' + p.cliff);
     return L.join('\n'); })();
   const map = { 'ЯЗЫК': ctx.label, 'ИСХОДНИК': ctx.text_original, 'ОСНОВА': osnFor(ctx.osnova, step), 'ЗАГОЛОВОК': ctx.title || '', 'ЧАСТЬ1': ctx.part1 || '', 'ЧАСТЬ2': ctx.part2 || '', 'ЧАСТЬ3': ctx.part3 || '', 'ЧАСТЬ4': ctx.part4 || '', 'ПЛАН_ЧАСТИ': plan, 'КОНЕЦ_ЧАСТИ1': String(ctx.part1 || '').slice(-900), 'КОНЕЦ_ЧАСТИ2': String(ctx.part2 || '').slice(-900), 'КОНЕЦ_ЧАСТИ3': String(ctx.part3 || '').slice(-900), 'ЗАМЕЧАНИЯ': ctx.qc_notes || '', 'ЧАСТИ_НУМЕРОВАННЫЕ': [1, 2, 3, 4].map(k => 'ЧАСТЬ ' + k + ':\n' + String(ctx['part' + k] || '').split(/\n+/).filter(x => x.trim()).map((x, i) => '[' + k + '.' + (i + 1) + '] ' + x).join('\n')).join('\n\n'), 'НАЧАЛО_ЧАСТИ4': String(ctx.part4 || '').split(/\n+/).filter(x => x.trim()).slice(0, 4).join('\n\n'), 'СИД_КАТЕГОРИЯ': (ctx.seed && ctx.seed.cat) || '', 'СИД_ТЕКСТ': (ctx.seed && ctx.seed.text) || '' };
+  if (step === 'J') { const P_ = (k) => String(ctx['part' + k] || '').split(/\n+/).filter(x => x.trim()); const L = []; for (let n = 1; n <= 3; n++) { const a = P_(n), b = P_(n + 1); L.push('=== СТЫК ' + n + '→' + (n + 1) + ' ===\nКОНЕЦ ЧАСТИ ' + n + ' (последние абзацы):\n' + a.slice(-3).join('\n\n') + '\n\nНАЧАЛО ЧАСТИ ' + (n + 1) + ' (первые абзацы, с номерами):\n' + b.slice(0, 3).map((x, i) => (i + 1) + '. ' + x).join('\n\n')); } map['СТЫКИ'] = L.join('\n\n'); map['ГЕРОИ'] = ((ctx.osnova && ctx.osnova.characters) || []).map(c => c.name + ' — ' + c.role + ' (появляется в части ' + (c.enters || 1) + ')').join('; '); map['ЧАСТЬ1_КОРОТКО'] = P_(1).slice(0, 3).join('\n\n'); map['ЧАСТЬ2_КОРОТКО'] = P_(2).slice(0, 2).join('\n\n'); map['ЧАСТЬ3_КОРОТКО'] = P_(3).slice(0, 2).join('\n\n'); }
   const ev = /^E(\d)b?$/.exec(step || ''); if (ev) { const en = Number(ev[1]); const pt = String(ctx['part' + en] || ''); const ps = pt.split(/\n+/).filter(x => x.trim()); map['НОМЕР_ЧАСТИ'] = en; map['ТЕКУЩАЯ_ЧАСТЬ'] = pt; map['КОНЦОВКА'] = ps.slice(-3).join('\n\n'); map['ПОРОГ'] = 8; map['КОНЕЦ_ПРЕДЫДУЩЕЙ'] = en > 1 ? String(ctx['part' + (en - 1)] || '').slice(-900) : ''; map['ТИЗЕР'] = en === 3 ? String(ctx.teaser || '') : ''; }
   for (const k of Object.keys(map)) t = t.split('{{' + k + '}}').join(String(map[k])); return t; };
 const SEEDS = [ { cat: 'neutral', w: 20, t: ['Продолжение истории находится в первом комментарии. 👇','Вторая часть уже опубликована в первом комментарии. 👇','Оставшаяся часть истории находится в первом комментарии.','История продолжается в комментариях. 👇','Финальная часть опубликована в первом комментарии.','Остальная часть уже доступна в комментариях.','Продолжение размещено в первом комментарии.','Читайте дальше в комментариях. 👇','История продолжается в первом комментарии.'] },
@@ -219,6 +222,15 @@ if EVAL:
   ctx.eval['p' + n] = rec; ctx.log.push('E' + n + 'b вторая попытка: ' + rec.b2 + (rec.c2 ? ' → переписана, ' + rec.a2 : ' (ок/без правки)')); } }
 '''
 
+    PARSE['J']=r'''
+{ const o = J(raw); const arr = Array.isArray(o.joins) ? o.joins : []; ctx.joins = [];
+  for (const j of arr) { const n = Number(j.n); if (!(n >= 1 && n <= 3)) continue; const rec = { n, ok: j.ok !== false, problem: String(j.problem || '').slice(0, 300), changed: false };
+    const K = Math.min(2, Math.max(1, Number(j.replace_first) || 0)); const ne = clean(j.new_start || ''); const tgt = 'part' + (n + 1); const pt = String(ctx[tgt]); const ps = pt.split(/\n+/).filter(x => x.trim());
+    if (!rec.ok && ne && ps.length > K + 1) { const nps = ne.split(/\n+/).filter(x => x.trim()); if (nps.length >= 1 && nps.length <= 3 && ne.length >= 60 && !badLang(ne, ctx.lang)) { const m = nps.concat(ps.slice(K)).join('\n\n'); if (m.length >= 0.85 * pt.length && m.length <= 1.2 * pt.length) { ctx[tgt] = m; rec.changed = true; } else rec.rejected = true; } else rec.rejected = true; }
+    ctx.joins.push(rec); }
+  ctx.log.push('J стыки: ' + ctx.joins.map(r => r.n + '→' + (r.n + 1) + (r.ok ? ' ок' : r.changed ? ' исправлен' : ' замечание без правки')).join(', ')); }
+'''
+
 DOF_HELP = r"""
 const STOPW = new Set(['котор','потом','всего','когда','чтобы','после','тольк','своей','своег','перед','сказа','знает','знала','хотел','могла','никто','рассказ']);
 const stems = (s) => [...new Set((String(s).toLowerCase().match(/\p{L}{6,}/gu) || []).map(w => w.slice(0, 5)))].filter(w => !STOPW.has(w));
@@ -290,7 +302,7 @@ const story = { headline: ctx.title, hero_name: ctx.hero_name, part1: lint(ctx.p
 const cost = Math.round((ctx.usage.in * 0.1 + ctx.usage.out * 0.5) / 100) / 10000;
 return [{ json: { story, qc: Object.assign({}, ctx.qc, { edit: ctx.edit }), log: ctx.log, usage: ctx.usage, cost_usd: cost, prompts: ctx.prompts_src, lang_key: String(ctx.lang || ''), debug: { hooks: ctx.hooks, variants: ctx.variants, cliffs: ctx.cliffs } } }];
 """
-if EVAL: FINAL=FINAL.replace('{ edit: ctx.edit }','{ edit: ctx.edit, eval: ctx.eval || null }')
+if EVAL: FINAL=FINAL.replace('{ edit: ctx.edit }','{ edit: ctx.edit, eval: ctx.eval || null, joins: ctx.joins || null }')
 FINAL=FINAL.replace('__QUOTE__',QUOTE if PFX else '')
 
 def build():
