@@ -97,7 +97,7 @@ return [{ json: { ctx, req } }];
         body+="\nconst P = %s; const ctx = P.ctx; const j = $input.first().json; addUsage(ctx, j); const raw = TXT(j);\n"%prev
         body+=PARSE[pstep]
         body+="\nconst req = prep(ctx, '%s', %d, __CFG__);\nreturn [{ json: { ctx, req } }];\n"%(step,part)
-    return body.replace('__P4MIN__','2000' if EVAL else '2500').replace('__EVT__',str(EVT)).replace('__CFG__',json.dumps({'effort':eff,'max':mx})).replace('__LABEL__',json.dumps(LABEL,ensure_ascii=False)).replace('__PFX__',json.dumps(PFX))
+    return body.replace('__P4MIN__','2000').replace('__EVT__',str(EVT)).replace('__CFG__',json.dumps({'effort':eff,'max':mx})).replace('__LABEL__',json.dumps(LABEL,ensure_ascii=False)).replace('__PFX__',json.dumps(PFX))
 PARSE={
 '00':r"""
 const o = J(raw); if (!o.parts || o.parts.length !== 4 || !o.conflict) throw new Error('анализ 00: нет conflict или 4 частей'); o.parts.forEach(p => { if (Array.isArray(p.beats)) p.events = p.beats.map(b => String(b.action || '')).join('; '); }); const nb = o.parts.filter(p => Array.isArray(p.beats) && p.beats.length >= 2 && p.beats.every(b => b.action && b.new_fact)).length;  ctx.osnova = o; ctx.hooks = o.title_hooks || []; ctx.cliffs = o.parts.map(x => x.cliff); ctx.hero_name = String(o.hero_name || (o.characters && o.characters[0] && o.characters[0].name) || '').trim(); ctx.log.push('00 анализ: ' + o.parts.length + ' части в плане');
@@ -106,7 +106,7 @@ const o = J(raw); if (!o.parts || o.parts.length !== 4 || !o.conflict) throw new
 const o = J(raw); const okT = (x) => { const t = String(x || '').trim(); const L = t.length; return L >= 60 && L <= 125 && (t.split('«').length === t.split('»').length) && (t.split('"').length % 2 === 1) && !/побледн|замер|перестал[аи]? улыба|резко|дрогнул/i.test(t); }; const un = (x) => String(x || '').trim().replace(/^«(.*)»$/s, '$1').replace(/^"(.*)"$/s, '$1'); let cand = [o.best].concat(o.variants || []).map(un).filter(okT); let t = cand[0] || un(o.best || (o.variants || [])[0]); if (t.length < 25) throw new Error('заголовок слишком короткий: ' + t); const bl = badLang(t, ctx.lang); if (bl) throw new Error('заголовок: ' + bl); ctx.title = t; ctx.variants = o.variants || []; ctx.log.push('01 заголовок: ' + (o.variants || []).length + ' вариантов');
 """,
 '02':r"""
-const t = clean(raw); if (t.length < 1500) throw new Error('часть 1 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 1: ' + bl); ctx.part1 = t; ctx.log.push('02 часть 1: ' + t.length);
+const t = clean(raw); if (t.length < 1200) throw new Error('часть 1 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 1: ' + bl); ctx.part1 = t; ctx.log.push('02 часть 1: ' + t.length);
 """,
 '03':r"""
 const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part1.length && startOk(ctx.part1, t) && !badLang(t, ctx.lang)) { ctx.part1 = t; ctx.log.push('03 обрыв части 1 изменён'); } else ctx.log.push('03 правка отклонена (изменено начало/короче/язык) — оставлена прежняя часть 1');
@@ -118,13 +118,13 @@ if (!/👇|⬇/.test(a)) a += ' 👇'; if (/[?？]/.test(a) || /[«»„“"]/.t
 const bl = badLang(a + ' ' + b, ctx.lang); if (bl) throw new Error('04: ' + bl); ctx.cta = { cta_part1: a, cta_part2: b }; ctx.log.push('04 указатель «' + ctx.seed.cat + '»');
 """,
 '05':r"""
-const t = clean(raw); if (t.length < 1500) throw new Error('часть 2 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 2: ' + bl); ctx.part2 = t; ctx.log.push('05 часть 2: ' + t.length);
+const t = clean(raw); if (t.length < 1200) throw new Error('часть 2 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 2: ' + bl); ctx.part2 = t; ctx.log.push('05 часть 2: ' + t.length);
 """,
 '06':r"""
 const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part2.length && startOk(ctx.part2, t) && !badLang(t, ctx.lang)) { ctx.part2 = t; ctx.log.push('06 обрыв части 2 изменён'); } else ctx.log.push('06 правка отклонена — оставлена прежняя часть 2');
 """,
 '10':r"""
-const t = clean(raw); if (t.length < 1500) throw new Error('часть 3 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 3: ' + bl); ctx.part3 = t; ctx.log.push('10 часть 3: ' + t.length);
+const t = clean(raw); if (t.length < 1200) throw new Error('часть 3 слишком короткая: ' + t.length); const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 3: ' + bl); ctx.part3 = t; ctx.log.push('10 часть 3: ' + t.length);
 """,
 '11':r"""
 const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part3.length && startOk(ctx.part3, t) && !badLang(t, ctx.lang)) { ctx.part3 = t; ctx.log.push('11 обрыв части 3 изменён'); } else ctx.log.push('11 правка отклонена — оставлена прежняя часть 3');
