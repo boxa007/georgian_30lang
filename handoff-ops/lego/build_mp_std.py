@@ -33,6 +33,7 @@ const J = (s) => { let t = String(s || '').trim().replace(/^```(?:json)?\s*/i, '
 const TXT = (j) => { if (j.error) throw new Error('OpenAI: ' + String((j.error && j.error.message) || j.error).slice(0, 300)); if (j.status && j.status !== 'completed') throw new Error('ответ OpenAI не завершён: ' + j.status + ' ' + ((j.incomplete_details && j.incomplete_details.reason) || '')); const o = (j.output || []).find(x => x && x.type === 'message'); const c = o && (o.content || []).find(x => x && x.type === 'output_text'); const t = c ? c.text : ''; if (!t) throw new Error('пустой ответ модели'); return typeof t === 'string' ? t : JSON.stringify(t); };
 const addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u.input_tokens || 0); ctx.usage.out += Number(u.output_tokens || 0); };
 const clean = (t) => String(t || '').replace(/\r/g, '').replace(/^\s*(ЧАСТЬ|Часть|PART|Part)\s*\d+\s*[:.\-—]?\s*$/gm, '').replace(/\*\*/g, '').replace(/\n{3,}/g, '\n\n').trim();
+const pcnt = (t) => String(t || '').split(/\n+/).filter(x => x.trim()).length;
 const CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];
 const badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;
   const cyr = cnt(/\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u) / L.length;
@@ -109,7 +110,7 @@ const o = J(raw); const okT = (x) => { const t = String(x || '').trim(); const L
 const t = clean(raw); if (t.length < 1200) throw new Error('часть 1 слишком короткая: ' + t.length); { const pc = t.split(/\n+/).filter(x => x.trim()).length; if (t.length > 1500 && pc < 6) throw new Error('часть 1 без абзацев (слитный текст): абзацев ' + pc); } const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 1: ' + bl); ctx.part1 = t; ctx.log.push('02 часть 1: ' + t.length);
 """,
 '03':r"""
-const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part1.length && startOk(ctx.part1, t) && !badLang(t, ctx.lang)) { ctx.part1 = t; ctx.log.push('03 обрыв части 1 изменён'); } else ctx.log.push('03 правка отклонена (изменено начало/короче/язык) — оставлена прежняя часть 1');
+const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part1.length && startOk(ctx.part1, t) && pcnt(t) >= 0.7 * pcnt(ctx.part1) && !badLang(t, ctx.lang)) { ctx.part1 = t; ctx.log.push('03 обрыв части 1 изменён'); } else ctx.log.push('03 правка отклонена (изменено начало/короче/язык) — оставлена прежняя часть 1');
 ctx.seed = pickSeed();
 """,
 '04':r"""
@@ -121,13 +122,13 @@ const bl = badLang(a + ' ' + b, ctx.lang); if (bl) throw new Error('04: ' + bl);
 const t = clean(raw); if (t.length < 1200) throw new Error('часть 2 слишком короткая: ' + t.length); { const pc = t.split(/\n+/).filter(x => x.trim()).length; if (t.length > 1500 && pc < 6) throw new Error('часть 2 без абзацев (слитный текст): абзацев ' + pc); } const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 2: ' + bl); ctx.part2 = t; ctx.log.push('05 часть 2: ' + t.length);
 """,
 '06':r"""
-const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part2.length && startOk(ctx.part2, t) && !badLang(t, ctx.lang)) { ctx.part2 = t; ctx.log.push('06 обрыв части 2 изменён'); } else ctx.log.push('06 правка отклонена — оставлена прежняя часть 2');
+const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part2.length && startOk(ctx.part2, t) && pcnt(t) >= 0.7 * pcnt(ctx.part2) && !badLang(t, ctx.lang)) { ctx.part2 = t; ctx.log.push('06 обрыв части 2 изменён'); } else ctx.log.push('06 правка отклонена — оставлена прежняя часть 2');
 """,
 '10':r"""
 const t = clean(raw); if (t.length < 1200) throw new Error('часть 3 слишком короткая: ' + t.length); { const pc = t.split(/\n+/).filter(x => x.trim()).length; if (t.length > 1500 && pc < 6) throw new Error('часть 3 без абзацев (слитный текст): абзацев ' + pc); } const bl = badLang(t, ctx.lang); if (bl) throw new Error('часть 3: ' + bl); ctx.part3 = t; ctx.log.push('10 часть 3: ' + t.length);
 """,
 '11':r"""
-const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part3.length && startOk(ctx.part3, t) && !badLang(t, ctx.lang)) { ctx.part3 = t; ctx.log.push('11 обрыв части 3 изменён'); } else ctx.log.push('11 правка отклонена — оставлена прежняя часть 3');
+const o = J(raw); const t = clean(o.text); if (t.length >= 0.85 * ctx.part3.length && startOk(ctx.part3, t) && pcnt(t) >= 0.7 * pcnt(ctx.part3) && !badLang(t, ctx.lang)) { ctx.part3 = t; ctx.log.push('11 обрыв части 3 изменён'); } else ctx.log.push('11 правка отклонена — оставлена прежняя часть 3');
 let tz = String(o.teaser || '').trim(); if (tz.length < 15) { tz = ({russian:'Самое важное только начинается. Что скрывает этот разговор — в финальной части.'})[String(ctx.lang||'').toLowerCase()] || ''; if (!tz) throw new Error('11: пустой тизер'); ctx.log.push('11 тизер пуст — подставлен нейтральный'); } ctx.teaser = tz;
 """,
 '12':r"""
