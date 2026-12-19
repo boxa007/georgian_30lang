@@ -35,11 +35,20 @@ const addUsage = (ctx, j) => { const u = j.usage || {}; ctx.usage.in += Number(u
 const clean = (t) => String(t || '').replace(/\r/g, '').replace(/^\s*(ЧАСТЬ|Часть|PART|Part)\s*\d+\s*[:.\-—]?\s*$/gm, '').replace(/\*\*/g, '').replace(/\n{3,}/g, '\n\n').trim();
 const pcnt = (t) => String(t || '').split(/\n+/).filter(x => x.trim()).length;
 const CYR = ['russian','ru','ukrainian','uk','ua','bulgarian','bg','belarusian','be','by','kazakh','kk','kz','serbian','sr'];
-const badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\p{L}/gu) || []); if (L.length < 40) return ''; const cnt = (re) => L.filter(ch => re.test(ch)).length;
-  const cyr = cnt(/\p{Script=Cyrillic}/u) / L.length, geo = cnt(/\p{Script=Georgian}/u) / L.length, cjk = cnt(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u) / L.length;
-  if (CYR.includes(l)) return cyr >= 0.85 ? '' : 'кириллицы только ' + Math.round(cyr * 100) + '%';
-  if (['georgian','ka','ge'].includes(l)) return geo >= 0.85 ? '' : 'грузинских букв только ' + Math.round(geo * 100) + '%';
-  if (cjk > 0.02) return 'иероглифы в тексте'; if (cyr > 0.05) return 'кириллица ' + Math.round(cyr * 100) + '% в тексте не на кириллическом языке'; return ''; };
+const SCRIPTS = [['Cyrillic', 'кириллица', /\p{Script=Cyrillic}/u], ['Georgian', 'грузинский', /\p{Script=Georgian}/u], ['Armenian', 'армянский', /\p{Script=Armenian}/u], ['Greek', 'греческий', /\p{Script=Greek}/u], ['Arabic', 'арабский', /\p{Script=Arabic}/u], ['Hebrew', 'иврит', /\p{Script=Hebrew}/u], ['CJK', 'иероглифы', /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u], ['Indic', 'индийское письмо', /[\p{Script=Devanagari}\p{Script=Bengali}\p{Script=Tamil}\p{Script=Thai}]/u], ['Latin', 'латиница', /\p{Script=Latin}/u]];
+const ownScript = (l) => CYR.includes(l) ? 'Cyrillic' : ['georgian','ka','ge'].includes(l) ? 'Georgian' : ['armenian','hy','am'].includes(l) ? 'Armenian' : ['greek','el','gr'].includes(l) ? 'Greek' : ['arabic','ar'].includes(l) ? 'Arabic' : ['hebrew','he','iw'].includes(l) ? 'Hebrew' : 'Latin';
+const badLang = (t, lang) => { const l = String(lang || '').toLowerCase(); const L = (String(t).match(/\p{L}/gu) || []); if (L.length < 40) return '';
+  const own = ownScript(l); const share = {}; let known = 0;
+  for (const [k, , re] of SCRIPTS) { share[k] = L.filter((ch) => re.test(ch)).length / L.length; known += share[k]; }
+  share.Other = Math.max(0, 1 - known);
+  // чужое = всё, что не свой алфавит; латиницу терпим до 15% в нелатинских языках (имена), в латинских она своя
+  let foreign = 0; const names = [];
+  for (const [k, ru] of SCRIPTS) { if (k === own) continue; if (k === 'Latin') { if (own !== 'Latin' && share.Latin > 0.15) { foreign += share.Latin; names.push(ru + ' ' + Math.round(share.Latin * 100) + '%'); } continue; } if (share[k] > 0.005) { foreign += share[k]; names.push(ru + ' ' + Math.round(share[k] * 100) + '%'); } }
+  if (share.Other > 0.01) { foreign += share.Other; names.push('прочие ' + Math.round(share.Other * 100) + '%'); }
+  const lim = own === 'Latin' ? 0.03 : 0.04;
+  if (foreign > lim) return 'чужой алфавит ' + Math.max(1, Math.round(foreign * 100)) + '% (' + names.join(', ') + ') в тексте на языке «' + l + '»';
+  if (own !== 'Latin' && share[own] < 0.7) return 'чужой алфавит ' + Math.round((1 - share[own]) * 100) + '% (своего алфавита только ' + Math.round(share[own] * 100) + '%) в тексте на языке «' + l + '»';
+  return ''; };
 const startOk = (orig, neu) => { const n = (s) => String(s).replace(/\s+/g, ' ').trim(); const o = n(orig), m = n(neu); return m.startsWith(o.slice(0, Math.floor(o.length * 0.6))); };
 const OSN_VIS = __OSNVIS__;
 const osnFor = (o, step) => { if (!o) return ''; const k = OSN_VIS[step]; if (!k) return JSON.stringify(o); const c = Object.assign({}, o); delete c.secret; delete c.events_known; delete c.events_to_invent; c.parts = (o.parts || []).slice(0, k); return JSON.stringify(c); };
@@ -63,7 +72,7 @@ const SEEDS = [ { cat: 'neutral', w: 20, t: ['Продолжение истор�
   { cat: 'gratitude', w: 20, t: ['❤️ Спасибо, что дочитали до этого момента.\nПродолжение уже ждет вас в первом комментарии. 👇','Спасибо, что уделили этой истории свое время.\nПродолжение находится в комментариях. 👇','Спасибо, что остались до самого интересного.\nПродолжение находится в первом комментарии. 👇','Я искренне благодарен каждому, кто дочитывает истории до конца.\nПродолжение уже ниже. 👇','Спасибо, что уделили несколько минут этой истории.\nПродолжение находится в комментариях. 👇','Спасибо за ваше время и интерес к этой истории.\nПродолжение находится в комментариях. 👇'] },
   { cat: 'intrigue', w: 15, t: ['Именно в этот момент всё пошло совсем не так…\nПродолжение уже в первом комментарии. 👇','То, что произошло дальше, никто не мог предвидеть.\nПродолжение находится в комментариях. 👇','Самое неожиданное произошло сразу после этого…\nПродолжение — в первом комментарии. 👇','Никто не ожидал такого поворота событий.\nПродолжение находится в комментариях. 👇','То, что случилось дальше, невозможно было объяснить сразу.\nПродолжение уже в первом комментарии. 👇'] } ];
 const pickSeed = () => { let r = Math.random() * SEEDS.reduce((a, c) => a + c.w, 0); let ch = SEEDS[0]; for (const c of SEEDS) { if (r < c.w) { ch = c; break; } r -= c.w; } return { cat: ch.cat, text: ch.t[Math.floor(Math.random() * ch.t.length)] }; };
-const prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step] || (/^E\db?$/.test(step) ? ctx.prompts['E'] : null); if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n, step) + ((ctx.extra && ctx.extra[step]) || '');
+const prep = (ctx, step, n, cfg) => { const pr = ctx.prompts[step] || (/^E\db?$/.test(step) ? ctx.prompts['E'] : null); if (!pr) throw new Error('в таблице промптов нет активного шага ' + step); const prompt = fill(pr.prompt, ctx, n, step) + ((ctx.extra && ctx.extra[step]) || '') + '\n\nЖЁСТКОЕ ТРЕБОВАНИЕ К ЯЗЫКУ: весь текст — ТОЛЬКО на языке результата (' + String(ctx.lang || '') + ') и ТОЛЬКО его алфавитом. Никаких слов и букв других языков и алфавитов (русского, армянского, грузинского, греческого, арабского, латиницы там, где язык не латинский — кроме общепринятых имён собственных).';
   const eff = ['low','medium','high'].includes(String(pr.effort || '').toLowerCase()) ? String(pr.effort).toLowerCase() : cfg.effort;
   const eb = /^E(\d)b$/.exec(step); if (eb) { const r1 = ((ctx.eval || {})['p' + eb[1]]) || {}; if (typeof r1.before !== 'number' || r1.before >= __EVT__) return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: 'low', max: 300, prompt: 'Ответь ТОЛЬКО этим JSON и ничего больше: {"skip": true}', step }; }
   return { model: String(pr.model || '').trim() || 'gpt-6-luna', effort: eff, max: cfg.max, prompt, step }; };
