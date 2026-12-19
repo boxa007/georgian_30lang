@@ -11,9 +11,9 @@ MODNAME=os.environ.get('MODNAME','LEGO · text.luna6.mp [std]')
 MODKEY=os.environ.get('MODKEY','text.luna6.mp')
 PROMPTS_TABLE=int(os.environ.get('PT','978'))
 STEPS=[  # (шаг, json?, max_tokens, effort по умолчанию, номер части для {{ПЛАН_ЧАСТИ}})
- ('00',True,16000,'medium',0),('01',True,12000,'low',0),('02',False,16000,'medium',1),('03',True,12000,'low',0),('04',True,6000,'low',0),
- ('05',False,16000,'medium',2),('06',True,12000,'low',0),('10',False,18000,'medium',3),('11',True,14000,'low',0),
- ('12',False,20000,'medium',4),('14',True,12000,'low',0),('15',True,12000,'medium',0),('13',True,10000,'low',0)]
+ ('00',True,24000,'medium',0),('01',True,12000,'low',0),('02',False,28000,'medium',1),('03',True,12000,'low',0),('04',True,6000,'low',0),
+ ('05',False,28000,'medium',2),('06',True,12000,'low',0),('10',False,30000,'medium',3),('11',True,14000,'low',0),
+ ('12',False,32000,'medium',4),('14',True,12000,'low',0),('15',True,12000,'medium',0),('13',True,10000,'low',0)]
 if EVAL:  # независимый оценщик концовок: E1/E2/E3 после шагов 03/06/11 (промпт — строка E в таблице)
     _o=[]
     for _x in STEPS:
@@ -340,8 +340,13 @@ def build():
     w.add(setn('Out',[('ok',"={{ !!$json.story.headline && !!$json.story.part1 && !!$json.story.part2 && !!$json.story.part3 && !!$json.story.part4 }}",'boolean'),
       ('story','={{ $json.story }}','object'),
       ('meta',"={{ { module:'"+MODKEY+"', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:null, lang_key:$json.lang_key, steps:$json.log, qc:$json.qc, usage:$json.usage, cost_usd:$json.cost_usd, prompts:$json.prompts, debug:$json.debug } }}",'object')],keep=False))
-    w.add(setn('Fail',[('ok','={{ false }}','boolean'),('story','={{ null }}','object'),
-      ('meta',"={{ { module:'"+MODKEY+"', model:'gpt-6-luna', duration_s:Math.round(($now.toMillis()-$('In').first().json.t0)/100)/10, error:String($json.fail_msg || $json.error?.message || $json.error || $json.message || 'неизвестная ошибка').slice(0,800), failed_at:$prevNode.name } }}",'object')],keep=False))
+    _AIN=json.dumps(['AI '+_st[0] for _st in STEPS])
+    FAILJS="""const j = $input.first().json || {}; let i = 0, o = 0;
+for (const n of __AIN__) { try { for (const it of $(n).all()) { const u = (it.json || {}).usage || {}; i += Number(u.input_tokens || 0); o += Number(u.output_tokens || 0); } } catch (e) {} }
+let t0 = Date.now(); try { t0 = $('In').first().json.t0 || t0; } catch (e) {}
+let at = ''; try { at = $prevNode.name; } catch (e) {}
+return [{ json: { ok: false, story: null, meta: { module: __MODKEY__, model: 'gpt-6-luna', duration_s: Math.round((Date.now() - t0) / 100) / 10, error: String(j.fail_msg || (j.error && j.error.message) || j.error || j.message || 'неизвестная ошибка').slice(0, 800), failed_at: at, usage: { in: i, out: o }, cost_usd: Math.round((i * 0.1 + o * 0.5) / 100) / 10000 } } }];""".replace('__AIN__',_AIN).replace('__MODKEY__',json.dumps(MODKEY))
+    w.add(js('Fail',FAILJS,'сбор токенов всех выполненных AI-шагов для учёта стоимости неудачной попытки (в Set-выражении ссылка на невыполненный узел падает)'))
     L=w.link
     L('Start','In'); L('In','Input OK?'); L('Input OK?','Read Prompts',0); L('Input OK?','Msg input',1); L('Msg input','Fail')
     L('Read Prompts','S00',0); L('Read Prompts','Fail',1)
