@@ -1,0 +1,20 @@
+import sys,re,time,threading
+sys.path.insert(0,'/home/user/ops')
+import br_write
+from llm import LLM,text
+D='/home/user/ops/exp34/funnel/'
+ES=open(D+'prompt_v23_edit_system.txt',encoding='utf-8').read()
+def cost(u): return ((u.get('input_tokens',0)*0.1)+(u.get('output_tokens',0)*0.5))/1e6
+def run(L,did):
+    src=br_write.br_call('GET',f'rows/table/975/{did}/?user_field_names=true')['body']['text-orig']
+    plan=open(D+f'plan26_{did}.txt',encoding='utf-8').read()
+    dr=open(D+f'luna22_{did}.txt',encoding='utf-8').read().split('\n',2)
+    head=dr[0]; draft=dr[2]
+    t=time.time()
+    r=L.call({'model':'gpt-6-luna','max_output_tokens':30000,'reasoning':{'effort':'medium'},'input':[{'role':'system','content':ES},{'role':'user','content':'ПЛАН:\n'+plan+'\n\nДОНОР:\n'+src+'\n\nЧЕРНОВИК:\n'+draft}],'store':False})
+    st=(text(r) or '').strip(); u=r.get('usage',{})
+    open(D+f'luna23e_{did}.txt','w',encoding='utf-8').write(head+'\n\n'+st)
+    print(did,round(time.time()-t),'s $%.4f'%cost(u),[len(p) for p in re.split(r'=== ЧАСТЬ \d ===',st)],flush=True)
+with LLM() as L:
+    th=[threading.Thread(target=run,args=(L,d)) for d in (5356,5379,5333,5518)]
+    [x.start() for x in th]; [x.join() for x in th]
