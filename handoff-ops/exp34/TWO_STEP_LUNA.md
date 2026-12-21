@@ -109,3 +109,8 @@
 
 10. ПРОВЕРКА ПЕРЕД ВЫВОДОМ. Каждая часть длиннее 3 200 знаков: если короче, добавь сцену из плана с репликами, а не воду. Перечитай каждый абзац последней части: нет ли оборванных, склеенных или бессмысленных фраз, исправь их. Ни одного слова с буквами і, ї, є, ґ и ни одного слова латиницей. Нет нерусских слов; имена одинаковы во всех частях; нет событий и лиц вне плана; каждая часть кончается внешним событием; финал — поступок с главным предметом завязки, а не бытовой жест. Исправь найденное.
 ```
+
+## n8n test workflow
+- id `bOR5q6j8oeAC2j5B`, "LEGO · Two-step Luna (test)", webhook POST `/webhook/two-step-luna-b60a05d599`, body `{"donor": "<text>"}`.
+- Nodes: Webhook → Build Plan → Luna Plan → Build Write → Luna Write → Build Headline → Luna Headline → Final. Prompts are embedded snapshots (not read live from Baserow).
+- Test donor 5333: 273 s, $0.0151, lengths 3259/3024/2819/3207 (two parts under 3200). Output: exp34/funnel/n8n_test_5333.txt
