@@ -1,0 +1,18 @@
+A 5346 wall 882 s $ 0.0445 [4531, 3657, 4283, 4066] bad 0
+     plan:300s $0.0000 (Nonetok) | plan:291s $0.0197 (38044tok) | audit:196s $0.0146 (28114tok) | write:34s $0.0030 (4454tok) | edit:38s $0.0036 (5280tok) | headline:5s $0.0017 (614tok) | proof:19s $0.0019 (2622tok)
+A 5379 wall 301 s $ 0.0251 [4648, 4201, 4161, 4319] bad 1
+     plan:145s $0.0105 (19765tok) | audit:72s $0.0057 (10426tok) | write:36s $0.0030 (4505tok) | edit:39s $0.0036 (5381tok) | headline:4s $0.0015 (461tok) | proof:6s $0.0009 (725tok)
+A 5518 wall 510 s $ 0.0398 [4104, 3467, 3629, 3331] bad 0
+     plan:297s $0.0207 (40000tok) | audit:131s $0.0100 (19122tok) | write:35s $0.0030 (4359tok) | edit:32s $0.0033 (4768tok) | headline:5s $0.0016 (609tok) | proof:11s $0.0013 (1547tok)
+B 5346 wall 812 s $ 0.0181 [4551, 3877, 3899, 3703] bad 0
+     plan:301s $0.0000 (Nonetok) | plan:301s $0.0000 (Nonetok) | plan:112s $0.0078 (14251tok) | write:40s $0.0032 (4879tok) | edit:34s $0.0035 (5092tok) | headline:4s $0.0016 (487tok) | proof:19s $0.0020 (2967tok)
+B 5379 wall 314 s $ 0.0244 [4523, 4621, 4693, 4048] bad 0
+     plan:216s $0.0146 (27821tok) | write:41s $0.0033 (5298tok) | edit:40s $0.0037 (5615tok) | headline:3s $0.0015 (408tok) | proof:14s $0.0014 (1572tok)
+B 5518 wall 379 s $ 0.0283 [4239, 3167, 3694, 3413] bad 0
+     plan:290s $0.0191 (36768tok) | write:35s $0.0028 (4128tok) | edit:37s $0.0034 (5139tok) | headline:5s $0.0016 (547tok) | proof:12s $0.0013 (1623tok)
+C 5346 wall 233 s $ 0.0195 [4207, 4111, 3963, 3670] bad 0
+     plan:141s $0.0099 (18367tok) | write:38s $0.0033 (5046tok) | edit:38s $0.0035 (5286tok) | headline:5s $0.0016 (486tok) | proof:11s $0.0013 (1458tok)
+C 5379 wall 188 s $ 0.0165 [4770, 4140, 4039, 4702] bad 1
+     plan:90s $0.0064 (11508tok) | write:37s $0.0031 (4828tok) | edit:40s $0.0037 (5554tok) | headline:5s $0.0016 (508tok) | proof:17s $0.0018 (2369tok)
+C 5518 wall 175 s $ 0.0156 [3600, 3349, 3825, 3435] bad 0
+     plan:85s $0.0061 (10759tok) | write:35s $0.0031 (4696tok) | edit:39s $0.0035 (5394tok) | headline:5s $0.0016 (612tok) | proof:12s $0.0013 (1531tok)
