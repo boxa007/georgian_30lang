@@ -3,12 +3,12 @@
  "name": "Sergey FB Posts Scraper v2 baserow",
  "description": null,
  "active": true,
- "activeVersionId": "151b06a8-26d2-4711-aa96-30ed39bd12ae",
+ "activeVersionId": "1ae66829-297e-4ef7-ba8b-fca250a7f5de",
  "createdAt": "2026-08-26T11:10:30.244Z",
- "updatedAt": "2026-12-22T19:42:39.687Z",
+ "updatedAt": "2026-12-23T06:15:53.760Z",
  "isArchived": false,
- "versionId": "151b06a8-26d2-4711-aa96-30ed39bd12ae",
- "versionCounter": 101,
+ "versionId": "1ae66829-297e-4ef7-ba8b-fca250a7f5de",
+ "versionCounter": 102,
  "sourceWorkflowId": null,
  "triggerCount": 3,
  "nodes": [
@@ -958,7 +958,7 @@
     824
    ],
    "parameters": {
-    "jsCode": "// Все посты одного донора -> пачки по 100 строк для batch-эндпоинта Baserow.\nconst posts = $('Select Viral').all().map(i => i.json).filter(p => !p.__no_posts);\nconst img = (p) => String(p.media?.[0]?.photo_image?.uri || p.media?.[0]?.thumbnail || '');\n\nconst rows = posts.map(p => ({\n  post_id:    String(p.postId ?? ''),\n  scan_date:  $now.toISO(),\n  from_donor: String(p.facebookUrl ?? ''),\n  url:        String(p.url ?? ''),\n  image:      img(p),\n  image_fb:   img(p),\n  likes:      Number(p.likes) || 0,\n  comment:    Number(p.comments) || 0,\n  shares:     Number(p.shares) || 0,\n  text:       String(p.text ?? '') + '\\n' + String(p.comment_1 || ''),\n  status:     Number(p.status) || 0,\n  date:       String(p.time ?? ''),\n}));\n\nconst CHUNK = 100;                       // предел batch-эндпоинта — 200, берём с запасом\nconst out = [];\nfor (let i = 0; i < rows.length; i += CHUNK) {\n  out.push({ json: { items: rows.slice(i, i + CHUNK) } });\n}\n// Донор без постов: отдаём пустой пакет, чтобы цикл по донорам не встал\nif (out.length === 0) out.push({ json: { items: [], no_posts: true } });\nreturn out;\n"
+    "jsCode": "// Все посты одного донора -> пачки по 100 строк для batch-эндпоинта Baserow.\nconst posts = $('Select Viral').all().map(i => i.json).filter(p => !p.__no_posts);\nconst img = (p) => String(p.media?.[0]?.photo_image?.uri || p.media?.[0]?.thumbnail || '');\n\n// Номер конкурента заполнен вручную в таблице доноров (120) — копируем в каждый пост (122).\nconst cn = $('Loop Over Items3').first().json.competitors_number;\nconst comp = (cn === undefined || cn === null || cn === '') ? {} : { competitor_number: Number(cn) };\nconst rows = posts.map(p => ({\n  ...comp,\n  post_id:    String(p.postId ?? ''),\n  scan_date:  $now.toISO(),\n  from_donor: String(p.facebookUrl ?? ''),\n  url:        String(p.url ?? ''),\n  image:      img(p),\n  image_fb:   img(p),\n  likes:      Number(p.likes) || 0,\n  comment:    Number(p.comments) || 0,\n  shares:     Number(p.shares) || 0,\n  text:       String(p.text ?? '') + '\\n' + String(p.comment_1 || ''),\n  status:     Number(p.status) || 0,\n  date:       String(p.time ?? ''),\n}));\n\nconst CHUNK = 100;                       // предел batch-эндпоинта — 200, берём с запасом\nconst out = [];\nfor (let i = 0; i < rows.length; i += CHUNK) {\n  out.push({ json: { items: rows.slice(i, i + CHUNK) } });\n}\n// Донор без постов: отдаём пустой пакет, чтобы цикл по донорам не встал\nif (out.length === 0) out.push({ json: { items: [], no_posts: true } });\nreturn out;\n"
    }
   },
   {
@@ -2396,7 +2396,7 @@
   }
  ],
  "activeVersion": {
-  "versionId": "151b06a8-26d2-4711-aa96-30ed39bd12ae",
+  "versionId": "1ae66829-297e-4ef7-ba8b-fca250a7f5de",
   "workflowId": "kS8KYt4zwhQl8ZKx",
   "nodes": [
    {
@@ -3345,7 +3345,7 @@
      824
     ],
     "parameters": {
-     "jsCode": "// Все посты одного донора -> пачки по 100 строк для batch-эндпоинта Baserow.\nconst posts = $('Select Viral').all().map(i => i.json).filter(p => !p.__no_posts);\nconst img = (p) => String(p.media?.[0]?.photo_image?.uri || p.media?.[0]?.thumbnail || '');\n\nconst rows = posts.map(p => ({\n  post_id:    String(p.postId ?? ''),\n  scan_date:  $now.toISO(),\n  from_donor: String(p.facebookUrl ?? ''),\n  url:        String(p.url ?? ''),\n  image:      img(p),\n  image_fb:   img(p),\n  likes:      Number(p.likes) || 0,\n  comment:    Number(p.comments) || 0,\n  shares:     Number(p.shares) || 0,\n  text:       String(p.text ?? '') + '\\n' + String(p.comment_1 || ''),\n  status:     Number(p.status) || 0,\n  date:       String(p.time ?? ''),\n}));\n\nconst CHUNK = 100;                       // предел batch-эндпоинта — 200, берём с запасом\nconst out = [];\nfor (let i = 0; i < rows.length; i += CHUNK) {\n  out.push({ json: { items: rows.slice(i, i + CHUNK) } });\n}\n// Донор без постов: отдаём пустой пакет, чтобы цикл по донорам не встал\nif (out.length === 0) out.push({ json: { items: [], no_posts: true } });\nreturn out;\n"
+     "jsCode": "// Все посты одного донора -> пачки по 100 строк для batch-эндпоинта Baserow.\nconst posts = $('Select Viral').all().map(i => i.json).filter(p => !p.__no_posts);\nconst img = (p) => String(p.media?.[0]?.photo_image?.uri || p.media?.[0]?.thumbnail || '');\n\n// Номер конкурента заполнен вручную в таблице доноров (120) — копируем в каждый пост (122).\nconst cn = $('Loop Over Items3').first().json.competitors_number;\nconst comp = (cn === undefined || cn === null || cn === '') ? {} : { competitor_number: Number(cn) };\nconst rows = posts.map(p => ({\n  ...comp,\n  post_id:    String(p.postId ?? ''),\n  scan_date:  $now.toISO(),\n  from_donor: String(p.facebookUrl ?? ''),\n  url:        String(p.url ?? ''),\n  image:      img(p),\n  image_fb:   img(p),\n  likes:      Number(p.likes) || 0,\n  comment:    Number(p.comments) || 0,\n  shares:     Number(p.shares) || 0,\n  text:       String(p.text ?? '') + '\\n' + String(p.comment_1 || ''),\n  status:     Number(p.status) || 0,\n  date:       String(p.time ?? ''),\n}));\n\nconst CHUNK = 100;                       // предел batch-эндпоинта — 200, берём с запасом\nconst out = [];\nfor (let i = 0; i < rows.length; i += CHUNK) {\n  out.push({ json: { items: rows.slice(i, i + CHUNK) } });\n}\n// Донор без постов: отдаём пустой пакет, чтобы цикл по донорам не встал\nif (out.length === 0) out.push({ json: { items: [], no_posts: true } });\nreturn out;\n"
     }
    },
    {
@@ -4637,16 +4637,16 @@
   "name": null,
   "description": null,
   "autosaved": false,
-  "createdAt": "2026-12-22T19:42:39.693Z",
-  "updatedAt": "2026-12-22T19:42:39.693Z",
+  "createdAt": "2026-12-23T06:15:54.433Z",
+  "updatedAt": "2026-12-23T06:15:54.433Z",
   "workflowPublishHistory": [
    {
-    "id": 27880,
+    "id": 28054,
     "workflowId": "kS8KYt4zwhQl8ZKx",
-    "versionId": "151b06a8-26d2-4711-aa96-30ed39bd12ae",
+    "versionId": "1ae66829-297e-4ef7-ba8b-fca250a7f5de",
     "event": "activated",
     "userId": "919d5807-9e71-42c2-9a9a-bf43427ffdb1",
-    "createdAt": "2026-12-22T19:42:40.012Z"
+    "createdAt": "2026-12-23T06:15:55.551Z"
    }
   ]
  }
