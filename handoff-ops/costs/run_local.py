@@ -15,12 +15,39 @@ for wid in json.load(open('/tmp/fb/sel.json')):
         if not cur or not r['data'] or (r['data'][-1].get('startedAt') or '9')<SINCE: break
 ex=[e for e in ex if e.get('stoppedAt') and e.get('startedAt') and e['startedAt']>=SINCE and e['status'] not in('running','waiting','new')]
 print('runs since',SINCE,len(ex),{s:sum(e['status']==s for e in ex) for s in {e['status'] for e in ex}},flush=True)
-def get(i): return req('GET',f'/api/v1/executions/{i}?includeData=true')
-def slim(e):  # только то, что читает «Посчитать»
-    rd=e['data']['resultData']['runData']
-    return {'data':{'resultData':{'runData':{n:[{'data':{k:[[{'json':it.get('json')} for it in (o or []) if isinstance(it.get('json'),dict) and (k!='main' or idx==0 or 'model' in json.dumps(it['json'])[:4000] or 'usage' in it['json'] or 'body' in it['json'])] for o in v] for k,v in (r.get('data') or {}).items()},'metadata':r.get('metadata')} for idx,r in enumerate(runs)] for n,runs in rd.items()}}}}
+import time
+skipped=[]
+def get(i):
+    for a in range(3):
+        try: return req('GET',f'/api/v1/executions/{i}?includeData=true')
+        except Exception as err:
+            if '404' in str(err): break
+            time.sleep(5)
+    skipped.append(i); return {}
+def slim(e):  # только первая строка запуска (tableId,row) и ответы моделей
+    out={}
+    for k,(n,runs) in enumerate(e['data']['resultData']['runData'].items()):
+        keep=[]
+        for r in runs:
+            items=[]
+            for o in (r.get('data') or {}).values():
+                for lst in o:
+                    for it in (lst or []):
+                        j=it.get('json') or {}; bb=j.get('body') if isinstance(j.get('body'),dict) else j
+                        if isinstance(bb,dict) and bb.get('id') and bb.get('model') and (bb.get('usage') or bb.get('metrics') is not None):
+                            items.append({'json':{x:bb.get(x) for x in('id','model','usage','metrics','status')}})
+            keep.append({'data':{'main':[items]}})
+        if k==0 or not out:
+            try:
+                j=runs[0]['data']['main'][0][0]['json']
+                q=j['query'] if isinstance(j.get('query'),dict) and j['query'].get('row') else (j['body'] if isinstance(j.get('body'),dict) and j['body'].get('row') else j)
+                if q.get('tableId') and q.get('row'): keep=[{'data':{'main':[[{'json':{'tableId':q['tableId'],'row':q['row']}}]]}}]+keep
+            except Exception: pass
+        out[n]=keep
+    return {'data':{'resultData':{'runData':out}}}
 mp=[];data=[]
-for e in ex:
+for n_,e in enumerate(ex):
+    if n_%50==0: print('read',n_,'skipped',len(skipped),flush=True)
     d=get(e['id']); 
     if not d.get('data'): continue
     pid=str(e['id']); mp.append({'parent':pid,'id':pid}); data.append(slim(d))
@@ -40,7 +67,7 @@ os.remove('/tmp/fb/calc.json')  # внутри есть токены сайто�
 if p.returncode: print(p.stderr[-1500:]); sys.exit(1)
 res=json.loads(p.stdout); rows=res['rows']
 json.dump(rows,open('costs/today.json','w'),ensure_ascii=False,indent=1)
-print('runs counted',res['done'],'article rows',len(rows),'unattributed',rows[0]['unattributed'] if rows else None)
+print('skipped',len(skipped)); print('runs counted',res['done'],'article rows',len(rows),'unattributed',rows[0]['unattributed'] if rows else None)
 import collections
 for t in sorted({r['table'] for r in rows}):
     g=[r for r in rows if r['table']==t]
