@@ -8,7 +8,11 @@ code={n['name']:n['parameters'].get('jsCode') for n in w['nodes']}
 SINCE='2026-12-24T00:00:00'
 ex=[]
 for wid in json.load(open('/tmp/fb/sel.json')):
-    ex+=req('GET',f'/api/v1/executions?workflowId={wid}&limit=60')['data']
+    cur=None
+    while True:
+        r=req('GET',f'/api/v1/executions?workflowId={wid}&limit=100'+(f'&cursor={cur}' if cur else ''))
+        ex+=r['data']; cur=r.get('nextCursor')
+        if not cur or not r['data'] or (r['data'][-1].get('startedAt') or '9')<SINCE: break
 ex=[e for e in ex if e.get('stoppedAt') and e.get('startedAt') and e['startedAt']>=SINCE and e['status'] not in('running','waiting','new')]
 print('runs since',SINCE,len(ex),{s:sum(e['status']==s for e in ex) for s in {e['status'] for e in ex}},flush=True)
 def get(i): return req('GET',f'/api/v1/executions/{i}?includeData=true')
