@@ -1,0 +1,164 @@
+[
+ {
+  "exec": "2118325",
+  "table": "961",
+  "row": 5314,
+  "text": 0.012659799999999999,
+  "image": 0.012,
+  "lines": [
+   [
+    "Story Writer 3 Parts2",
+    "gpt-5.6-luna",
+    8971,
+    8681,
+    0.012659799999999999
+   ],
+   [
+    "Gen Flare",
+    "openai/gpt-image-2.5-flare",
+    null,
+    null,
+    0.012
+   ]
+  ],
+  "unknown": [],
+  "not_counted": [
+   "Classify Image"
+  ]
+ },
+ {
+  "exec": "2117235",
+  "table": "355",
+  "row": 6316,
+  "text": 0.0100059,
+  "image": 0.047,
+  "lines": [
+   [
+    "Story Writer 3 Parts2",
+    "gpt-5.6-luna",
+    9117,
+    6439,
+    0.0100059
+   ],
+   [
+    "Gen Flare",
+    "openai/gpt-image-2.5-flare",
+    null,
+    null,
+    0.047
+   ]
+  ],
+  "unknown": [],
+  "not_counted": [
+   "Classify Image"
+  ]
+ },
+ {
+  "exec": "2117234",
+  "table": "355",
+  "row": 6315,
+  "text": 0.01019,
+  "image": 0.047,
+  "lines": [
+   [
+    "Story Writer 3 Parts2",
+    "gpt-5.6-luna",
+    9191,
+    6577,
+    0.01019
+   ],
+   [
+    "Gen Flare",
+    "openai/gpt-image-2.5-flare",
+    null,
+    null,
+    0.047
+   ]
+  ],
+  "unknown": [],
+  "not_counted": [
+   "Classify Image"
+  ]
+ },
+ {
+  "exec": "2117102",
+  "table": "355",
+  "row": 6314,
+  "text": 0.0111097,
+  "image": 0.047,
+  "lines": [
+   [
+    "Story Writer 3 Parts2",
+    "gpt-5.6-luna",
+    9217,
+    7338,
+    0.0111097
+   ],
+   [
+    "Gen Flare",
+    "openai/gpt-image-2.5-flare",
+    null,
+    null,
+    0.047
+   ]
+  ],
+  "unknown": [],
+  "not_counted": [
+   "Classify Image"
+  ]
+ },
+ {
+  "exec": "2117101",
+  "table": "355",
+  "row": 6310,
+  "text": 0.01080665,
+  "image": 0.047,
+  "lines": [
+   [
+    "Story Writer 3 Parts2",
+    "gpt-5.6-luna",
+    9296,
+    7069,
+    0.01080665
+   ],
+   [
+    "Gen Flare",
+    "openai/gpt-image-2.5-flare",
+    null,
+    null,
+    0.047
+   ]
+  ],
+  "unknown": [],
+  "not_counted": [
+   "Classify Image"
+  ]
+ },
+ {
+  "exec": "2116961",
+  "table": "355",
+  "row": 6309,
+  "text": 0.010639049999999999,
+  "image": 0.047,
+  "lines": [
+   [
+    "Story Writer 3 Parts2",
+    "gpt-5.6-luna",
+    12456,
+    6271,
+    0.010639049999999999
+   ],
+   [
+    "Gen Flare",
+    "openai/gpt-image-2.5-flare",
+    null,
+    null,
+    0.047
+   ]
+  ],
+  "unknown": [],
+  "not_counted": [
+   "Classify Image"
+  ]
+ }
+]
