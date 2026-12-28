@@ -52,7 +52,7 @@ const J=()=>{try{return JSON.parse(out.match(/\{[\s\S]*\}/)[0])}catch(e){return 
 const ask=(system,user,max,effort)=>({model:'gpt-6-luna',max_output_tokens:max,reasoning:{effort},input:[{role:'system',content:system},{role:'user',content:user}],store:false});
 const writeReq=k=>{ const P=st.plan.parts[k]; const [lo,hi]=st.ranges[k];
   const ids=[...new Set(P.scenes.flatMap(s=>s.blocks||[]))].filter(i=>i>=0&&i<st.blocks.length).sort((a,b)=>a-b);
-  const sys=st.write.split('{{ЯЗЫК}}').join(st.lang).split('{{LO}}').join(lo).split('{{HI}}').join(hi).split('{{MID}}').join(Math.round(lo+(hi-lo)*0.6)).split('{{PAR}}').join(Math.round((lo+(hi-lo)*0.6)/110)).split('{{MODE}}').join(st.writeMode);
+  const sys=st.write.split('{{ЯЗЫК}}').join(st.lang).split('{{LO}}').join(lo).split('{{HI}}').join(hi).split('{{MID}}').join(Math.round(lo+(hi-lo)*0.6)).split('{{PER}}').join(Math.round((lo+(hi-lo)*0.45)/3)).split('{{PAR3}}').join(Math.round((lo+(hi-lo)*0.45)/3/110)).split('{{MODE}}').join(st.writeMode);
   const u=['СЛОВАРЬ ИМЁН:',Object.entries(st.plan.names||{}).map(([a,b])=>a+' → '+b).join('\n'),'ЛИЦА:',(st.plan.cast||[]).join('\n'),'ОБРАЩЕНИЯ:',(st.plan.address||[]).join('\n'),
     'ЧАСТЬ '+(k+1)+' ИЗ '+st.N,'СЦЕНЫ:',P.scenes.map((s,n)=>(n+1)+') Где: '+s.where+'. Кто: '+s.who+'. Что: '+s.what).join('\n'),
     'НОВЫЕ ЛИЦА:',(P.intro||[]).join('\n'),'SETUP:',(P.setup||[]).join('\n'),'CLUES:',(P.clues||[]).join('\n'),
@@ -78,13 +78,18 @@ if(st.phase==='head'){ const j=J(); st.headline=String((j&&(j.headline||j.title|
 const f=J(); if(!f) return fail('блок перехода не разобран'); st.fields=f; return [{json:{done:true,ok:true,state:st,req:{}}}];''')
 iff('Готово?','={{ $json.done }}')
 code('Out',r'''const ex=n=>{try{return $(n).isExecuted}catch(e){return false}};
+if(ex('Пометить старый')) return [{json:$('Пометить старый').first().json}];
 if(!ex('Подготовка')){ const s=$('Источник').first().json; return [{json:{ok:false,story:null,meta:{error:s.error||'статья не получена'}}}]; }
 const j=$input.first().json; const st=j.state; const src=$('Источник').first().json;
 if(!j.ok) return [{json:{ok:false,story:null,meta:{error:j.error,usage:st.usage}}}];
 const f=st.fields;
 const story={headline:st.headline, part1:st.parts[0], part2:st.parts[1], part3:st.parts[2], part4:st.parts[3], extra_parts:st.parts.slice(4), ...f, parse_mode:'full-article-3.8', validation:{parts:st.N, lengths:st.parts.map(p=>p.length)}, web_url:src.web_url};
 return [{json:{ok:true,story,meta:{parts:st.N,lengths:st.parts.map(p=>p.length),source_chars:st.len,expanded:st.short,web_url:src.web_url,source:src.source,usage:st.usage}}}];''')
-link('Start','Источник');link('Источник','Статья есть?');link('Статья есть?','Промпты 980');link('Статья есть?','Out',1)
+link('Start','Источник');link('Источник','Статья есть?');link('Статья есть?','Промпты 980');iff('Нет ссылки?','={{ $json.no_link === true }}')
+add('Старый метод','executeWorkflow',1.2,{'source':'database','workflowId':{'__rl':True,'value':'07VfGSqNSygmXWB1','mode':'id'},'workflowInputs':{'mappingMode':'defineBelow','value':{}},'mode':'once','options':{'waitForSubWorkflow':True}})
+add('Вход старого','code',2,{'jsCode':"return [{json:{row:$('Start').first().json.row}}];"})
+add('Пометить старый','code',2,{'jsCode':"const r=$input.first().json; const why=$('Источник').first().json.error; if(r.story){ r.story.fallback_note='3.8: '+why+'; сгенерировано старым методом (2.8) по тексту поста'; } return [{json:{...r, meta:{...(r.meta||{}), fallback:why}}}];"})
+link('Статья есть?','Нет ссылки?',1);link('Нет ссылки?','Вход старого');link('Вход старого','Старый метод');link('Старый метод','Пометить старый');link('Нет ссылки?','Out',1)
 link('Промпты 980','Подготовка');link('Подготовка','Модель');link('Модель','Шаг');link('Шаг','Готово?');link('Готово?','Out');link('Готово?','Модель',1)
 wf={'name':'LEGO 3.8 · text [full article]','nodes':nodes,'connections':con,'settings':{'executionOrder':'v1','executionTimeout':1500}}
 if ids.get('text'): req('PUT','/api/v1/workflows/'+ids['text'],wf); wid=ids['text']

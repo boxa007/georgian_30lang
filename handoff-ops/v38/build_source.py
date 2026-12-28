@@ -72,9 +72,9 @@ iff('Сохранить?',"={{ $json.ok && !!$('Что в парсинге').fir
 http('Записать в парсинг',{'method':'PATCH','url':"="+BR+"/rows/table/122/{{ $('Что в парсинге').first().json.id122 }}/?user_field_names=true",'sendBody':True,'specifyBody':'json',
   'jsonBody':'={{ JSON.stringify({ web_url: $json.web_url, article_text: $json.article_text }) }}','options':{'timeout':90000}},TOKC)
 code('Out',r'''const ex=n=>{try{return $(n).isExecuted}catch(e){return false}}; const g=n=>$(n).first().json;
-if(!g('Вход').valid) return [{json:{ok:false,error:'в строке нет ссылки на пост Facebook (колонка URL)'}}];
+if(!g('Вход').valid) return [{json:{ok:false,no_link:true,error:'в строке нет ссылки на пост (колонка URL)'}}];
 if(ex('Что в парсинге') && g('Что в парсинге').ready){ const c=g('Что в парсинге'); return [{json:{ok:true,source:'table122',article_text:c.article_text,web_url:c.web_url}}]; }
-if(ex('Найти ссылку') && !g('Найти ссылку').ok) return [{json:{ok:false,error:g('Найти ссылку').error}}];
+if(ex('Найти ссылку') && !g('Найти ссылку').ok) return [{json:{ok:false,no_link:true,error:g('Найти ссылку').error}}];
 const s=g('Собрать текст'); if(!s.ok) return [{json:{ok:false,error:s.error}}];
 return [{json:{ok:true,source:'site',article_text:s.article_text,web_url:s.web_url,pages:s.pages,keen_pages:s.keen_pages,how:s.how,saved:!!(g('Что в парсинге')||{}).id122,comments:g('Найти ссылку').comments}}];''')
 link('Start','Вход');link('Вход','Ссылка на пост есть?');link('Ссылка на пост есть?','Искать в парсинге');link('Ссылка на пост есть?','Out',1)
