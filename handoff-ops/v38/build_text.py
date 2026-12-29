@@ -65,7 +65,12 @@ const CYR=/[А-Яа-яЁёІіЇїЄєҐґ]/; const latinLang=!/^(ru|rus|russian
 if(st.phase==='fix'){ let arr=null; try{arr=JSON.parse(out.match(/\[[\s\S]*\]/)[0])}catch(e){}
   if(Array.isArray(arr)&&arr.length===st.bad.length){ let t=st.parts[st.k-1]; st.bad.forEach((b,i)=>{ t=t.split(b).join(String(arr[i])); }); st.parts[st.k-1]=t; }
   st.phase='part'; }
-else if(st.phase==='part'){ if(out.length<1500) return fail('часть '+(st.k+1)+' получилась слишком короткой ('+out.length+')'); st.parts.push(out.replace(/^#+.*\n+/,'')); st.k++;
+else if(st.phase==='part'){ let t=out.replace(/^#+.*\n+/,''); const [lo,hi]=st.ranges[st.k]; const off=n=>n<lo?lo-n:n>hi?n-hi:0;
+  if(st.first===undefined && off(t.length)>0){ st.first=t; const rq=writeReq(st.k);
+    rq.input.push({role:'assistant',content:t},{role:'user',content:'Получилось '+t.length+' знаков, а нужно от '+lo+' до '+hi+'. '+(t.length<lo?'Разверни сцены репликами и действиями из отрывков, ничего не выдумывая.':'Сократи: убери повторы и второстепенные реплики, сцены и обрыв сохрани.')+' Верни полный текст части.'});
+    return [{json:{done:false,state:st,req:rq}}]; }
+  if(st.first!==undefined){ if(off(st.first.length)<off(t.length)) t=st.first; st.retries=(st.retries||0)+1; delete st.first; }
+  if(t.length<1500) return fail('часть '+(st.k+1)+' получилась слишком короткой ('+t.length+')'); st.parts.push(t); st.k++;
   if(latinLang){ const bad=[...new Set(st.parts[st.k-1].split(/(?<=[.!?…”"])\s+|\n+/).filter(x=>CYR.test(x)))];
     if(bad.length){ st.bad=bad; st.phase='fix'; return [{json:{done:false,state:st,req:ask('Перепиши каждое предложение полностью на языке '+st.lang+' (ни одной кириллической буквы), сохранив смысл. Верни только JSON-массив строк той же длины и в том же порядке.',JSON.stringify(bad),4000,'low')}}]; } } }
 if(st.phase==='part'){
@@ -84,7 +89,7 @@ const j=$input.first().json; const st=j.state; const src=$('Источник').f
 if(!j.ok) return [{json:{ok:false,story:null,meta:{error:j.error,usage:st.usage}}}];
 const f=st.fields;
 const story={headline:st.headline, part1:st.parts[0], part2:st.parts[1], part3:st.parts[2], part4:st.parts[3], extra_parts:st.parts.slice(4), ...f, parse_mode:'full-article-3.8', validation:{parts:st.N, lengths:st.parts.map(p=>p.length)}, web_url:src.web_url};
-return [{json:{ok:true,story,meta:{parts:st.N,lengths:st.parts.map(p=>p.length),source_chars:st.len,expanded:st.short,web_url:src.web_url,source:src.source,usage:st.usage}}}];''')
+return [{json:{ok:true,story,meta:{retries:st.retries||0,parts:st.N,lengths:st.parts.map(p=>p.length),source_chars:st.len,expanded:st.short,web_url:src.web_url,source:src.source,usage:st.usage}}}];''')
 link('Start','Источник');link('Источник','Статья есть?');link('Статья есть?','Промпты 980');iff('Нет ссылки?','={{ $json.no_link === true }}')
 add('Старый метод','executeWorkflow',1.2,{'source':'database','workflowId':{'__rl':True,'value':'07VfGSqNSygmXWB1','mode':'id'},'workflowInputs':{'mappingMode':'defineBelow','value':{}},'mode':'once','options':{'waitForSubWorkflow':True}})
 add('Вход старого','code',2,{'jsCode':"return [{json:{row:$('Start').first().json.row}}];"})
